@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.7.0 (2026-12-14)
 
 ### Added
 - Components: table, notice, segmented control, skip links; error pages (403, 404) and login in a modal.
