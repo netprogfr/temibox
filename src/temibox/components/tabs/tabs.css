@@ -1,0 +1,100 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Tabs */
+/* ============================================================================== */
+
+/*
+ * Tabs on a light grey line, in the manner of the tiles: the selected tab is
+ * on a light grey background, underlined in the primary color. An icon of
+ * the library (tmbi-*) can go before the text. See tabs.ts for the markup.
+ *
+ * The bottom line is drawn by the list (inset shadow), under the tabs: the
+ * list can scroll horizontally on small screens.
+ */
+
+.tmb-tabs {
+  --tmb-tabs-line: var(--color-silver-200);
+  --tmb-tabs-bg: var(--color-white);
+  --tmb-tabs-selected: var(--color-silver-100);
+
+  @variant dark {
+    --tmb-tabs-line: var(--color-silver-700);
+    --tmb-tabs-bg: var(--color-silver-900);
+    --tmb-tabs-selected: var(--color-silver-800);
+  }
+}
+
+/* List of tabs: hidden until the script is ready (all panels visible). */
+.tmb-tabs--list {
+  @apply hidden;
+
+  .tmb-tabs[data-tabs-ready] > & {
+    @apply flex overflow-x-auto shadow-[inset_0_-1px_0_var(--tmb-tabs-line)];
+  }
+}
+
+/* Tab. "button.tmb-tabs--tab" (0,2,1 with :hover/:focus) beats the global
+   styles of the button component (blue background, white text), whatever
+   the loading order of the stylesheets. A 2px underline, transparent until
+   the tab is selected, over the line of the list. */
+button.tmb-tabs--tab,
+button.tmb-tabs--tab:focus {
+  @apply shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-t-md rounded-b-none
+    cursor-pointer whitespace-nowrap text-base font-medium
+    border-0 border-b-2 border-b-transparent shadow-none
+    bg-transparent text-silver-700 dark:text-silver-300
+    transition-colors duration-150;
+
+  &::before { @apply m-0; }
+}
+
+button.tmb-tabs--tab:hover {
+  @apply bg-silver-50 text-silver-950 dark:bg-silver-800/50 dark:text-silver-50;
+}
+
+button.tmb-tabs--tab:focus-visible {
+  @apply outline-2 -outline-offset-2 outline-primary-500;
+}
+
+/* Selected tab: light grey, underlined in the primary color. */
+button.tmb-tabs--tab[aria-selected="true"],
+button.tmb-tabs--tab[aria-selected="true"]:hover,
+button.tmb-tabs--tab[aria-selected="true"]:focus {
+  @apply font-semibold cursor-default
+    border-b-primary-600 dark:border-b-primary-400 bg-(--tmb-tabs-selected)
+    text-primary-700 dark:text-primary-300;
+}
+
+/* Panel: framed below the tabs. Without the script, one after the other. */
+.tmb-tabs--panel {
+  @apply p-4 bg-(--tmb-tabs-bg) border border-(--tmb-tabs-line) rounded-md;
+
+  & + & { @apply mt-4; }
+
+  .tmb-tabs[data-tabs-ready] > & {
+    @apply mt-0 border-t-0 rounded-t-none;
+  }
+
+  &:focus-visible { @apply outline-2 -outline-offset-2 outline-primary-500; }
+
+  & > :first-child { @apply mt-0; }
+  & > :last-child { @apply mb-0; }
+}
+
+/* Panel shown by a click or the keyboard: fade in (not at start). */
+.tmb-tabs[data-tabs-animate] > .tmb-tabs--panel:not([hidden]) {
+  animation: tmb-tabs-fade 200ms ease-out;
+}
+
+@keyframes tmb-tabs-fade {
+  from { opacity: 0; translate: 0 0.25rem; }
+}
+
+}

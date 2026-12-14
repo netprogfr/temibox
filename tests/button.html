@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Button · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Button</h1>
+
+<div data-component="button">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <!-- Every <button> is styled (primary color) -->
+      <button type="button">Button</button>
+      <button type="button" class="tmb-btn--secondary">Secondary</button>
+      <button type="button" class="tmb-btn--ghost">Ghost</button>
+
+      <!-- A link styled as a button -->
+      <a href="..." class="tmb-btn">Link</a>
+    </section>
+
+    <button>Button</button>
+    <button class="tmb-btn--secondary ml-3">.tmb-btn--secondary</button>
+    <!-- <button class="tmb-btn--ghost dark:hover:bg-silver-800 ml-3">.tmb-btn--ghost ml-3</button> -->
+    <button class="tmb-btn--ghost ml-3">.tmb-btn--ghost</button>
+
+    <div class="mt-5 grid grid-cols-4 gap-x-12 gap-y-3">
+      <button class="tmb-btn--red">.tmb-btn--red</button>
+      <button class="tmb-btn--orange">.tmb-btn--orange</button>
+      <button class="tmb-btn--gold">.tmb-btn--gold</button>
+      <button class="tmb-btn--yellow">.tmb-btn--yellow</button>
+      <button class="tmb-btn--green">.tmb-btn--green</button>
+      <button class="tmb-btn--lime">.tmb-btn--lime</button>
+      <button class="tmb-btn--teal">.tmb-btn--teal</button>
+      <button class="tmb-btn--blue">.tmb-btn--blue</button>
+      <button class="tmb-btn--fuchsia">.tmb-btn--fuchsia</button>
+      <button class="tmb-btn--violet">.tmb-btn--violet</button>
+      <button class="tmb-btn--pink">.tmb-btn--pink</button>
+      <button class="tmb-btn--silver">.tmb-btn--silver</button>
+      <button class="tmb-btn--black">.tmb-btn--black</button>
+    </div>
+
+    <h2>Sizes</h2>
+
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <button class="tmb-btn tmb-btn-sm">.tmb-btn-sm</button>
+      <button class="tmb-btn">Default</button>
+      <button class="tmb-btn tmb-btn-lg">.tmb-btn-lg</button>
+      <a href="#" class="tmb-btn--secondary tmb-btn-lg tmbi-download">Download</a>
+    </div>
+
+    <h2>With an icon</h2>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="img/card.svg" download class="tmb-btn tmbi-download">Download</a>
+
+      <div x-data="{ file: '' }" class="inline-flex items-center gap-3">
+        <button type="button" class="tmbi-upload" @click="$refs.file.click()">Upload</button>
+        <input type="file" x-ref="file" hidden @change="file = $event.target.files[0]?.name ?? ''">
+        <span class="text-sm" x-text="file"></span>
+      </div>
+
+      <button type="button" class="tmbi-printer" onclick="window.print()">Print</button>
+
+      <a href="img/card.svg" download class="tmb-btn--secondary tmbi-download">Download</a>
+      <button type="button" class="tmb-btn--ghost tmbi-printer" onclick="window.print()">Print</button>
+    </div>
+
+  </section>
+</div>
+
+<h2>States</h2>
+<div class="flex flex-wrap gap-3">
+  <button type="button" disabled>Disabled</button>
+  <button type="button" class="tmb-btn--secondary" disabled>Secondary, disabled</button>
+  <button type="button" class="tmb-btn--ghost" disabled>Ghost, disabled</button>
+</div>
+</main>
+</body>
+</html>

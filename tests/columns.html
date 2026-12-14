@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Columns · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Columns</h1>
+
+<div data-component="columns">
+
+  <h2 class="mt-0">Structure</h2>
+
+  <p>Flexbox columns, in the manner of <a href="https://bulma.io/documentation/columns/" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Bulma</a>: a <strong>.tmb-columns</strong> container with <strong>.tmb-column</strong> children. Below <strong>md</strong> (768px) the columns are stacked; from md, they are side by side and share the width equally.</p>
+
+  <div class="tmb-columns">
+    <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">First</div>
+    <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">Second</div>
+    <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">Third</div>
+    <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">Fourth</div>
+  </div>
+
+  <h2>Sizes</h2>
+
+  <div class="grid gap-3">
+    <div class="tmb-columns">
+      <div class="tmb-column tmb-column--three-quarters p-3 rounded-md bg-primary-100 dark:bg-primary-950">--three-quarters</div>
+      <div class="tmb-column p-3 rounded-md bg-silver-100 dark:bg-silver-800">Auto</div>
+    </div>
+    <div class="tmb-columns">
+      <div class="tmb-column tmb-column--two-thirds p-3 rounded-md bg-primary-100 dark:bg-primary-950">--two-thirds</div>
+      <div class="tmb-column p-3 rounded-md bg-silver-100 dark:bg-silver-800">Auto</div>
+    </div>
+    <div class="tmb-columns">
+      <div class="tmb-column tmb-column--half p-3 rounded-md bg-primary-100 dark:bg-primary-950">--half</div>
+      <div class="tmb-column p-3 rounded-md bg-silver-100 dark:bg-silver-800">Auto</div>
+      <div class="tmb-column p-3 rounded-md bg-silver-100 dark:bg-silver-800">Auto</div>
+    </div>
+    <div class="tmb-columns">
+      <div class="tmb-column tmb-column--third p-3 rounded-md bg-primary-100 dark:bg-primary-950">--third</div>
+      <div class="tmb-column p-3 rounded-md bg-silver-100 dark:bg-silver-800">Auto</div>
+    </div>
+    <div class="tmb-columns">
+      <div class="tmb-column tmb-column--quarter p-3 rounded-md bg-primary-100 dark:bg-primary-950">--quarter</div>
+      <div class="tmb-column p-3 rounded-md bg-silver-100 dark:bg-silver-800">Auto</div>
+    </div>
+    <div class="tmb-columns">
+      <div class="tmb-column tmb-column--2 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--2</div>
+      <div class="tmb-column tmb-column--4 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--4</div>
+      <div class="tmb-column tmb-column--6 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--6</div>
+    </div>
+    <div class="tmb-columns">
+      <div class="tmb-column tmb-column--narrow p-3 rounded-md bg-primary-100 dark:bg-primary-950">--narrow</div>
+      <div class="tmb-column p-3 rounded-md bg-silver-100 dark:bg-silver-800">Auto: the rest of the width</div>
+    </div>
+  </div>
+
+  <h2>Offsets</h2>
+
+  <div class="grid gap-3">
+    <div class="tmb-columns">
+      <div class="tmb-column tmb-column--6 tmb-column--offset-3 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--6 --offset-3</div>
+    </div>
+    <div class="tmb-columns">
+      <div class="tmb-column tmb-column--4 tmb-column--offset-8 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--4 --offset-8</div>
+    </div>
+  </div>
+
+  <h2>Responsive</h2>
+
+  <div class="grid gap-3">
+    <div class="tmb-columns">
+      <div class="tmb-column tmb-column--half tmb-column--lg-3 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--half --lg-3</div>
+      <div class="tmb-column tmb-column--half tmb-column--lg-9 p-3 rounded-md bg-silver-100 dark:bg-silver-800">--half --lg-9</div>
+    </div>
+    <div class="tmb-columns tmb-columns--mobile">
+      <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">--mobile</div>
+      <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">--mobile</div>
+      <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">--mobile</div>
+    </div>
+  </div>
+
+  <h2>Multiline</h2>
+
+  <div class="tmb-columns tmb-columns--multiline">
+    <div class="tmb-column tmb-column--4 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--4</div>
+    <div class="tmb-column tmb-column--4 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--4</div>
+    <div class="tmb-column tmb-column--4 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--4</div>
+    <div class="tmb-column tmb-column--6 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--6</div>
+    <div class="tmb-column tmb-column--6 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--6</div>
+  </div>
+
+  <h2>Gap and alignment</h2>
+
+  <div class="grid gap-3">
+    <div class="tmb-columns tmb-columns--gapless">
+      <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">--gapless</div>
+      <div class="tmb-column p-3 rounded-md bg-primary-200 dark:bg-primary-900">--gapless</div>
+      <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">--gapless</div>
+    </div>
+    <div class="tmb-columns tmb-columns--gap-lg">
+      <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">--gap-lg</div>
+      <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">--gap-lg</div>
+      <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">--gap-lg</div>
+    </div>
+    <div class="tmb-columns tmb-columns--centered">
+      <div class="tmb-column tmb-column--third p-3 rounded-md bg-primary-100 dark:bg-primary-950">--centered</div>
+      <div class="tmb-column tmb-column--third p-3 rounded-md bg-primary-100 dark:bg-primary-950">--centered</div>
+    </div>
+    <div class="tmb-columns tmb-columns--vcentered">
+      <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">--vcentered</div>
+      <div class="tmb-column p-3 rounded-md bg-silver-100 dark:bg-silver-800">Taller column<br>on<br>several lines</div>
+      <div class="tmb-column p-3 rounded-md bg-primary-100 dark:bg-primary-950">--vcentered</div>
+    </div>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

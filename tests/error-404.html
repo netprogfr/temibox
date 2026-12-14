@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found (404) · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Page not found (404)</h1>
+
+<div data-component="tag"></div>
+<div data-component="template">
+
+  <h2>1. Image as a background</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--cover">
+      <img class="tmb-template--image" src="img/cover.svg" alt="">
+      <div class="tmb-template--content">
+        <span class="tmb-tag--silver">Error 404</span>
+        <h2 class="tmb-h1">Page not found</h2>
+        <p>The page you are looking for does not exist or has moved. Check the address, or search the site.</p>
+        <form class="tmb-search mb-4" role="search" action="#" onsubmit="return false" data-component="search">
+          <label class="sr-only" for="search-404-cover">Search the site</label>
+          <input type="search" id="search-404-cover" name="q" placeholder="Search">
+          <button type="submit" class="tmb-search--button tmbi-search">Search</button>
+        </form>
+        <div class="flex flex-wrap gap-2" data-component="button">
+          <a href="/" class="tmb-btn tmbi-home">Back to the home page</a>
+          <a href="/sitemap" class="tmb-btn--secondary">Site map</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <h2>2. Two columns: image, text</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--split">
+      <img class="tmb-template--image" src="img/image-tall.svg" alt="">
+      <div class="tmb-template--content">
+        <span class="tmb-tag--silver">Error 404</span>
+        <h2 class="tmb-h1">Page not found</h2>
+        <p>The page you are looking for does not exist or has moved. Check the address, or search the site.</p>
+        <form class="tmb-search mb-4" role="search" action="#" onsubmit="return false" data-component="search">
+          <label class="sr-only" for="search-404-split">Search the site</label>
+          <input type="search" id="search-404-split" name="q" placeholder="Search">
+          <button type="submit" class="tmb-search--button tmbi-search">Search</button>
+        </form>
+        <div class="flex flex-wrap gap-2" data-component="button">
+          <a href="/" class="tmb-btn tmbi-home">Back to the home page</a>
+          <a href="/sitemap" class="tmb-btn--secondary">Site map</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <h2>3. Two columns: text, image</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--split tmb-template--reverse">
+      <img class="tmb-template--image" src="img/image-tall.svg" alt="">
+      <div class="tmb-template--content">
+        <span class="tmb-tag--silver">Error 404</span>
+        <h2 class="tmb-h1">Page not found</h2>
+        <p>The page you are looking for does not exist or has moved. Check the address, or search the site.</p>
+        <form class="tmb-search mb-4" role="search" action="#" onsubmit="return false" data-component="search">
+          <label class="sr-only" for="search-404-reverse">Search the site</label>
+          <input type="search" id="search-404-reverse" name="q" placeholder="Search">
+          <button type="submit" class="tmb-search--button tmbi-search">Search</button>
+        </form>
+        <div class="flex flex-wrap gap-2" data-component="button">
+          <a href="/" class="tmb-btn tmbi-home">Back to the home page</a>
+          <a href="/sitemap" class="tmb-btn--secondary">Site map</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <h2>4. Without the search bar</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--cover">
+      <img class="tmb-template--image" src="img/cover.svg" alt="">
+      <div class="tmb-template--content">
+        <span class="tmb-tag--silver">Error 404</span>
+        <h2 class="tmb-h1">Page not found</h2>
+        <p>The page you are looking for does not exist or has moved. Check the address, or use the menu.</p>
+        <div class="flex flex-wrap gap-2" data-component="button">
+          <a href="/" class="tmb-btn tmbi-home">Back to the home page</a>
+          <a href="/sitemap" class="tmb-btn--secondary">Site map</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

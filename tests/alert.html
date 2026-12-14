@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alert · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Alert</h1>
+
+<div data-component="alert">
+
+    <section class="test-default">
+      <!-- Variants: tmb-alert (info), tmb-alert--success, --warning, --error, --bug, --cross,
+           weather alerts, orange then red: --heatwave-warning, --heatwave,
+           --storm-warning, --storm, --thunderstorm-warning, --thunderstorm,
+           --snow-warning, --snow -->
+      <div class="tmb-alert justify-between" role="alert" x-data="{ alertIsVisible: true }" x-show="alertIsVisible">
+        <div class="tmb-first-block">
+          <div class="tmbi" aria-hidden="true"></div>
+          <div class="tmb-body">
+            <div class="tmb-title">Info</div>
+            <div class="tmb-content">Message</div>
+          </div>
+        </div>
+        <!-- Optional close button (Alpine.js) -->
+        <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+      </div>
+    </section>
+
+  <div class="tmb-alert mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Info</div>
+        <div class="tmb-content"><strong>.tmb-alert</strong>: Lorem ipsum dolor sit amet voluptas veniam facilis?</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+  <div class="tmb-alert--success mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Success</div>
+        <div class="tmb-content"><strong>.tmb-alert--success</strong>: Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sed cum tempora, animi facilis deleniti molestiae voluptatibus nihil officiis possimus beatae nemo unde sunt tempore, ullam veritatis, quasi enim aut eum?</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+  <div class="tmb-alert--warning mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Warning</div>
+        <div class="tmb-content"><strong>.tmb-alert--warning</strong>: Fusce nulla velit, tempus vestibulum elementum eu, consequat ultrices ex. Nullam mollis commodo nisl, vel aliquam diam euismod vitae. Nulla congue interdum metus nec dignissim. Nunc sagittis nisi ac arcu interdum, eget pharetra nibh lobortis. Nulla diam sem, fringilla quis iaculis ut, aliquet id ligula. Etiam eu elit id sapien sagittis dictum. Cras id justo lacinia tellus dictum aliquet sit amet eu ligula. Donec dolor felis, auctor at accumsan eu, congue sit amet nibh. Aenean auctor auctor nulla a imperdiet. Suspendisse hendrerit blandit mi, at tempus ipsum pharetra ac. Praesent vitae erat vulputate, dictum nunc ultrices, accumsan mi. Morbi ornare ex velit, vitae ultrices ex consequat eu.
+
+          Proin augue odio, congue id ante non, cursus venenatis tellus. Integer facilisis libero id quam tincidunt lobortis. Suspendisse eu odio vel quam sodales lacinia a eu nulla. Phasellus imperdiet hendrerit ligula, ut maximus risus venenatis sit amet. Pellentesque ac enim lectus. Duis scelerisque felis ut nisi pretium, et consectetur diam elementum. Donec semper egestas turpis eget dignissim. Ut a turpis eget diam sodales rutrum. Ut ac purus nec felis finibus condimentum pretium nec leo. Sed pharetra, ipsum et mattis tempor, neque felis varius est, at mattis justo odio eu sem. Cras vitae maximus mauris, eget pharetra massa. Donec quis sapien nunc.</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+
+  <div class="tmb-alert--error mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Error</div>
+        <div class="tmb-content"><strong>.tmb-alert--error</strong>: Lorem ipsum dolor sit amet voluptas veniam facilis?</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+  <div class="tmb-alert--bug mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Error</div>
+        <div class="tmb-content"><strong>.tmb-alert--bug</strong>: Lorem ipsum dolor sit amet voluptas veniam facilis?</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+  <div class="tmb-alert--cross mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Error</div>
+        <div class="tmb-content"><strong>.tmb-alert--cross</strong>: Lorem ipsum dolor sit amet voluptas veniam facilis?</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+
+  <h2>Weather alerts</h2>
+
+  <div class="tmb-alert--heatwave-warning mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Heat</div>
+        <div class="tmb-content"><strong>.tmb-alert--heatwave-warning</strong>: high temperatures this afternoon. Stay in the shade and drink water.</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+  <div class="tmb-alert--heatwave mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Heatwave</div>
+        <div class="tmb-content"><strong>.tmb-alert--heatwave</strong>: very high temperatures until Friday. Drink water regularly and avoid going out in the hottest hours.</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+  <div class="tmb-alert--storm-warning mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Strong wind</div>
+        <div class="tmb-content"><strong>.tmb-alert--storm-warning</strong>: gusts up to 80 km/h this evening. Be careful near the trees.</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+  <div class="tmb-alert--storm mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Storm</div>
+        <div class="tmb-content"><strong>.tmb-alert--storm</strong>: gusts up to 120 km/h expected tonight. Secure the objects that could be blown away.</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+  <div class="tmb-alert--thunderstorm-warning mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Thunderstorms</div>
+        <div class="tmb-content"><strong>.tmb-alert--thunderstorm-warning</strong>: local thunderstorms possible tonight. Keep informed.</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+  <div class="tmb-alert--thunderstorm mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Violent thunderstorms</div>
+        <div class="tmb-content"><strong>.tmb-alert--thunderstorm</strong>: violent thunderstorms with hail this afternoon. Avoid trips and stay away from trees.</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+  <div class="tmb-alert--snow-warning mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Snow</div>
+        <div class="tmb-content"><strong>.tmb-alert--snow-warning</strong>: light snow expected tomorrow morning. The roads may be slippery.</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+  <div class="tmb-alert--snow mb-3 justify-between" x-data="{ alertIsVisible: true }" x-show="alertIsVisible" role="alert">
+    <div class="tmb-first-block">
+      <div class="tmbi" aria-hidden="true"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">Snow and ice</div>
+        <div class="tmb-content"><strong>.tmb-alert--snow</strong>: snow and black ice on the roads tomorrow morning. Drive carefully, or postpone your trips.</div>
+      </div>
+    </div>
+    <button class="tmbi-close-circle tmbi-lg" @click="alertIsVisible = false" aria-label="dismiss alert"></button>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

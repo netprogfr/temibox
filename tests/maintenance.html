@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maintenance · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Maintenance</h1>
+
+<div data-component="tag"></div>
+<div data-component="template">
+
+  <h2>1. Image as a background</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--cover">
+      <img class="tmb-template--image" src="img/cover.svg" alt="">
+      <div class="tmb-template--content">
+        <span class="tmb-tag--orange">Maintenance</span>
+        <h2 class="tmb-h1">We will be back soon</h2>
+        <p>The site is under maintenance: we are improving it. It will be back in a few hours.</p>
+        <p><strong>Expected back:</strong> today, 6 pm.</p>
+        <p>An emergency? Write to <a href="mailto:contact@example.com">contact@example.com</a>.</p>
+      </div>
+    </section>
+  </div>
+
+  <h2>2. Two columns: image, text</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--split">
+      <img class="tmb-template--image" src="img/image-tall.svg" alt="">
+      <div class="tmb-template--content">
+        <span class="tmb-tag--orange">Maintenance</span>
+        <h2 class="tmb-h1">We will be back soon</h2>
+        <p>The site is under maintenance: we are improving it. It will be back in a few hours.</p>
+        <p><strong>Expected back:</strong> today, 6 pm.</p>
+        <p>An emergency? Write to <a href="mailto:contact@example.com">contact@example.com</a>.</p>
+      </div>
+    </section>
+  </div>
+
+  <h2>3. Two columns: text, image</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--split tmb-template--reverse">
+      <img class="tmb-template--image" src="img/image-tall.svg" alt="">
+      <div class="tmb-template--content">
+        <span class="tmb-tag--orange">Maintenance</span>
+        <h2 class="tmb-h1">We will be back soon</h2>
+        <p>The site is under maintenance: we are improving it. It will be back in a few hours.</p>
+        <p><strong>Expected back:</strong> today, 6 pm.</p>
+        <p>An emergency? Write to <a href="mailto:contact@example.com">contact@example.com</a>.</p>
+      </div>
+    </section>
+  </div>
+
+  <h2>4. Under construction, with a countdown</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--cover">
+      <img class="tmb-template--image" src="img/cover.svg" alt="">
+      <div class="tmb-template--content">
+        <span class="tmb-tag--teal">Coming soon</span>
+        <h2 class="tmb-h1">Site under construction</h2>
+        <p>Our new site is being built. It opens in:</p>
+        <div id="construction-clock" class="tmb-clock" data-component="clock" data-clock="countdown" data-clock-date="2027-01-09T09:00:00+01:00" data-clock-end="The site is open!"></div>
+        <p>Meanwhile, write to <a href="mailto:contact@example.com">contact@example.com</a>.</p>
+      </div>
+    </section>
+    <script>
+      // Demo: the opening in one month from now.
+      document.getElementById('construction-clock').dataset.clockDate = new Date(Date.now() + 30 * 86400000).toISOString();
+    </script>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

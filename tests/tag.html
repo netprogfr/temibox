@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tag · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Tag</h1>
+
+<div data-component="tag">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <!-- Colors: tmb-tag (default), tmb-tag--primary, --secondary, --red, --orange,
+           --gold, --yellow, --green, --lime, --teal, --blue, --violet, --fuchsia,
+           --pink, --silver, --black -->
+      <span class="tmb-tag--teal">Tag</span>
+
+      <!-- Badge, NEW tag -->
+      <span class="tmb-badge">Badge</span>
+      <span class="tmb-new">New</span>
+
+      <!-- With an icon (tmbi-*) -->
+      <span class="tmb-tag tmbi-mail">Mail</span>
+
+      <!-- As a link -->
+      <a href="..." class="tmb-tag--blue">Drupal</a>
+    </section>
+
+      <h2>Main colors</h2>
+
+      <span class="tmb-tag">.tmb-tag</span>
+      <span class="tmb-badge">.tmb-badge</span>
+      <span class="tmb-tag--primary">.tmb-tag--primary</span>
+      <span class="tmb-tag--secondary">.tmb-tag--secondary</span>
+
+      <h2>Other colors</h2>
+      <div>
+        <div class="flex mb-3">
+          <div class="tmb-tag--red">
+            .tmb-tag--red
+          </div>
+        </div>
+        <div class="flex mb-3">
+          <div class="tmb-tag--orange">
+            .tmb-tag--orange
+          </div>
+        </div>
+        <div class="flex mb-3">
+          <div class="tmb-tag--gold">
+            .tmb-tag--gold
+          </div>
+        </div>
+        <div class="flex mb-3">
+          <div class="tmb-tag--yellow">
+            .tmb-tag--yellow
+          </div>
+        </div>
+        <div class="flex mb-3">
+          <div class="tmb-tag--green">
+            .tmb-tag--green
+          </div>
+        </div>
+        <div class="flex mb-3">
+          <div class="tmb-tag--lime">
+            .tmb-tag--lime
+          </div>
+        </div>
+        <div class="flex mb-3">
+          <div class="tmb-tag--teal">
+            .tmb-tag--teal
+          </div>
+        </div>
+        <div class="flex mb-3">
+          <div class="tmb-tag--blue">
+            .tmb-tag--blue
+          </div>
+        </div>
+        <div class="flex mb-3">
+          <div class="tmb-tag--violet">
+            .tmb-tag--violet
+          </div>
+        </div>
+        <div class="flex mb-3">
+          <div class="tmb-tag--fuchsia">
+            .tmb-tag--fuchsia
+          </div>
+        </div>
+        <div class="flex mb-3">
+          <div class="tmb-tag--pink">
+            .tmb-tag--pink
+          </div>
+        </div>
+        <div class="flex mb-3">
+          <div class="tmb-tag--silver">
+            .tmb-tag--silver
+          </div>
+          <div class="tmb-tag--black">
+            .tmb-tag--black
+          </div>
+        </div>
+      </div>
+
+      <h2>Tag NEW</h2>
+      <span class="tmb-new">.tmb-new</span>
+
+      <h2>With icons</h2>
+      <span class="tmb-tag tmbi">.tmb-tag + tmbi</span>
+      <span class="tmb-tag tmbi-mail">.tmb-tag + tmbi-mail</span>
+      <span class="tmb-tag--pink tmbi-mail">.tmb-tag--pink + tmbi-mail</span>
+
+  </section>
+</div>
+</main>
+</body>
+</html>

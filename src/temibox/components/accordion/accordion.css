@@ -1,0 +1,72 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* DETAILS */
+
+/* Reset */
+details summary::-webkit-details-marker { @apply hidden; }
+details summary { @apply list-none; }
+
+details {
+
+  --tmb-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z'/%3E%3C/svg%3E");
+
+  @apply border-y-1 border-y-silver-300;
+
+  summary { 
+    
+    @apply flex items-center justify-between gap-3 px-3 py-2 cursor-pointer 
+    hover:bg-silver-100 dark:hover:bg-silver-800; 
+
+    /* Chevron on the right: SVG mask (Remix Icon 4.6.0, arrow-down-s-line),
+       in the color of the text, without the icons extension. */
+    &::after {
+      content: "";
+      @apply shrink-0 size-5 bg-current transition-transform duration-200;
+      -webkit-mask: var(--tmb-chevron) center / contain no-repeat;
+      mask: var(--tmb-chevron) center / contain no-repeat;
+    }
+  }
+
+  /* Open: chevron upwards. */
+  &[open] > summary::after { @apply rotate-180; }
+
+  & > details,
+  & > div,
+  & > p {
+
+    @apply m-4;
+  }
+}
+
+.tmb-details-group {
+
+  @apply border-y-1 border-y-silver-300;
+
+  details { @apply border-y-0 border-t-1 border-t-silver-300; }
+  details:first-child { @apply border-t-0; }
+}
+
+/* Smooth opening and closing: the height of the content goes from 0 to
+   auto (where ::details-content and interpolate-size are supported; else
+   the content shows at once). Off with data-motion="off" and for the
+   visitors who prefer reduced motion (core.css). */
+@supports selector(::details-content) {
+  details { interpolate-size: allow-keywords; }
+
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition: block-size 250ms ease, content-visibility 250ms allow-discrete;
+  }
+
+  details[open]::details-content { block-size: auto; }
+}
+
+}

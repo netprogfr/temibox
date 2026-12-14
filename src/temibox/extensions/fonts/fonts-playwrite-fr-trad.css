@@ -1,0 +1,20 @@
+/* Font: Playwrite FR Trad (OFL-1.1), one file (latin characters), weights 100 to 400, from @fontsource-variable/playwrite-fr-trad (Fontsource).
+ * Self-hosted: no request to a font CDN. See fonts.css.
+ *
+ * <html data-font-text="playwrite-fr-trad">       text of the page (--font-sans)
+ * <html data-font-headings="playwrite-fr-trad">   headings (--font-heading)
+ * <html data-font-logo="playwrite-fr-trad">       logo / site name (--font-logo)
+ */
+
+/* playwrite-fr-trad-fallback-wght-normal */
+@font-face {
+  font-family: 'Playwrite FR Trad';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 400;
+  src: url('./files/playwrite-fr-trad-fallback-wght-normal.woff2') format('woff2-variations');
+}
+
+:root[data-font-text="playwrite-fr-trad"] { --font-sans: 'Playwrite FR Trad', ui-sans-serif, system-ui, sans-serif; }
+:root[data-font-headings="playwrite-fr-trad"] { --font-heading: 'Playwrite FR Trad', var(--font-sans); }
+:root[data-font-logo="playwrite-fr-trad"] { --font-logo: 'Playwrite FR Trad', var(--font-sans); }

@@ -1,0 +1,91 @@
+/* COLORS */
+/* ============================================================================== */
+
+/* Text or icon  */
+
+.tmb-text, 
+.tmb-text--primary, .tmbi--primary:before { @apply text-primary-700 dark:text-primary-400; }
+.tmb-text--secondary, .tmbi--secondary:before { @apply text-secondary-700 dark:text-secondary-400; }
+
+.tmb-text--blue, .tmbi--blue:before { @apply text-blue-700 dark:text-blue-400; }
+.tmb-text--fuchsia, .tmbi--fuchsia:before { @apply text-fuchsia-700 dark:text-fuchsia-400; }
+.tmb-text--gold, .tmbi--gold:before { @apply text-gold-700 dark:text-gold-400; }
+.tmb-text--green, .tmbi--green:before { @apply text-green-700 dark:text-green-400; }
+.tmb-text--lime, .tmbi--lime:before { @apply text-lime-700 dark:text-lime-400; }
+.tmb-text--orange, .tmbi--orange:before { @apply text-orange-700 dark:text-orange-400; }
+.tmb-text--pink, .tmbi--pink:before { @apply text-pink-700 dark:text-pink-400; }
+.tmb-text--red, .tmbi--red:before { @apply text-red-700 dark:text-red-400; }
+.tmb-text--black, .tmbi--black:before { @apply text-black-900 dark:text-black-300; }
+.tmb-text--silver, .tmbi--silver:before { @apply text-silver-700 dark:text-silver-400; }
+.tmb-text--teal, .tmbi--teal:before { @apply text-teal-700 dark:text-teal-400; }
+.tmb-text--violet, .tmbi--violet:before { @apply text-violet-900 dark:text-violet-400; }
+.tmb-text--yellow, .tmbi--yellow:before { @apply text-yellow-800 dark:text-yellow-400; }
+
+/* ----------------------------------------------------------------------------- */
+/* Background */
+
+.tmb-bg, .tmb-bg--primary  { @apply bg-primary-100 dark:bg-primary-950; }
+.tmb-bg--secondary  { @apply bg-secondary-200 dark:bg-secondary-800; }
+
+/* Dark variants (-dark): dark background and white text, in light mode too
+   (black is already dark). */
+.tmb-bg--primary-dark { @apply bg-primary-800 text-white dark:bg-primary-900; }
+.tmb-bg--secondary-dark { @apply bg-secondary-800 text-white dark:bg-secondary-900; }
+.tmb-bg--blue-dark { @apply bg-blue-800 text-white dark:bg-blue-900; }
+.tmb-bg--fuchsia-dark { @apply bg-fuchsia-800 text-white dark:bg-fuchsia-900; }
+.tmb-bg--gold-dark { @apply bg-gold-800 text-white dark:bg-gold-900; }
+.tmb-bg--green-dark { @apply bg-green-800 text-white dark:bg-green-900; }
+.tmb-bg--lime-dark { @apply bg-lime-800 text-white dark:bg-lime-900; }
+.tmb-bg--orange-dark { @apply bg-orange-800 text-white dark:bg-orange-900; }
+.tmb-bg--pink-dark { @apply bg-pink-800 text-white dark:bg-pink-900; }
+.tmb-bg--red-dark { @apply bg-red-800 text-white dark:bg-red-900; }
+.tmb-bg--silver-dark { @apply bg-silver-800 text-white dark:bg-silver-900; }
+.tmb-bg--teal-dark { @apply bg-teal-800 text-white dark:bg-teal-900; }
+.tmb-bg--violet-dark { @apply bg-violet-800 text-white dark:bg-violet-900; }
+.tmb-bg--yellow-dark { @apply bg-yellow-800 text-white dark:bg-yellow-900; }
+
+/* White: on a white page, separated by a bottom border; in dark mode, the
+   page background. */
+.tmb-bg--white { @apply bg-white border-b border-silver-200 dark:bg-transparent dark:border-silver-800; }
+
+.tmb-bg--blue  { @apply bg-blue-100 dark:bg-blue-950; }
+.tmb-bg--fuchsia { @apply bg-fuchsia-100 dark:bg-fuchsia-950; }
+.tmb-bg--gold { @apply bg-gold-100 dark:bg-gold-950; }
+.tmb-bg--green { @apply bg-green-100 dark:bg-green-950; }
+.tmb-bg--lime { @apply bg-lime-50 dark:bg-lime-950; }
+.tmb-bg--orange { @apply bg-orange-100 dark:bg-orange-800; }
+.tmb-bg--pink { @apply bg-pink-100 dark:bg-pink-950; }
+.tmb-bg--red { @apply bg-red-100 dark:bg-red-950; }
+/* Black: dark background and white text, like the black buttons. Also the
+   theme color (tmb-bg) of the black primary color: the condition is in
+   :where() on the element itself (not an ancestor selector), so that it
+   still matches inside @scope (Drupal theme). */
+.tmb-bg--black,
+:is(.tmb-bg, .tmb-bg--primary):where([data-primary="black"], [data-primary="black"] *) {
+  @apply bg-black-800 text-white dark:bg-black-950;
+}
+.tmb-bg--silver { @apply bg-silver-200 dark:bg-silver-800; }
+.tmb-bg--teal { @apply bg-teal-100 dark:bg-teal-950; }
+.tmb-bg--violet { @apply bg-violet-100 dark:bg-violet-950; }
+.tmb-bg--yellow { @apply bg-yellow-50 dark:bg-yellow-800; }
+
+/* ----------------------------------------------------------------------------- */
+/* Border */
+
+.tmb-border-left, [class*="tmb-border-left--"] { @apply border-l-5; }
+
+.tmb-border-left, .tmb-border-left--primary { @apply border-l-primary-500; }
+.tmb-border-left--secondary { @apply border-l-secondary-500; }
+
+.tmb-border-left--blue { @apply border-l-blue-500; }
+.tmb-border-left--fuchsia { @apply border-l-fuchsia-500; }
+.tmb-border-left--gold { @apply border-l-gold-500; }
+.tmb-border-left--green { @apply border-l-green-500; }
+.tmb-border-left--lime { @apply border-l-lime-500; }
+.tmb-border-left--orange { @apply border-l-orange-500; }
+.tmb-border-left--pink { @apply border-l-pink-500; }
+.tmb-border-left--red { @apply border-l-red-500; }
+.tmb-border-left--black { @apply border-l-black-800 dark:border-l-black-300; }
+.tmb-border-left--silver { @apply border-l-silver-500; }
+.tmb-border-left--violet { @apply border-l-violet-500; }
+.tmb-border-left--yellow { @apply border-l-yellow-500; }

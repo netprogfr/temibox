@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navigation · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Navigation</h1>
+
+<div data-component="nav">
+
+    <section class="test-default">
+      <header class="tmb-header"></header>
+
+      <nav class="tmb-nav" data-component="nav" x-data="nav" aria-label="Main">
+        <div class="tmb-nav--block tmb-container">
+          <button type="button" class="tmb-nav--toggle" @click="toggle()" :class="icon" :aria-expanded="open" aria-controls="main-menu-preview">Menu</button>
+          <ul class="tmb-nav--menu" id="main-menu-preview" :class="{ 'is-open': open }">
+            <li><a href="/" aria-current="page">Home</a></li>
+            <li>
+              <button type="button" class="tmb-nav--parent" aria-controls="sub-components-preview">Components</button>
+              <ul class="tmb-nav--sub" id="sub-components-preview">
+                <li><a href="/components/banner">Banner</a></li>
+                <li><a href="/components/button">Button</a></li>
+              </ul>
+            </li>
+            <li><a href="/about">About</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <section class="tmb-banner"></section>
+    </section>
+
+  <h2>Example</h2>
+
+  <div class="rounded-lg ring-1 ring-silver-950/10 dark:ring-silver-50/10">
+    <div class="px-4 py-3 font-bold">Header</div>
+
+    <nav class="tmb-nav border-t border-t-silver-200 dark:border-t-silver-800" x-data="nav" aria-label="Example">
+      <div class="tmb-nav--block px-1">
+        <button type="button" class="tmb-nav--toggle" @click="toggle()" :class="icon" :aria-expanded="open" aria-controls="nav-example">Menu</button>
+        <ul class="tmb-nav--menu" id="nav-example" :class="{ 'is-open': open }">
+          <li><a href="#" aria-current="page">Home</a></li>
+          <li>
+            <button type="button" class="tmb-nav--parent" aria-controls="nav-example-components">Components</button>
+            <ul class="tmb-nav--sub" id="nav-example-components">
+              <li><a href="#">Banner</a></li>
+              <li><a href="#">Button</a></li>
+              <li><a href="#">Card</a></li>
+              <li><a href="#">Navigation</a></li>
+            </ul>
+          </li>
+          <li>
+            <button type="button" class="tmb-nav--parent" aria-controls="nav-example-docs">Documentation</button>
+            <ul class="tmb-nav--sub" id="nav-example-docs">
+              <li><a href="#">Installation</a></li>
+              <li><a href="#">Configuration</a></li>
+              <li><a href="#">With Drupal</a></li>
+            </ul>
+          </li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="tmb-banner tmb-bg px-4 py-6 rounded-b-lg" style="margin-bottom: 0"><div class="tmb-h2 m-0">Banner</div></div>
+  </div>
+
+  <h2>Mega menu</h2>
+
+  <div class="rounded-lg ring-1 ring-silver-950/10 dark:ring-silver-50/10">
+    <div class="px-4 py-3 font-bold">Header</div>
+
+    <nav class="tmb-nav border-t border-t-silver-200 dark:border-t-silver-800" x-data="nav" aria-label="Example with a mega menu">
+      <div class="tmb-nav--block px-1">
+        <button type="button" class="tmb-nav--toggle" @click="toggle()" :class="icon" :aria-expanded="open" aria-controls="nav-mega-example">Menu</button>
+        <ul class="tmb-nav--menu" id="nav-mega-example" :class="{ 'is-open': open }">
+          <li><a href="#">Home</a></li>
+          <li>
+            <button type="button" class="tmb-nav--parent" aria-controls="nav-mega-company">Company</button>
+            <div class="tmb-nav--mega" id="nav-mega-company">
+              <div class="tmb-nav--mega-col">
+                <p class="tmb-nav--mega-title">Discover</p>
+                <ul>
+                  <li><a href="#">Who we are</a></li>
+                  <li><a href="#">Our history</a></li>
+                  <li><a href="#">Our team</a></li>
+                  <li><a href="#">Careers</a></li>
+                  <li><a href="#">Press</a></li>
+                </ul>
+              </div>
+              <div class="tmb-nav--mega-col">
+                <p class="tmb-nav--mega-title">Services</p>
+                <ul>
+                  <li><a href="#">Consulting</a></li>
+                  <li><a href="#">Training</a></li>
+                  <li><a href="#">Support</a></li>
+                  <li><a href="#">Hosting</a></li>
+                  <li><a href="#">Maintenance</a></li>
+                  <li><a href="#">Audit</a></li>
+                </ul>
+              </div>
+              <div class="tmb-nav--mega-col">
+                <p class="tmb-nav--mega-title">Resources</p>
+                <ul>
+                  <li><a href="#">Documentation</a></li>
+                  <li><a href="#">Tutorials</a></li>
+                  <li><a href="#">Blog</a></li>
+                  <li><a href="#">Webinars</a></li>
+                </ul>
+              </div>
+              <div class="tmb-nav--mega-col">
+                <p class="tmb-nav--mega-title">Help</p>
+                <ul>
+                  <li><a href="#">FAQ</a></li>
+                  <li><a href="#">Contact</a></li>
+                  <li><a href="#">Accessibility</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="tmb-nav--parent" aria-controls="nav-mega-docs">Documentation</button>
+            <ul class="tmb-nav--sub" id="nav-mega-docs">
+              <li><a href="#">Installation</a></li>
+              <li><a href="#">With Drupal</a></li>
+            </ul>
+          </li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+</div>
+
+<h2>Search in the bar</h2>
+<nav class="tmb-nav tmb-nav--search" x-data="nav" aria-label="Main, with a search" data-component="nav">
+  <div class="tmb-container tmb-nav--block">
+    <button type="button" class="tmb-nav--toggle" aria-controls="menu-search" :aria-expanded="open" :class="icon" @click="toggle()">Menu</button>
+    <ul id="menu-search" class="tmb-nav--menu" :class="{ 'is-open': open }"><li><a href="#" aria-current="page">Home</a></li><li><a href="#">About</a></li></ul>
+    <div class="tmb-nav--search-zone" data-component="input">
+      <form class="tmb-search" role="search" action="#" data-component="search">
+        <label for="q-nav" class="sr-only">Search</label>
+        <input type="search" id="q-nav" name="q" placeholder="Search">
+        <button type="submit" class="tmb-search--button tmb-search--icon tmbi-search"><span class="sr-only">Search</span></button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<h2>Short menu, with the Menu button up to xl</h2>
+<nav class="tmb-nav tmb-nav--short tmb-nav--short-xl" x-data="nav" aria-label="Short menu, xl" data-component="nav">
+  <button type="button" class="tmb-nav--toggle" aria-controls="menu-short-xl" :aria-expanded="open" :class="icon" @click="toggle()">Menu</button>
+  <ul id="menu-short-xl" class="tmb-nav--menu" :class="{ 'is-open': open }">
+    <li><a href="#" aria-current="page">Home</a></li>
+    <li>
+      <button type="button" class="tmb-nav--parent" aria-controls="sub-short-xl">Documentation</button>
+      <ul id="sub-short-xl" class="tmb-nav--sub"><li><a href="#">Install</a></li><li><a href="#">Components</a></li></ul>
+    </li>
+    <li><a href="#">About</a></li>
+  </ul>
+</nav>
+</main>
+</body>
+</html>

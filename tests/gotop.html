@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go to top · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Go to top</h1>
+
+<div data-component="gotop">
+
+    <section class="test-default">
+      <a href="#top" class="tmb-gotop tmbi-chevron-up" data-gotop-offset="-1" style="position: static">
+        <span class="tmb-gotop--label">Go to top</span>
+      </a>
+    </section>
+
+  <h2 class="mt-0">Structure</h2>
+
+  <!-- The button of this page: shown after 200px. -->
+  <a href="#top" class="tmb-gotop tmbi-chevron-up" data-gotop-offset="200">
+    <span class="tmb-gotop--label">Go to top</span>
+  </a>
+
+  <!-- Room to scroll. -->
+  <div class="h-[120vh]" aria-hidden="true"></div>
+
+</div>
+</main>
+</body>
+</html>

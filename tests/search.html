@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search bar · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Search bar</h1>
+
+<div data-component="search">
+<div data-component="input" hidden></div>
+
+    <section class="test-default">
+      <!-- tmb-search--icon: icon only; tmb-search--lg: larger -->
+      <form class="tmb-search" data-component="search" role="search" action="/search">
+        <label class="sr-only" for="search-q-preview">Search the site</label>
+        <input type="search" id="search-q-preview" name="q" placeholder="Search">
+        <button type="submit" class="tmb-search--button tmbi-search">Search</button>
+      </form>
+
+      <!-- Icon only -->
+      <button type="submit" class="tmb-search--button tmbi-search"><span class="sr-only">Search</span></button>
+    </section>
+
+  <h2>Default</h2>
+
+  <form class="tmb-search max-w-xl" role="search" action="#" onsubmit="return false">
+    <label class="sr-only" for="search-ex-1">Search the site</label>
+    <input type="search" id="search-ex-1" name="q" placeholder="Search">
+    <button type="submit" class="tmb-search--button tmbi-search">Search</button>
+  </form>
+
+  <h2>Icon only</h2>
+
+  <form class="tmb-search tmb-search--icon max-w-md" role="search" action="#" onsubmit="return false">
+    <label class="sr-only" for="search-ex-2">Search the site</label>
+    <input type="search" id="search-ex-2" name="q" placeholder="Search">
+    <button type="submit" class="tmb-search--button tmbi-search"><span class="sr-only">Search</span></button>
+  </form>
+
+  <h2>Large</h2>
+
+  <form class="tmb-search tmb-search--lg" role="search" action="#" onsubmit="return false">
+    <label class="sr-only" for="search-ex-3">Search the site</label>
+    <input type="search" id="search-ex-3" name="q" placeholder="Search">
+    <button type="submit" class="tmb-search--button tmbi-search">Search</button>
+  </form>
+
+</div>
+</main>
+</body>
+</html>

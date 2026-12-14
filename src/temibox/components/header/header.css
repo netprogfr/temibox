@@ -1,0 +1,378 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Header */
+/* ============================================================================== */
+
+/*
+ * Header of the site: three zones, then the main navigation against it.
+ *
+ * <div class="tmb-masthead" data-component="header">        header + nav
+ *   <header class="tmb-header">
+ *     <div class="tmb-container tmb-header--block">
+ *       <div class="tmb-header--left">logo, site name</div>
+ *       <div class="tmb-header--center">search bar</div>
+ *       <div class="tmb-header--right">log in, display switcher</div>
+ *     </div>
+ *   </header>
+ *   <nav class="tmb-nav" x-data="nav" data-component="nav">...</nav>
+ * </div>
+ *
+ * - Short menu (2 to 6 links) in place of the search: a
+ *   <nav class="tmb-nav tmb-nav--short"> in .tmb-header--center (see the
+ *   nav component); the navigation under the header is then left out.
+ *
+ * - Zones: logo on the start side, search in the middle, buttons on the end
+ *   side; below 768px, the search goes on its own row under them.
+ * - .tmb-masthead: the header and the navigation against it (no space
+ *   between them), with the background of the page. Optional: the header
+ *   alone (.tmb-header) still works.
+ *
+ * Scrolling (header.ts), on .tmb-masthead:
+ * - data-masthead-sticky="nav": the header scrolls away, the navigation
+ *   stays at the top of the window.
+ * - data-masthead-sticky="all": the header and the navigation stay at the
+ *   top.
+ * - data-masthead-reveal: the header and the navigation come back as soon
+ *   as the page is scrolled up (and leave when it is scrolled down). With
+ *   data-masthead-sticky="nav", the navigation stays while scrolling down.
+ * The anchors of the page are not hidden under the fixed part
+ * (scroll-padding-top). Without JavaScript: not fixed.
+ *
+ * Long site name (schools, associations...): .tmb-header--long on the
+ * header. The name wraps onto several lines, smaller, with an optional line
+ * above or below it (academy, town...); the search is more compact (14rem,
+ * 18rem from 1024px) so that the name gets the room:
+ *
+ * <header class="tmb-header tmb-header--long">
+ *   <div class="tmb-container tmb-header--block">
+ *     <div class="tmb-header--left">
+ *       <a href="/" class="tmb-header--logo" rel="home">
+ *         <img src="logo.webp" alt="" width="48" height="48">      (optional)
+ *         <span class="tmb-header--name">Collège Jean-Jacques Rousseau…</span>
+ *         <span class="tmb-header--tagline">Académie de Grenoble</span>   (optional)
+ *       </a>
+ *     </div>
+ *     ...
+ *
+ * Tagline (.tmb-header--tagline): a line under the name, in any header.
+ * Brand (.tmb-header--brand, in the start zone): an institutional logo
+ * before the logo link of the site.
+ *
+ * Compact header (.tmb-header--compact): one row, a little taller than the
+ * navigation bar, fixed at the top of the window (data-masthead-sticky="all"
+ * on .tmb-masthead). A small logo image, the compact name, the short menu
+ * (nav component, .tmb-nav--short) in the start zone, the search in the
+ * middle, the buttons on the end side:
+ *
+ * <div class="tmb-masthead" data-component="header" data-masthead-sticky="all">
+ *   <header class="tmb-header tmb-header--compact">
+ *     <div class="tmb-container tmb-header--block">
+ *       <div class="tmb-header--left">
+ *         <a href="/" class="tmb-header--logo" rel="home"><img src="logo.svg" alt="" width="32" height="32"> Site</a>
+ *         <nav class="tmb-nav tmb-nav--short" aria-label="Main menu" data-component="nav">...</nav>
+ *       </div>
+ *       <div class="tmb-header--center">search</div>
+ *       <div class="tmb-header--right">buttons</div>
+ *     </div>
+ *   </header>
+ * </div>
+ *
+ * - Three equal thirds by default (from 1024px); .tmb-header--wide: the
+ *   start zone on two thirds, the search and the buttons in the last third.
+ * - Below 1024px: the logo and the buttons on a row, the menu and the
+ *   search under them.
+ *
+  * Header + hero (.tmb-masthead--cover): the whole width and the height of
+ * the window, on an image; the header over the image, the menu always with
+ * its "Menu" button (nav component, .tmb-nav--burger) in the end zone, the
+ * card of the hero component below:
+ *
+ * <div class="tmb-masthead tmb-masthead--cover" data-component="header">
+ *   <img class="tmb-masthead--image" src="..." alt="">       (decorative)
+ *   <header class="tmb-header">
+ *     <div class="tmb-container tmb-header--block">
+ *       <div class="tmb-header--left">logo</div>
+ *       <div class="tmb-header--center">search (optional)</div>
+ *       <div class="tmb-header--right">
+ *         log in, switcher...
+ *         <nav class="tmb-nav tmb-nav--burger" x-data="nav" data-component="nav">...</nav>
+ *       </div>
+ *     </div>
+ *   </header>
+ *   <section class="tmb-masthead--hero" data-component="hero" aria-labelledby="...">
+ *     <div class="tmb-container">
+ *       <div class="tmb-hero--card">kicker, title, text, buttons</div>
+ *     </div>
+ *   </section>
+ * </div>
+ *
+ * - The text of the header is white, on a dark veil over the image; the
+ *   menu opens in a panel under its button.
+ * - Card on the start side; .tmb-hero--center or .tmb-hero--end on
+ *   .tmb-masthead--hero to place it; .tmb-masthead--bottom: at the bottom
+ *   of the image instead of the middle.
+ * - .tmb-masthead--bare on .tmb-masthead--hero: no card, the title (large,
+ *   white) and the text (on a dark band) directly on the image.
+ * - data-masthead-sticky and data-masthead-reveal have no effect on it.
+ */
+
+.tmb-header {
+  @apply p-2 flex justify-between items-center border-b-1 border-b-gray-200 dark:border-b-silver-800;
+
+  .tmb-header--block {
+    @apply grid w-full items-center gap-x-4 gap-y-3 py-2;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "left right"
+      "center center";
+
+    @variant md {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "left center right";
+    }
+
+    .tmb-header--logo {
+      font-family: var(--font-heading);
+      font-weight: var(--font-heading-weight);
+      font-style: var(--font-heading-style);
+    }
+
+    .tmb-header--left {
+      @apply flex items-center min-w-0;
+      grid-area: left;
+    }
+
+    /* Search: centered, not wider than 32rem. Empty: no row on phones. */
+    .tmb-header--center {
+      @apply w-full max-w-lg justify-self-center;
+      grid-area: center;
+
+      &:empty { @apply hidden; }
+
+      /* A short menu (nav component, .tmb-nav--short) in place of the
+         search: as wide as its links. */
+      &:has(> .tmb-nav--short) { @apply max-w-none w-auto min-w-0; }
+    }
+
+    .tmb-header--right {
+      @apply flex items-center justify-end gap-2;
+      grid-area: right;
+    }
+  }
+}
+
+/* Long site name: the name on several lines, a compact search. */
+.tmb-header--long {
+  .tmb-header--block {
+    @variant md {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+    }
+
+    .tmb-header--center {
+      @apply md:w-56 lg:w-72 md:justify-self-end;
+    }
+  }
+
+  /* Logo link: the image, then the name and its line in a column. */
+  .tmb-header--logo {
+    @apply grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 no-underline text-inherit;
+
+    & > img { @apply row-span-2 h-12 w-auto shrink-0; }
+    & > :not(img) { @apply col-start-2; }
+    &:not(:has(> img)) { @apply grid-cols-1; }
+    &:not(:has(> img)) > :not(img) { @apply col-start-1; }
+  }
+
+  .tmb-header--name {
+    @apply block text-lg md:text-xl leading-tight text-balance font-bold;
+  }
+}
+
+/* Line under the name (academy, town, slogan...), long name or not. */
+.tmb-header--tagline {
+  @apply block mt-0.5 text-sm md:text-[.9375rem] font-normal not-italic text-silver-600 dark:text-silver-400;
+  font-family: var(--font-sans);
+}
+
+/* Brand: an institutional logo, then the logo and the name of the site. */
+.tmb-header--brand { @apply flex items-center gap-6; }
+
+/* Compact header: one row, small logo, the short menu next to it. */
+.tmb-header--compact {
+  @apply py-1;
+
+  .tmb-header--block {
+    @apply py-1 gap-y-2;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "left right"
+      "center center";
+
+    @variant lg {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-areas: "left center right";
+    }
+
+    .tmb-header--left {
+      @apply flex-wrap lg:flex-nowrap gap-x-4 gap-y-1;
+
+      & > .tmb-nav--short { @apply min-w-0 basis-full lg:basis-auto; }
+      & > .tmb-nav--short .tmb-nav--menu { @apply justify-start md:justify-start; }
+      & > .tmb-nav--short .tmb-nav--menu a { @apply py-1.5 px-2.5; }
+    }
+
+    .tmb-header--center { @apply max-w-md; }
+  }
+
+  .tmb-header--logo {
+    @apply inline-flex items-center gap-2 shrink-0 text-lg leading-tight no-underline text-inherit whitespace-nowrap;
+
+    & > img { @apply h-8 w-auto shrink-0; }
+  }
+}
+
+/* Two thirds + one third: the search and the buttons in the last third. */
+.tmb-header--compact.tmb-header--wide .tmb-header--block {
+  @variant lg {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  }
+
+  .tmb-header--center { @apply lg:justify-self-end lg:max-w-none; }
+}
+
+/* A short menu with a "Menu" button (a submenu, many links): the menu
+   needs the whole first row, so the search goes to the second row until 2xl. */
+.tmb-header--compact .tmb-header--block:has(.tmb-nav--toggle) {
+  @variant lg {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "left right"
+      "center center";
+  }
+
+  /* One row: the menu as wide as its links (never under the search), the
+     search in the rest. */
+  @variant 2xl {
+    grid-template-columns: max-content minmax(0, 1fr) auto;
+    grid-template-areas: "left center right";
+  }
+
+  .tmb-header--center { @apply lg:justify-self-start 2xl:justify-self-end; }
+}
+
+/* Header + navigation. */
+.tmb-masthead {
+  @apply relative z-30 bg-white dark:bg-gray-900;
+
+  /* The navigation against the header: a single line between them. */
+  & > .tmb-header { @apply border-b-silver-200 dark:border-b-silver-800; }
+}
+
+/* Fixed (set by header.ts: --tmb-masthead-top, negative to leave the
+   header out of the window and keep the navigation). */
+.tmb-masthead[data-masthead-ready]:is([data-masthead-sticky], [data-masthead-reveal]) {
+  @apply sticky shadow-sm;
+  top: var(--tmb-masthead-top, 0px);
+}
+
+/* Reveal: out of the window while scrolling down. */
+.tmb-masthead[data-masthead-ready][data-masthead-reveal] {
+  @apply transition-transform duration-200 ease-out motion-reduce:transition-none;
+  transform: translateY(var(--tmb-masthead-shift, 0px));
+}
+
+[data-motion="off"] .tmb-masthead[data-masthead-reveal],
+.tmb-masthead[data-masthead-reveal][data-motion="off"] {
+  transition: none;
+}
+
+/* ---- Header + hero (.tmb-masthead--cover) ------------------------------- */
+
+.tmb-masthead--cover {
+  @apply isolate flex flex-col min-h-svh overflow-hidden bg-silver-950 text-white;
+
+  /* Dark veil over the image: the text of the header and the card stay
+     readable on any image. */
+  &::before {
+    content: "";
+    @apply absolute inset-0 -z-10 pointer-events-none;
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0.65), rgb(0 0 0 / 0.2) 40%, rgb(0 0 0 / 0.45));
+  }
+
+  & > .tmb-header { @apply border-b-white/20 dark:border-b-white/20; }
+
+  /* Below 768px: the header lined up with the card (1rem from the edge). */
+  & > .tmb-header .tmb-header--block { @apply px-2 md:px-0; }
+
+  /* Text of the header: white (not in the panel of the menu). */
+  & .tmb-header :is(a, .tmb-header--logo, .tmb-display):not([class*="tmb-btn"], .tmb-nav--menu *) { @apply text-white; }
+
+  /* The menu in the header: no line, its button in white. */
+  & .tmb-nav { @apply border-b-0; }
+
+  & button.tmb-nav--toggle,
+  & button.tmb-nav--toggle:focus { @apply my-0 text-white; }
+
+  & button.tmb-nav--toggle:hover,
+  & button.tmb-nav--toggle:focus-visible { @apply bg-white/15 text-white; }
+
+  /* Opened menu: a panel under its button, on the end side. */
+  & .tmb-nav--burger .tmb-nav--block { @apply relative; }
+
+  & .tmb-nav--burger .tmb-nav--menu.is-open {
+    @apply absolute end-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] max-h-[75svh] overflow-y-auto py-2
+      rounded-lg bg-white text-silver-900 shadow-xl ring-1 ring-black/10
+      dark:bg-silver-900 dark:text-silver-100 dark:ring-white/10;
+  }
+}
+
+.tmb-masthead--image {
+  @apply absolute inset-0 -z-20 size-full object-cover;
+}
+
+/* The hero: the rest of the height, the card in the middle of it. */
+.tmb-masthead--hero {
+  @apply flex flex-1 items-center py-10 md:py-16;
+
+  & > .tmb-container { @apply flex w-full px-4 md:px-0; }
+
+  &.tmb-hero--center > .tmb-container { @apply justify-center text-center; }
+  &.tmb-hero--center .tmb-hero--actions { @apply justify-center; }
+  &.tmb-hero--end > .tmb-container { @apply justify-end; }
+}
+
+/* At the bottom of the image. */
+.tmb-masthead--hero.tmb-masthead--bottom { @apply items-end; }
+
+/* No card: the title and the text on the image. */
+.tmb-masthead--bare .tmb-hero--card {
+  @apply max-w-4xl p-0 rounded-none bg-transparent text-white shadow-none ring-0
+    dark:bg-transparent dark:text-white;
+
+  & .tmb-hero--title {
+    @apply text-4xl md:text-6xl text-white dark:text-white tracking-wide;
+    text-shadow: 0 2px 12px rgb(0 0 0 / 0.6);
+  }
+
+  & .tmb-hero--text {
+    @apply inline px-3 py-1 rounded-sm leading-loose box-decoration-clone
+      bg-black/75 text-white dark:text-white;
+  }
+
+  & .tmb-hero--secondary {
+    @apply text-white ring-white/70 hover:bg-white/15 dark:text-white dark:ring-white/70;
+  }
+}
+
+@media (forced-colors: active) {
+  .tmb-masthead--bare .tmb-hero--card { border: 0; }
+}
+
+}

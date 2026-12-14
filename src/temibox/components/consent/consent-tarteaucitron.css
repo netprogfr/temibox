@@ -1,0 +1,330 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Consent: tarteaucitron.js skin */
+/* ============================================================================== */
+
+/*
+ * The look of the consent component for tarteaucitron.js
+ * (https://tarteaucitron.io), whose own stylesheet is replaced (parameter
+ * useExternalCss: true): bottom banner (orientation "bottom"), preferences
+ * window, cookie button and placeholders of the blocked services.
+ *
+ * tarteaucitron.js builds its markup itself (ids #tarteaucitron*), appended
+ * to <body>: these rules style every element they need, they do not rely on
+ * the base styles of the library. tarteaucitron.js shows and hides the
+ * elements with inline "display" styles.
+ */
+
+#tarteaucitronRoot {
+  --tmb-consent-z: 2147483640;
+  --tmb-consent-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z'/%3E%3C/svg%3E");
+  --tmb-consent-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.05021 8.22168L11.9999 13.1714Z'/%3E%3C/svg%3E");
+  @apply text-base leading-normal text-silver-950 dark:text-silver-100;
+
+  & *,
+  & *::before,
+  & *::after { box-sizing: border-box; }
+
+  & button {
+    @apply m-0 font-[inherit] text-[inherit] leading-snug cursor-pointer;
+  }
+
+  & ul { @apply m-0 p-0 list-none; }
+  & li { @apply m-0 p-0; }
+  & li::before { content: none; }
+  & p { @apply m-0; }
+  & a { @apply text-primary-700 underline dark:text-primary-300; }
+
+  & button:focus-visible,
+  & a:focus-visible { @apply outline-2 outline-offset-2 outline-primary-500; }
+}
+
+.tac_visually-hidden {
+  @apply sr-only;
+}
+
+.tarteaucitron-display-none,
+#tarteaucitronRoot .tarteaucitronHidden { display: none; }
+.tarteaucitron-display-block { display: block; }
+
+/* Not used: scroll progress, credits pictures. */
+#tarteaucitronPercentage,
+#tarteaucitronRoot .tarteaucitronCheck,
+#tarteaucitronRoot .tarteaucitronCross,
+#tarteaucitronRoot .tarteaucitronPlus { display: none !important; }
+
+/* Bottom banner
+   -------------------------------------------------------------------------- */
+
+#tarteaucitronRoot #tarteaucitronAlertBig {
+  @apply hidden fixed inset-x-0 bottom-0 m-0 px-4 py-4
+    bg-white dark:bg-silver-900
+    border-t border-silver-200 dark:border-silver-700
+    shadow-[0_-0.5rem_1.5rem_rgb(0_0_0/0.12)];
+  z-index: var(--tmb-consent-z);
+
+  /* Shown by tarteaucitron.js (inline display: block, hence !important):
+     text, then the actions; side by side on large screens. */
+  &[style*="display: block"] {
+    @apply flex-wrap items-center gap-x-2 gap-y-3;
+    display: flex !important;
+  }
+
+  /* Top banner (orientation "top"). */
+  &.tarteaucitronAlertBigTop { @apply top-0 bottom-auto border-t-0 border-b; }
+}
+
+#tarteaucitronRoot #tarteaucitronDisclaimerAlert {
+  @apply block basis-full text-sm leading-relaxed;
+
+  @variant lg { @apply basis-0 grow mr-6; }
+}
+
+/* Accept and refuse: same style (CNIL guidelines). */
+#tarteaucitronRoot #tarteaucitronPersonalize,
+#tarteaucitronRoot #tarteaucitronPersonalize2,
+#tarteaucitronRoot #tarteaucitronAllDenied2 {
+  @apply inline-flex items-center justify-center min-h-10 px-4 py-2
+    rounded-md border border-transparent text-sm font-semibold
+    bg-primary-800 text-white hover:bg-primary-950;
+}
+
+#tarteaucitronRoot #tarteaucitronCloseAlert {
+  @apply inline-flex items-center justify-center min-h-10 px-4 py-2
+    rounded-md text-sm font-semibold bg-transparent text-inherit
+    border border-silver-400 hover:bg-silver-100
+    dark:border-silver-500 dark:hover:bg-silver-800;
+}
+
+#tarteaucitronRoot #tarteaucitronPrivacyUrl,
+#tarteaucitronRoot #tarteaucitronPrivacyUrlDialog {
+  @apply inline-flex items-center min-h-10 px-2 py-2 border-0 bg-transparent
+    text-sm underline text-primary-700 dark:text-primary-300;
+}
+
+/* Preferences window
+   -------------------------------------------------------------------------- */
+
+#tarteaucitronRoot #tarteaucitronBack {
+  @apply hidden fixed inset-0 p-0 border-0 bg-silver-950/60 backdrop-blur-[2px];
+  z-index: calc(var(--tmb-consent-z) + 1);
+}
+
+#tarteaucitronRoot #tarteaucitron {
+  @apply hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 m-0 p-0
+    w-[min(52rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)]
+    rounded-md overflow-hidden
+    bg-white dark:bg-silver-900
+    ring-1 ring-silver-950/10 dark:ring-silver-50/10
+    shadow-xl shadow-black/20;
+  z-index: calc(var(--tmb-consent-z) + 2);
+  /* tarteaucitron.js sets an inline "top" (jsSizing): centered anyway. */
+  top: 50% !important;
+
+  &[style*="display: block"] {
+    @apply flex-col;
+    display: flex !important;
+  }
+}
+
+/* Close button: a cross, top right (the text stays for the screen readers). */
+#tarteaucitronRoot #tarteaucitronClosePanel {
+  @apply absolute top-2 right-2 z-10 inline-flex items-center justify-center
+    size-9 p-0 rounded-md border-0 bg-transparent
+    text-[0px] text-silver-600 hover:bg-silver-100 hover:text-silver-950
+    dark:text-silver-300 dark:hover:bg-silver-800 dark:hover:text-silver-50;
+
+  &::before {
+    content: "";
+    @apply size-5 bg-current;
+    mask: var(--tmb-consent-close) center / contain no-repeat;
+  }
+}
+
+/* The content scrolls, the save button (inside it) stays visible. */
+#tarteaucitronRoot #tarteaucitronServices {
+  @apply flex-1 min-h-0 overflow-y-auto px-5;
+  height: auto !important;
+}
+
+#tarteaucitronRoot #tarteaucitronMainLineOffset {
+  @apply pt-4 pr-10;
+
+  & .tarteaucitronName { display: none !important; }
+}
+
+#tarteaucitronRoot .tarteaucitronH1 {
+  @apply block mb-3 text-lg font-bold leading-snug;
+}
+
+#tarteaucitronRoot #tarteaucitronInfo {
+  @apply block mb-4 text-sm text-silver-700 dark:text-silver-300;
+
+  & br { display: none; }
+  & p { @apply mb-1; }
+  & #tarteaucitronPrivacyUrlDialog { @apply px-0 min-h-0 py-1; }
+}
+
+/* Allow / deny: segmented buttons (aria-pressed). */
+#tarteaucitronRoot .tarteaucitronAsk {
+  @apply inline-flex shrink-0 rounded-md overflow-hidden
+    border border-silver-300 dark:border-silver-600;
+
+  & button {
+    @apply px-3 py-1.5 min-h-9 rounded-none border-0 text-sm font-medium
+      bg-white text-silver-800 hover:bg-silver-100
+      dark:bg-silver-900 dark:text-silver-100 dark:hover:bg-silver-800;
+  }
+
+  & button + button { @apply border-l border-silver-300 dark:border-silver-600; }
+  & .tarteaucitronAllow[aria-pressed="true"] { @apply bg-green-700 text-white hover:bg-green-800; }
+  & .tarteaucitronDeny[aria-pressed="true"] { @apply bg-red-700 text-white hover:bg-red-800; }
+}
+
+/* Preferences for all the services. */
+#tarteaucitronRoot #tarteaucitronScrollbarAdjust {
+  @apply flex w-full sm:w-auto;
+
+  & button { @apply flex-1 sm:flex-none; }
+}
+
+/* Categories and services. */
+#tarteaucitronRoot .tarteaucitronBorder > ul > li {
+  @apply border-t border-silver-200 dark:border-silver-700;
+}
+
+#tarteaucitronRoot .tarteaucitronTitle button {
+  @apply flex w-full items-center gap-2 py-3 px-0 border-0 bg-transparent
+    text-left font-semibold text-inherit;
+
+  &.catToggleBtn::after {
+    content: "";
+    @apply ml-auto size-5 shrink-0 bg-current transition-transform;
+    mask: var(--tmb-consent-chevron) center / contain no-repeat;
+  }
+
+  &[aria-expanded="true"]::after { @apply rotate-180; }
+}
+
+#tarteaucitronRoot .tarteaucitronDetails {
+  @apply hidden mb-3 text-sm text-silver-600 dark:text-silver-300;
+}
+
+#tarteaucitronRoot .tarteaucitronLine {
+  @apply flex flex-wrap items-center justify-between gap-3 py-3;
+}
+
+#tarteaucitronRoot .tarteaucitronBorder li li.tarteaucitronLine {
+  @apply border-t border-silver-100 dark:border-silver-800;
+}
+
+#tarteaucitronRoot .tarteaucitronLine .tarteaucitronName {
+  @apply min-w-0 flex-1 basis-60;
+}
+
+#tarteaucitronRoot .tarteaucitronH3 {
+  @apply block font-medium;
+}
+
+#tarteaucitronServices_mandatory .tarteaucitronH3 {
+  @apply font-normal text-sm text-silver-600 dark:text-silver-300;
+}
+
+/* Mandatory cookies: no choice. */
+#tarteaucitronRoot #tarteaucitronServices_mandatory .tarteaucitronAsk,
+#tarteaucitronRoot .tarteaucitronStatusInfo { display: none; }
+
+#tarteaucitronRoot .tarteaucitronReadmoreInfo,
+#tarteaucitronRoot .tarteaucitronReadmoreOfficial,
+#tarteaucitronRoot .tarteaucitronReadmoreSeparator {
+  @apply text-xs;
+}
+
+#tarteaucitronRoot #tarteaucitronNoServicesTitle {
+  @apply py-3 text-sm;
+}
+
+/* Credits of tarteaucitron.js (removeCredit: false). */
+#tarteaucitronRoot .tarteaucitronSelfLink {
+  @apply flex justify-center mt-4 opacity-60 hover:opacity-100;
+
+  & img { @apply h-5 w-auto dark:invert; }
+}
+
+/* Save: footer of the window, stuck at the bottom of the scrolling area. */
+#tarteaucitronRoot #tarteaucitronSave {
+  @apply sticky bottom-0 z-10 flex justify-end -mx-5 mt-4 px-5 py-3
+    border-t border-silver-200 dark:border-silver-700
+    bg-silver-50 dark:bg-silver-950;
+
+  & button {
+    @apply inline-flex items-center min-h-10 px-4 py-2 rounded-md border-0
+      text-sm font-semibold bg-primary-800 text-white hover:bg-primary-950;
+  }
+}
+
+/* No scroll of the page behind the window. */
+html.tarteaucitron-modal-open-noscroll { overflow: hidden; }
+
+/* Cookie button (showIcon): reopens the window
+   -------------------------------------------------------------------------- */
+
+#tarteaucitronRoot #tarteaucitronIcon {
+  @apply fixed m-0;
+  z-index: var(--tmb-consent-z);
+
+  &.tarteaucitronIconBottomRight { @apply bottom-4 right-4; }
+  &.tarteaucitronIconBottomLeft { @apply bottom-4 left-4; }
+  &.tarteaucitronIconTopRight { @apply top-4 right-4; }
+  &.tarteaucitronIconTopLeft { @apply top-4 left-4; }
+
+  & #tarteaucitronManager {
+    @apply flex items-center justify-center size-12 p-2 rounded-full
+      border border-silver-200 bg-white shadow-lg
+      hover:bg-silver-100 dark:border-silver-700 dark:bg-silver-900 dark:hover:bg-silver-800;
+  }
+
+  & img { @apply size-8; }
+}
+
+/* Small banner (showAlertSmall). */
+#tarteaucitronAlertSmall {
+  @apply hidden fixed bottom-4 right-4 rounded-md bg-white shadow-lg
+    ring-1 ring-silver-950/10 dark:bg-silver-900;
+  z-index: var(--tmb-consent-z);
+
+  & #tarteaucitronManager {
+    @apply px-3 py-2 border-0 bg-transparent text-sm font-medium text-inherit;
+  }
+
+  & #tarteaucitronCookiesListContainer { display: none; }
+}
+
+/* Placeholders of the blocked services (videos, maps...) in the page
+   -------------------------------------------------------------------------- */
+
+.tac_activate {
+  @apply flex flex-col items-center justify-center gap-3 w-full h-full min-h-40 p-6
+    rounded-md bg-silver-100 text-center text-sm text-silver-800
+    dark:bg-silver-800 dark:text-silver-100;
+
+  & .tac_float {
+    @apply flex flex-col items-center gap-3;
+  }
+
+  & .tarteaucitronAllow {
+    @apply inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-md border-0
+      text-sm font-semibold bg-primary-800 text-white cursor-pointer hover:bg-primary-950;
+  }
+
+  & .tarteaucitronCheck { display: none; }
+}
+
+}

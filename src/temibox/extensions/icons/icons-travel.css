@@ -1,0 +1,72 @@
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer, like the components: the utilities of the core
+   (utilities layer) win over these styles, and between them and the
+   components the specificity decides. */
+@layer components {
+
+/*
+* https://remixicon.com
+* https://github.com/Remix-Design/RemixIcon
+* Copyright RemixIcon.com
+* Released under the Apache License Version 2.0
+*/
+
+/* Optional icons: travel. Requires icons.css (font and base
+   styles), loaded before this file. */
+
+.tmb-list--location li:before,
+.tmb-list--location li a:before,
+.tmbi-location:before,
+.tmbi-map-pin:before { content: "\ef14"; }
+.tmb-list--taxi li:before,
+.tmb-list--taxi li a:before,
+.tmbi-taxi:before { content: "\f1ea"; }
+.tmb-list--bus li:before,
+.tmb-list--bus li a:before,
+.tmbi-bus:before { content: "\eb12"; }
+.tmb-list--car li:before,
+.tmb-list--car li a:before,
+.tmbi-car:before { content: "\eb39"; }
+.tmb-list--plane li:before,
+.tmb-list--plane li a:before,
+.tmbi-plane:before { content: "\f005"; }
+.tmb-list--ship li:before,
+.tmb-list--ship li a:before,
+.tmbi-ship:before { content: "\f110"; }
+.tmb-list--train li:before,
+.tmb-list--train li a:before,
+.tmbi-train:before { content: "\f223"; }
+.tmb-list--parking li:before,
+.tmb-list--parking li a:before,
+.tmbi-parking:before { content: "\efce"; }
+.tmb-list--charging-pile li:before,
+.tmb-list--charging-pile li a:before,
+.tmbi-charging-pile:before { content: "\eb49"; }
+.tmb-list--gas-station li:before,
+.tmb-list--gas-station li a:before,
+.tmbi-gas-station:before { content: "\edad"; }
+.tmbi-bank:before { content: "\ea94"; }
+.tmbi-community:before { content: "\ebba"; }
+.tmbi-cup:before { content: "\ec06"; }
+.tmbi-direction:before { content: "\ec34"; }
+.tmbi-earth:before { content: "\ec79"; }
+.tmbi-flag:before { content: "\ed3b"; }
+.tmbi-goblet:before { content: "\f4e1"; }
+.tmbi-hospital:before { content: "\ee37"; }
+.tmbi-pushpin:before { content: "\f039"; }
+.tmbi-riding:before { content: "\f08c"; }
+.tmbi-restaurant:before { content: "\f084"; }
+.tmbi-road-map:before { content: "\f08e"; }
+.tmbi-suitcase:before { content: "\f1b7"; }
+.tmbi-scales:before { content: "\f0b7"; }
+.tmbi-stethoscope:before { content: "\f197"; }
+.tmbi-store:before { content: "\f1a9"; }
+.tmbi-school:before { content: "\f35a"; }
+.tmbi-tent:before { content: "\f3df"; }
+.tmbi-unpin:before { content: "\f377"; }
+.tmbi-walk:before { content: "\f2a8"; }
+.tmbi-zzz:before { content: "\f2de"; }
+
+}

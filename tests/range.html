@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Range · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Range</h1>
+
+<div data-component="range">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <label for="volume-preview">Volume</label>
+      <input type="range" id="volume-preview" name="volume-preview" min="0" max="100" value="40">
+
+      <!-- With its value (output for="<id>", updated by range.min.js) -->
+      <label for="price-preview">Maximum price (€)</label>
+      <div class="tmb-range-field">
+        <input type="range" id="price-preview" name="price-preview" min="0" max="500" step="10" value="150">
+        <output for="price-preview">150</output>
+      </div>
+    </section>
+
+    <h2>Range</h2>
+
+    <div class="grid gap-6 max-w-xl">
+      <div>
+        <label for="range-volume">Volume</label>
+        <input type="range" id="range-volume" name="volume" min="0" max="100" value="40">
+      </div>
+
+      <div>
+        <label for="range-price">Maximum price (€)</label>
+        <div class="tmb-range-field">
+          <input type="range" id="range-price" name="price" min="0" max="500" step="10" value="150">
+          <output for="range-price">150</output>
+        </div>
+      </div>
+
+      <div>
+        <label for="range-disabled">Disabled</label>
+        <input type="range" id="range-disabled" min="0" max="10" value="7" disabled>
+      </div>
+    </div>
+
+  </section>
+</div>
+</main>
+</body>
+</html>

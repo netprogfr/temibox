@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Table</h1>
+
+<table class="tmb-table" data-component="table">
+  <caption>Best scores</caption>
+  <thead>
+    <tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Score</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Ana</td><td class="tmb-table--number">12 400</td></tr>
+    <tr><td>2</td><td>Noah</td><td class="tmb-table--number">9 150</td></tr>
+    <tr><td>3</td><td>Someone with a much longer name, to see the cell wrap on small screens</td><td class="tmb-table--number">870</td></tr>
+  </tbody>
+</table>
+
+<h2>Without a caption, with row headers</h2>
+<table class="tmb-table" data-component="table">
+  <thead>
+    <tr><th scope="col">Day</th><th scope="col">Opening</th><th scope="col">Closing</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Monday</th><td>9:00</td><td>18:00</td></tr>
+    <tr><th scope="row">Tuesday</th><td>10:00</td><td>19:00</td></tr>
+  </tbody>
+</table>
+</main>
+</body>
+</html>

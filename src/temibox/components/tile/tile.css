@@ -1,0 +1,225 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Tile */
+/* ============================================================================== */
+
+/*
+ * A link as a block, like .tmb-box but without rounded corners: title, short
+ * description (255 characters max), thick bottom line in the primary color
+ * and an arrow at the bottom right ("long" link).
+ *
+ * <a href="..." class="tmb-tile">
+ *   <span class="tmb-tile--title">Title</span>
+ *   <span class="tmb-tile--text">Short description</span>   (optional)
+ * </a>
+ *
+ * The tile is a vertical flex box: in a grid, tiles get the same height and
+ * the arrow stays at the bottom right. The arrow is an SVG mask (Remix Icon
+ * 4.6.0, arrow-right-line), so it does not need the icons extension.
+ *
+ * With an icon: a large icon above the title, icon and texts centered.
+ *
+ * <a href="..." class="tmb-tile">
+ *   <span class="tmb-tile--icon tmbi-book" aria-hidden="true"></span>
+ *   <span class="tmb-tile--title">Title</span>
+ *   <span class="tmb-tile--text">Short description</span>   (optional)
+ * </a>
+ *
+ * Any tmbi-* icon (+ icons.min.css).
+ *
+ * With an image (a logo): .tmb-tile--image on an <img>, above the title, on a
+ * white badge (also in dark mode: dark logos stay readable), all centered.
+ *
+ * <a href="..." class="tmb-tile">
+ *   <img class="tmb-tile--image" src="logo.webp" alt="" width="160" height="96">
+ *   <span class="tmb-tile--title">Title</span>
+ * </a>
+ *
+ * alt="": the title names the link; give a text alternative only when the
+ * image says something the title does not.
+ *
+ * With a preview (a screenshot): .tmb-tile--preview on an <img>, first in
+ * the tile, from one edge of the tile to the other (16:10, cropped from the
+ * top), the texts below.
+ *
+ * <a href="..." class="tmb-tile">
+ *   <img class="tmb-tile--preview" src="preview.webp" alt="" width="800" height="500" loading="lazy">
+ *   <span class="tmb-tile--title">Title</span>
+ * </a>
+ *
+ * Colors: .tmb-tile--<color> (secondary, black, blue, fuchsia, gold, green,
+ * lime, orange, pink, red, silver, teal, violet, yellow): bottom line, arrow,
+ * title, icon and hover background in that color, instead of the primary
+ * color. The texts keep a sufficient contrast (shades 800 / 400, as the
+ * primary color).
+ *
+ * <a href="..." class="tmb-tile tmb-tile--teal">...</a>
+ *
+ * External link: .tmb-tile--external (automatic with target="_blank"): the
+ * arrow points up and to the right, and moves that way on hover. In a new
+ * window, say so to the screen readers:
+ *
+ * <a href="https://..." class="tmb-tile tmb-tile--external" target="_blank" rel="noopener noreferrer">
+ *   <span class="tmb-tile--title">Title</span>
+ *   <span class="sr-only">(opens in a new window)</span>
+ * </a>
+ *
+ * Compact: .tmb-tile--sm (less padding, smaller texts, the arrow in the
+ * middle of the end side; with an icon, a smaller one and no arrow). A tag
+ * (tag component) can go above the title:
+ *
+ * <a href="..." class="tmb-tile tmb-tile--sm">
+ *   <span class="tmb-tag--pink">News</span>
+ *   <span class="tmb-tile--title">Title</span>
+ *   <span class="tmb-tile--text">Short description</span>
+ * </a>
+ */
+
+.tmb-tile {
+  /* Lifts slightly on hover and on keyboard focus. */
+  transition: background-color 150ms, translate 200ms ease-out, box-shadow 200ms ease-out;
+
+  @apply relative flex flex-col h-full p-4 pb-12
+    bg-white dark:bg-silver-900 ring-1 ring-silver-950/10
+    border-b-5 border-b-primary-800 dark:border-b-primary-400
+    no-underline text-inherit
+    hover:bg-primary-50 dark:hover:bg-primary-950
+    hover:-translate-y-1 hover:shadow-lg hover:shadow-black/10
+    focus-visible:-translate-y-1
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500;
+
+  /* Arrow at the bottom right. */
+  &::after {
+    content: "";
+    @apply absolute right-4 bottom-4 size-6 bg-primary-800 transition-transform duration-150;
+    -webkit-mask: var(--tmb-tile-arrow) center / contain no-repeat;
+    mask: var(--tmb-tile-arrow) center / contain no-repeat;
+  }
+  &:where([data-theme=dark], [data-theme=dark] *)::after { @apply bg-primary-400; }
+
+  &:hover::after, &:focus-visible::after { @apply translate-x-1; }
+
+  --tmb-tile-arrow-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z'/%3E%3C/svg%3E");
+  --tmb-tile-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z'/%3E%3C/svg%3E");
+}
+
+/* Title: any tag (span, h2, h3...), without the margins of the headings. */
+.tmb-tile--title {
+  @apply block mt-0 mb-2 text-lg leading-snug font-bold
+    text-primary-800 dark:text-primary-400;
+  font-family: var(--font-heading);
+}
+
+/* Short description (255 characters max). */
+.tmb-tile--text {
+  @apply block m-0 text-silver-700 dark:text-silver-300;
+}
+
+/* ---------------------------------------------------------------------------- */
+/* With an icon: large icon above the title, all centered. */
+
+.tmb-tile:has(> .tmb-tile--icon, > .tmb-tile--image) {
+  @apply items-center text-center;
+}
+
+.tmb-tile--icon {
+  @apply block mb-3 leading-none text-5xl
+    text-primary-800 dark:text-primary-400
+    transition-transform duration-150;
+}
+
+/* "> .tmb-tile--icon::before" (0,2,1) beats the base styles of the icons
+   (icons extension: size 1.2em, margin on the right). */
+.tmb-tile > .tmb-tile--icon::before {
+  margin: 0;
+  font-size: 1em;
+  line-height: 1;
+  vertical-align: 0;
+}
+
+.tmb-tile:hover > .tmb-tile--icon,
+.tmb-tile:focus-visible > .tmb-tile--icon { @apply scale-110; }
+
+/* ---------------------------------------------------------------------------- */
+/* With an image (a logo): on a white badge, above the title. */
+
+.tmb-tile--image {
+  @apply block box-content h-12 w-auto max-w-[calc(100%-1rem)] mb-3 p-2 rounded-lg object-contain
+    bg-white
+    transition-transform duration-150;
+}
+
+.tmb-tile:hover > .tmb-tile--image,
+.tmb-tile:focus-visible > .tmb-tile--image { @apply scale-105; }
+
+/* ---------------------------------------------------------------------------- */
+/* With a preview (a screenshot): edge to edge, above the texts. */
+
+.tmb-tile--preview {
+  @apply block -mx-4 -mt-4 mb-4 w-[calc(100%+2rem)] max-w-none h-auto aspect-[16/10]
+    object-cover object-top
+    border-b border-silver-950/10 dark:border-white/10;
+}
+
+/* ---------------------------------------------------------------------------- */
+/* External link: arrow up and to the right. */
+
+.tmb-tile:is(.tmb-tile--external, [target="_blank"]) {
+  &::after {
+    -webkit-mask-image: var(--tmb-tile-arrow-external);
+    mask-image: var(--tmb-tile-arrow-external);
+  }
+
+  &:hover::after, &:focus-visible::after { @apply translate-x-1 -translate-y-1; }
+}
+
+/* ---------------------------------------------------------------------------- */
+/* Colors: the shades of the primary color used by the tile (50: hover, 400 and
+   800: line, arrow, title, icon, 500: focus, 950: dark hover), remapped to
+   another palette. */
+
+.tmb-tile--secondary { --color-primary-50: var(--color-secondary-50); --color-primary-400: var(--color-secondary-400); --color-primary-500: var(--color-secondary-500); --color-primary-800: var(--color-secondary-800); --color-primary-950: var(--color-secondary-950); }
+.tmb-tile--black { --color-primary-50: var(--color-black-50); --color-primary-400: var(--color-black-400); --color-primary-500: var(--color-black-500); --color-primary-800: var(--color-black-800); --color-primary-950: var(--color-black-950); }
+.tmb-tile--blue { --color-primary-50: var(--color-blue-50); --color-primary-400: var(--color-blue-400); --color-primary-500: var(--color-blue-500); --color-primary-800: var(--color-blue-800); --color-primary-950: var(--color-blue-950); }
+.tmb-tile--fuchsia { --color-primary-50: var(--color-fuchsia-50); --color-primary-400: var(--color-fuchsia-400); --color-primary-500: var(--color-fuchsia-500); --color-primary-800: var(--color-fuchsia-800); --color-primary-950: var(--color-fuchsia-950); }
+.tmb-tile--gold { --color-primary-50: var(--color-gold-50); --color-primary-400: var(--color-gold-400); --color-primary-500: var(--color-gold-500); --color-primary-800: var(--color-gold-800); --color-primary-950: var(--color-gold-950); }
+.tmb-tile--green { --color-primary-50: var(--color-green-50); --color-primary-400: var(--color-green-400); --color-primary-500: var(--color-green-500); --color-primary-800: var(--color-green-800); --color-primary-950: var(--color-green-950); }
+.tmb-tile--lime { --color-primary-50: var(--color-lime-50); --color-primary-400: var(--color-lime-400); --color-primary-500: var(--color-lime-500); --color-primary-800: var(--color-lime-800); --color-primary-950: var(--color-lime-950); }
+.tmb-tile--orange { --color-primary-50: var(--color-orange-50); --color-primary-400: var(--color-orange-400); --color-primary-500: var(--color-orange-500); --color-primary-800: var(--color-orange-800); --color-primary-950: var(--color-orange-950); }
+.tmb-tile--pink { --color-primary-50: var(--color-pink-50); --color-primary-400: var(--color-pink-400); --color-primary-500: var(--color-pink-500); --color-primary-800: var(--color-pink-800); --color-primary-950: var(--color-pink-950); }
+.tmb-tile--red { --color-primary-50: var(--color-red-50); --color-primary-400: var(--color-red-400); --color-primary-500: var(--color-red-500); --color-primary-800: var(--color-red-800); --color-primary-950: var(--color-red-950); }
+.tmb-tile--silver { --color-primary-50: var(--color-silver-50); --color-primary-400: var(--color-silver-400); --color-primary-500: var(--color-silver-500); --color-primary-800: var(--color-silver-800); --color-primary-950: var(--color-silver-950); }
+.tmb-tile--teal { --color-primary-50: var(--color-teal-50); --color-primary-400: var(--color-teal-400); --color-primary-500: var(--color-teal-500); --color-primary-800: var(--color-teal-800); --color-primary-950: var(--color-teal-950); }
+.tmb-tile--violet { --color-primary-50: var(--color-violet-50); --color-primary-400: var(--color-violet-400); --color-primary-500: var(--color-violet-500); --color-primary-800: var(--color-violet-800); --color-primary-950: var(--color-violet-950); }
+.tmb-tile--yellow { --color-primary-50: var(--color-yellow-50); --color-primary-400: var(--color-yellow-400); --color-primary-500: var(--color-yellow-500); --color-primary-800: var(--color-yellow-800); --color-primary-950: var(--color-yellow-950); }
+
+/* ---------------------------------------------------------------------------- */
+/* Compact (.tmb-tile--sm): less padding, smaller texts, the arrow in the
+   middle of the end side. With an icon (narrow columns, small blocks to
+   other pages): smaller icon, no arrow. */
+
+.tmb-tile--sm {
+  @apply p-3 pe-10;
+
+  &::after { @apply top-1/2 bottom-auto right-3 size-5 -mt-2.5; }
+  .tmb-tile--title { @apply mb-1 text-base; }
+  .tmb-tile--text { @apply text-sm; }
+  .tmb-tile--icon { @apply mb-1.5 text-2xl; }
+  /* A tag above the title. */
+  [class*="tmb-tag"] { @apply self-start mb-1.5; }
+
+  &:has(> .tmb-tile--icon) {
+    @apply px-2 py-3;
+    &::after { @apply hidden; }
+    .tmb-tile--title { @apply mb-0 text-sm; }
+  }
+}
+
+}

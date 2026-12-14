@@ -1,0 +1,102 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Share */
+/* ============================================================================== */
+
+/*
+ * Share buttons of a page, in the manner of the DSFR: a title and a row of
+ * square buttons with an icon (icons.min.css + icons-social.min.css and
+ * icons-communication.min.css). See share.ts.
+ *
+ * <div class="tmb-share" data-component="share">
+ *   <p class="tmb-share--title">Share this page</p>
+ *   <ul class="tmb-share--list">
+ *     <li><a class="tmb-share--link tmbi-facebook-circle" data-share="facebook"
+ *            title="Share on Facebook (new window)"><span class="sr-only">Facebook</span></a></li>
+ *     ...
+ *     <li><button type="button" class="tmb-share--link tmbi-links" data-share-copy
+ *            title="Copy the link"><span class="sr-only">Copy the link</span></button></li>
+ *   </ul>
+ *   <p class="tmb-share--status" data-share-status aria-live="polite"></p>
+ * </div>
+ *
+ * "button.tmb-share--link" (0,2,1 with :hover/:focus) beats the global
+ * styles of the button component.
+ *
+ * Buttons with their text: data-buttons="text" on the component or on any
+ * ancestor (<html> for the whole site), and the name written in the link
+ * instead of the .sr-only span: wider buttons, the name next to the icon
+ * (RGAA: no button reduced to an icon).
+ *   <li><a class="tmb-share--link tmbi-facebook-circle" data-share="facebook">Facebook<span class="sr-only"> (new window)</span></a></li>
+ */
+
+.tmb-share {
+  @apply my-6;
+}
+
+.tmb-share--title {
+  @apply m-0 mb-2 text-base font-bold text-silver-900 dark:text-silver-100;
+}
+
+.tmb-share--list {
+  @apply flex flex-wrap items-center gap-2 m-0 p-0 list-none;
+
+  & > li { @apply m-0 p-0; }
+  & > li::before, & > li::marker { content: none; }
+}
+
+/* Square button with an icon. */
+.tmb-share--link,
+button.tmb-share--link,
+button.tmb-share--link:focus {
+  @apply inline-flex items-center justify-center size-10 p-0 m-0 rounded-md
+    border border-silver-300 dark:border-silver-600
+    bg-white dark:bg-silver-900
+    text-primary-800 dark:text-primary-300 no-underline cursor-pointer
+    transition-colors duration-150;
+
+  &::before {
+    margin: 0 !important;
+    font-size: 1.25rem !important;
+    line-height: 1 !important;
+    vertical-align: 0 !important;
+  }
+}
+
+.tmb-share--link:hover,
+button.tmb-share--link:hover {
+  @apply border-primary-800 bg-primary-50 dark:border-primary-300 dark:bg-primary-950;
+}
+
+.tmb-share--link:focus-visible,
+button.tmb-share--link:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-500;
+}
+
+/* Native share (navigator.share): hidden where not supported. */
+.tmb-share [data-share-native] { @apply hidden; }
+.tmb-share[data-share-native-ready] [data-share-native] { @apply inline-flex; }
+.tmb-share li:has(> [data-share-native]) { @apply hidden; }
+.tmb-share[data-share-native-ready] li:has(> [data-share-native]) { @apply block; }
+
+/* Feedback ("Link copied"). */
+.tmb-share--status {
+  @apply m-0 mt-2 min-h-5 text-sm text-silver-600 dark:text-silver-300;
+
+  &:empty { @apply mt-0 min-h-0; }
+}
+
+/* Buttons with their text (data-buttons="text" on an ancestor): the name of
+   the network written in the link, visible next to the icon. */
+:is([data-buttons="text"] .tmb-share, .tmb-share[data-buttons="text"]) :is(.tmb-share--link, button.tmb-share--link, button.tmb-share--link:focus) {
+  @apply w-auto gap-2 px-3 text-sm font-medium;
+}
+
+}

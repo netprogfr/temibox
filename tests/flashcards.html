@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Flashcards</h1>
+
+<div data-component="flashcards">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <div class="tmb-flashcards" data-flashcards="french-words">
+        <ul>
+          <li class="tmb-flashcards--card">
+            <div class="tmb-flashcards--front">Hello</div>
+            <div class="tmb-flashcards--back">Bonjour</div>
+          </li>
+          <li class="tmb-flashcards--card">
+            <div class="tmb-flashcards--front">Thank you</div>
+            <div class="tmb-flashcards--back">Merci</div>
+          </li>
+          <li class="tmb-flashcards--card">
+            <div class="tmb-flashcards--front">Goodbye</div>
+            <div class="tmb-flashcards--back">Au revoir</div>
+          </li>
+          <li class="tmb-flashcards--card">
+            <div class="tmb-flashcards--front">Please</div>
+            <div class="tmb-flashcards--back">S’il vous plaît</div>
+          </li>
+          <li class="tmb-flashcards--card">
+            <div class="tmb-flashcards--front">Cheese</div>
+            <div class="tmb-flashcards--back"><p>Fromage</p><p class="text-base font-normal">More than 1,000 kinds in France.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <h2>Vocabulary</h2>
+
+    <div class="tmb-flashcards" data-flashcards="french-words">
+      <ul>
+        <li class="tmb-flashcards--card">
+          <div class="tmb-flashcards--front">Hello</div>
+          <div class="tmb-flashcards--back">Bonjour</div>
+        </li>
+        <li class="tmb-flashcards--card">
+          <div class="tmb-flashcards--front">Thank you</div>
+          <div class="tmb-flashcards--back">Merci</div>
+        </li>
+        <li class="tmb-flashcards--card">
+          <div class="tmb-flashcards--front">Goodbye</div>
+          <div class="tmb-flashcards--back">Au revoir</div>
+        </li>
+        <li class="tmb-flashcards--card">
+          <div class="tmb-flashcards--front">Please</div>
+          <div class="tmb-flashcards--back">S’il vous plaît</div>
+        </li>
+        <li class="tmb-flashcards--card">
+          <div class="tmb-flashcards--front">Cheese</div>
+          <div class="tmb-flashcards--back"><p>Fromage</p><p class="text-base font-normal">More than 1,000 kinds in France.</p></div>
+        </li>
+      </ul>
+    </div>
+
+    <h2>Write the answer</h2>
+
+    <div class="tmb-flashcards" data-flashcards="french-words-write" data-flashcards-mode="write">
+      <ul>
+        <li class="tmb-flashcards--card">
+          <div class="tmb-flashcards--front">Hello</div>
+          <div class="tmb-flashcards--back">Bonjour</div>
+        </li>
+        <li class="tmb-flashcards--card">
+          <div class="tmb-flashcards--front">Thank you</div>
+          <div class="tmb-flashcards--back">Merci</div>
+        </li>
+        <li class="tmb-flashcards--card" data-answer="Au revoir|Salut">
+          <div class="tmb-flashcards--front">Goodbye</div>
+          <div class="tmb-flashcards--back">Au revoir (or Salut, between friends)</div>
+        </li>
+        <li class="tmb-flashcards--card" data-answer="Fromage">
+          <div class="tmb-flashcards--front">Cheese</div>
+          <div class="tmb-flashcards--back"><p>Fromage</p><p class="text-base font-normal">More than 1,000 kinds in France.</p></div>
+        </li>
+      </ul>
+    </div>
+
+  </section>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Image</h1>
+
+<div data-component="image">
+
+    <section class="test-default">
+      <div class="grid gap-6 sm:grid-cols-[2fr_1fr] items-center">
+        <figure class="tmb-image tmb-image--rounded my-0">
+          <img src="img/card.svg" alt="Mountain landscape (illustration)">
+          <figcaption class="tmb-image--source">Source: Temibox</figcaption>
+        </figure>
+        <div class="flex items-center gap-4">
+          <figure class="tmb-image tmb-image--round w-16 my-0">
+            <img src="img/avatar.svg" alt="Avatar">
+          </figure>
+          <figure class="tmb-image tmb-image--round my-0">
+            <img src="img/avatar.svg" alt="Avatar">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+  <h2>Normal</h2>
+
+  <figure class="tmb-image">
+    <img src="img/card.svg" alt="Mountain landscape (illustration)">
+    <figcaption class="tmb-image--source">Source: Temibox</figcaption>
+  </figure>
+
+  <h2>Rounded corners</h2>
+
+  <figure class="tmb-image tmb-image--rounded">
+    <img src="img/card.svg" alt="Mountain landscape (illustration)">
+    <figcaption class="tmb-image--source">Source: Temibox</figcaption>
+  </figure>
+
+  <h2>Round (avatars)</h2>
+
+  <div class="flex flex-wrap items-start gap-6">
+    <figure class="tmb-image tmb-image--round w-16 my-0">
+      <img src="img/avatar.svg" alt="Avatar">
+    </figure>
+    <figure class="tmb-image tmb-image--round my-0">
+      <img src="img/avatar.svg" alt="Avatar">
+      <figcaption class="tmb-image--source">Jane Doe</figcaption>
+    </figure>
+    <figure class="tmb-image tmb-image--round w-48 my-0">
+      <img src="img/card.svg" alt="Mountain landscape (illustration)">
+      <figcaption class="tmb-image--source">Non-square image: cropped</figcaption>
+    </figure>
+  </div>
+
+  <h2>Fixed on scroll (parallax)</h2>
+
+  <figure class="tmb-image tmb-image--fixed">
+    <img src="img/image-tall.svg" alt="Mountains at dusk (illustration)">
+    <figcaption class="tmb-image--source">Source: Temibox</figcaption>
+  </figure>
+
+  <figure class="tmb-image tmb-image--fixed" style="--tmb-image-height: 15rem">
+    <img src="img/image-tall.svg" alt="Mountains at dusk (illustration)">
+  </figure>
+
+  <h2>Full width</h2>
+
+  <figure class="tmb-image tmb-image--full">
+    <img src="img/image-tall.svg" alt="Mountains at dusk (illustration)">
+    <figcaption class="tmb-image--source">Source: Temibox</figcaption>
+  </figure>
+
+  <h2>Full screen</h2>
+
+  <figure class="tmb-image tmb-image--screen">
+    <img src="img/image-tall.svg" alt="Mountains at dusk (illustration)">
+    <figcaption class="tmb-image--source">Source: Temibox</figcaption>
+  </figure>
+
+</div>
+</main>
+</body>
+</html>

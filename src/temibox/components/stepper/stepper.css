@@ -1,0 +1,157 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Stepper */
+/* ============================================================================== */
+
+/*
+ * Steps of a process (order, form in several pages...): numbered markers
+ * joined by a line, done steps with a check mark, the current step
+ * highlighted. CSS only.
+ *
+ * <ol class="tmb-stepper" aria-label="Order">
+ *   <li class="tmb-stepper--done">
+ *     <span class="tmb-stepper--label">Cart</span>          (or a link: <a ...>)
+ *     <span class="sr-only">(done)</span>
+ *   </li>
+ *   <li aria-current="step">
+ *     <span class="tmb-stepper--label">Delivery</span>
+ *     <span class="tmb-stepper--text">Address and date</span>   (optional)
+ *   </li>
+ *   <li><span class="tmb-stepper--label">Payment</span></li>
+ * </ol>
+ *
+ * - Markers: the number of the step (CSS counter); done: a check mark.
+ * - .tmb-stepper--vertical: stacked, the texts on the side (also below sm
+ *   with .tmb-stepper--responsive).
+ */
+
+.tmb-stepper {
+  --tmb-stepper-marker: 2rem;
+  --tmb-stepper-line: 2px;
+
+  @apply flex my-6 p-0 list-none;
+  counter-reset: tmb-step;
+
+  & > li {
+    @apply relative flex-1 flex flex-col items-center gap-1 m-0 p-0 text-center min-w-0;
+    counter-increment: tmb-step;
+
+    &::marker { content: none; }
+
+    /* Marker: number. */
+    &::before {
+      content: counter(tmb-step);
+      @apply relative z-1 inline-flex items-center justify-center shrink-0 rounded-full text-sm font-bold tabular-nums bg-white text-silver-600 ring-2 ring-silver-300;
+      width: var(--tmb-stepper-marker);
+      height: var(--tmb-stepper-marker);
+    }
+    &:where([data-theme=dark], [data-theme=dark] *)::before { @apply bg-silver-950 text-silver-300 ring-silver-600; }
+
+    /* Line to the next step. */
+    &:not(:last-child)::after {
+      content: "";
+      @apply absolute bg-silver-300;
+      top: calc(var(--tmb-stepper-marker) / 2 - var(--tmb-stepper-line) / 2);
+      inset-inline-start: calc(50% + var(--tmb-stepper-marker) / 2 + 0.25rem);
+      inset-inline-end: calc(-50% + var(--tmb-stepper-marker) / 2 + 0.25rem);
+      height: var(--tmb-stepper-line);
+    }
+    &:not(:last-child):where([data-theme=dark], [data-theme=dark] *)::after { @apply bg-silver-600; }
+  }
+}
+
+.tmb-stepper--label {
+  @apply block px-1 text-sm font-semibold text-silver-700 dark:text-silver-300;
+}
+
+a.tmb-stepper--label {
+  @apply text-primary-800 dark:text-primary-300 no-underline hover:underline;
+}
+
+.tmb-stepper--text {
+  @apply block px-1 text-xs text-silver-600 dark:text-silver-400;
+}
+
+/* Done: primary marker with a check mark, primary line. */
+.tmb-stepper > li.tmb-stepper--done {
+  &::before {
+    content: "";
+    @apply bg-primary-700 ring-primary-700;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z'/%3E%3C/svg%3E");
+    background-size: 60%;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  &:where([data-theme=dark], [data-theme=dark] *)::before { @apply bg-primary-400 ring-primary-400; }
+
+  &:not(:last-child)::after { @apply bg-primary-700; }
+  &:not(:last-child):where([data-theme=dark], [data-theme=dark] *)::after { @apply bg-primary-400; }
+}
+
+/* Current step. */
+.tmb-stepper > li[aria-current="step"] {
+  &::before {
+    @apply bg-primary-700 text-white ring-primary-700 ring-offset-2 ring-offset-white;
+  }
+  &:where([data-theme=dark], [data-theme=dark] *)::before { @apply bg-primary-400 text-silver-950 ring-primary-400 ring-offset-silver-950; }
+
+  & .tmb-stepper--label { @apply text-primary-800 dark:text-primary-300; }
+}
+
+/* Vertical: markers on the start side, line below them. */
+.tmb-stepper--vertical { @apply flex-col; }
+
+.tmb-stepper--vertical > li,
+.tmb-stepper--responsive > li {
+  @apply max-sm:flex-none max-sm:grid max-sm:items-start max-sm:text-start max-sm:pb-5 max-sm:gap-x-3 max-sm:gap-y-0;
+}
+
+.tmb-stepper--vertical > li {
+  @apply flex-none grid items-start text-start pb-5 gap-x-3 gap-y-0;
+}
+
+.tmb-stepper--vertical,
+.tmb-stepper--responsive {
+  & > li {
+    grid-template-columns: var(--tmb-stepper-marker) 1fr;
+
+    &::before { grid-row: span 2; }
+    & > :not(.sr-only) { grid-column: 2; @apply px-0; }
+    & .tmb-stepper--label { @apply pt-1.5; }
+  }
+}
+
+.tmb-stepper--vertical > li:not(:last-child)::after {
+  top: calc(var(--tmb-stepper-marker) + 0.25rem);
+  bottom: 0.25rem;
+  inset-inline-start: calc(var(--tmb-stepper-marker) / 2 - var(--tmb-stepper-line) / 2);
+  inset-inline-end: auto;
+  width: var(--tmb-stepper-line);
+  height: auto;
+}
+
+@media (max-width: 40rem) {
+  .tmb-stepper--responsive { @apply flex-col; }
+
+  .tmb-stepper--responsive > li:not(:last-child)::after {
+    top: calc(var(--tmb-stepper-marker) + 0.25rem);
+    bottom: 0.25rem;
+    inset-inline-start: calc(var(--tmb-stepper-marker) / 2 - var(--tmb-stepper-line) / 2);
+    inset-inline-end: auto;
+    width: var(--tmb-stepper-line);
+    height: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .tmb-stepper > li[aria-current="step"]::before { border: 2px solid Highlight; }
+}
+
+}

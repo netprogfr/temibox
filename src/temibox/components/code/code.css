@@ -1,0 +1,27 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+.tmb-code {
+
+  @apply dark:bg-silver-900 
+  ring-1 ring-silver-950/10 
+  shadow-md shadow-black/5
+  bg-silver-100 dark:bg-silver-800; 
+
+  .tmb-header { 
+    
+    @apply flex justify-between items-baseline 
+    pt-2 px-3; 
+  
+    & > span { @apply text-lg font-bold; }
+  }
+  .tmb-body { @apply p-0 bg-silver-950 text-green-300; }
+}
+
+}

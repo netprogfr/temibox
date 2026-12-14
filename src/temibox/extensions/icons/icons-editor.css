@@ -1,0 +1,51 @@
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer, like the components: the utilities of the core
+   (utilities layer) win over these styles, and between them and the
+   components the specificity decides. */
+@layer components {
+
+/*
+* https://remixicon.com
+* https://github.com/Remix-Design/RemixIcon
+* Copyright RemixIcon.com
+* Released under the Apache License Version 2.0
+*/
+
+/* Optional icons: editor. Requires icons.css (font and base
+   styles), loaded before this file. */
+
+.tmbi-double-quotes-l:before { content: "\ec51"; }
+.tmbi-double-quotes-r:before { content: "\ec52"; }
+.tmb-list--text li:before,
+.tmb-list--text li a:before,
+.tmbi-file-text:before { content: "\ed0f"; }
+.tmb-list--pdf li:before,
+.tmb-list--pdf li a:before,
+.tmbi-file-pdf:before { content: "\f3c7"; }
+.tmb-list--word li:before,
+.tmb-list--word li a:before,
+.tmbi-file-word:before { content: "\ed1d"; }
+.tmb-list--excel li:before,
+.tmb-list--excel li a:before,
+.tmbi-file-excel:before { content: "\ecdf"; }
+.tmb-list--book li:before,
+.tmb-list--book li a:before,
+.tmbi-book:before { content: "\edc7"; }
+.tmb-list--poetry li:before,
+.tmb-list--poetry li a:before,
+.tmbi-quill-pen:before { content: "\f04a"; }
+.tmbi-archive:before { content: "\ea48"; }
+.tmbi-book-shelf:before { content: "\f523"; }
+.tmbi-calculator:before { content: "\eb1f"; }
+.tmbi-clipboard:before { content: "\eb91"; }
+.tmbi-draft:before { content: "\ec5c"; }
+.tmbi-file-copy:before { content: "\ecd3"; }
+.tmbi-pencil:before { content: "\efe0"; }
+.tmbi-pie-chart:before { content: "\eff5"; }
+.tmbi-printer:before { content: "\f029"; }
+.tmbi-quill-pen-ai:before { content: "\f597"; }
+.tmbi-slideshow:before { content: "\f154"; }
+
+}

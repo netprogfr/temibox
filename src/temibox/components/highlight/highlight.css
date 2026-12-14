@@ -1,0 +1,71 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* HIGHLIGHT */
+/* ============================================================================== */
+
+.tmb-hl, .tmb-hl--primary,
+.tmb-hl--secondary,
+.tmb-hl--blue,
+.tmb-hl--fuchsia,
+.tmb-hl--gold,
+.tmb-hl--green,
+.tmb-hl--lime,
+.tmb-hl--orange, 
+.tmb-hl--pink,
+.tmb-hl--red, 
+.tmb-hl--silver,
+.tmb-hl--teal,
+.tmb-hl--violet,
+.tmb-hl--yellow {
+  @apply my-3 px-3 py-1 border-l-5;
+}
+
+/* Colors */
+.tmb-hl, .tmb-hl--primary { @apply border-l-primary-500; }
+.tmb-hl--secondary { @apply border-l-secondary-500; }
+.tmb-hl--blue { @apply border-l-blue-500; }
+.tmb-hl--fuchsia { @apply border-l-fuchsia-500; }
+.tmb-hl--gold { @apply border-l-gold-500; }
+.tmb-hl--green { @apply border-l-green-500; } 
+.tmb-hl--lime { @apply border-l-lime-500; }
+.tmb-hl--orange{ @apply border-l-orange-500; }
+.tmb-hl--pink { @apply border-l-pink-500;  }
+.tmb-hl--red { @apply border-l-red-500; }
+.tmb-hl--silver { @apply border-l-silver-500; }
+.tmb-hl--teal { @apply border-l-teal-500; }
+.tmb-hl--violet { @apply border-l-violet-500; }
+.tmb-hl--yellow { @apply border-l-yellow-500; } 
+
+/* Icons */
+.tmb-hl--question, 
+.tmb-hl--idea, 
+.tmb-hl--info { 
+  &:before { @apply text-blue-600; }
+  &:where([data-theme=dark], [data-theme=dark] *):before { @apply text-blue-300; } 
+}
+
+.tmb-hl--check, .tmb-hl--success { 
+  &:before { @apply text-green-600; }
+  &:where([data-theme=dark], [data-theme=dark] *):before { @apply text-green-300; }
+}
+.tmb-hl--warning { 
+  &:before { @apply text-orange-600; }
+  &:where([data-theme=dark], [data-theme=dark] *):before { @apply text-orange-300; } 
+}
+
+.tmb-hl--bug,
+.tmb-hl--cross,
+.tmb-hl--danger,
+.tmb-hl--error {
+  &:before { @apply text-red-600; }
+  &:where([data-theme=dark], [data-theme=dark] *):before { @apply text-red-500; }
+}
+
+}

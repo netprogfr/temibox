@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Calendar</h1>
+
+<div data-component="calendar">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <div class="tmb-calendar" data-component="calendar" data-calendar-lang="fr" data-calendar-first-day="1"></div>
+    </section>
+
+    <h2>Languages and first day</h2>
+
+    <div class="flex flex-wrap gap-x-6 gap-y-2">
+      <figure class="m-0">
+        <div class="tmb-calendar" data-calendar-lang="en" data-calendar-first-day="1"></div>
+        <figcaption class="text-sm text-silver-600 dark:text-silver-400">English, Monday first</figcaption>
+      </figure>
+      <figure class="m-0">
+        <div class="tmb-calendar" data-calendar-lang="fr" data-calendar-first-day="1"></div>
+        <figcaption class="text-sm text-silver-600 dark:text-silver-400">Français, lundi en premier</figcaption>
+      </figure>
+      <figure class="m-0">
+        <div class="tmb-calendar" data-calendar-lang="es" data-calendar-first-day="1"></div>
+        <figcaption class="text-sm text-silver-600 dark:text-silver-400">Español, lunes primero</figcaption>
+      </figure>
+      <figure class="m-0">
+        <div class="tmb-calendar" data-calendar-lang="it" data-calendar-first-day="1"></div>
+        <figcaption class="text-sm text-silver-600 dark:text-silver-400">Italiano, lunedì per primo</figcaption>
+      </figure>
+      <figure class="m-0">
+        <div class="tmb-calendar" data-calendar-lang="de" data-calendar-first-day="1"></div>
+        <figcaption class="text-sm text-silver-600 dark:text-silver-400">Deutsch, Montag zuerst</figcaption>
+      </figure>
+      <figure class="m-0">
+        <div class="tmb-calendar" data-calendar-lang="en" data-calendar-first-day="0"></div>
+        <figcaption class="text-sm text-silver-600 dark:text-silver-400">English, Sunday first (data-calendar-first-day="0")</figcaption>
+      </figure>
+    </div>
+
+    <h2>Marked dates, small</h2>
+
+    <div class="flex flex-wrap gap-6 items-start">
+      <div class="tmb-calendar" data-calendar-lang="en" data-calendar-month="2026-12" data-calendar-dates="2026-12-08 2026-12-24 2026-12-25 2026-12-31"></div>
+      <div class="tmb-calendar tmb-calendar--sm" data-calendar-lang="fr" data-calendar-month="2026-12" data-calendar-dates="2026-12-08 2026-12-24 2026-12-25 2026-12-31"></div>
+    </div>
+
+    <h2>Events in tooltips, limits</h2>
+
+    <div class="tmb-calendar" data-calendar-lang="en" data-calendar-month="2026-12" data-calendar-min="2020-01-01" data-calendar-events='{"2026-12-08": "Writing workshop", "2026-12-15": ["Writing workshop", "Reading at the library"], "2026-12-29": "General meeting"}'></div>
+
+  </section>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Motion</h1>
+
+<section data-component="code">
+
+  <div class="tmb-hl--info mb-6">Style file: <strong>core.min.css</strong></div>
+
+  <h2 class="mt-0">Animations off</h2>
+
+  <p>The animations and transitions of the components (menus, accordions, modal, go to top button...) can be turned off with <code>data-motion="off"</code>:</p>
+
+  <ul>
+    <li>on <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>: for the whole page (a site setting, a choice of the visitor...);</li>
+    <li>on any container: for a part of the page only.</li>
+  </ul>
+
+  <p>For the visitors who prefer reduced motion (setting of their operating system), the animations are always off, without the attribute.</p>
+
+  <p>The animations and transitions still run, in 0.01ms: their end state and their events (<code>animationend</code>, <code>transitionend</code>) are kept. The smooth scroll of the scripts is off too (go to top button).</p>
+
+  <h2>Animations of the components</h2>
+
+  <ul>
+    <li><a href="accordion.html" hx-get="/pages/contents/accordion.html" hx-push-url="/?page=accordion" hx-target="#main-content">Accordion</a>: smooth opening and closing (where <code>::details-content</code> is supported).</li>
+    <li><a href="alert.html" hx-get="/pages/contents/alert.html" hx-push-url="/?page=alert" hx-target="#main-content">Alert</a>: slides in when it appears, fades out when it is dismissed.</li>
+    <li><a href="card.html" hx-get="/pages/contents/card.html" hx-push-url="/?page=card" hx-target="#main-content">Card</a> (with a link) and <a href="tile.html" hx-get="/pages/contents/tile.html" hx-push-url="/?page=tile" hx-target="#main-content">tile</a>: lift slightly on hover and keyboard focus.</li>
+    <li><a href="modal.html" hx-get="/pages/contents/modal.html" hx-push-url="/?page=modal" hx-target="#main-content">Modal</a>: fades in and out with a slight zoom, the backdrop fades.</li>
+    <li><a href="reveal.html" hx-get="/pages/contents/reveal.html" hx-push-url="/?page=reveal" hx-target="#main-content">Reveal on scroll</a>: the elements fade in when they enter the window.</li>
+    <li><a href="tabs.html" hx-get="/pages/contents/tabs.html" hx-push-url="/?page=tabs" hx-target="#main-content">Tabs</a>: the panel fades in when a tab is selected.</li>
+    <li><a href="effects.html" hx-get="/pages/contents/effects.html" hx-push-url="/?page=effects" hx-target="#main-content">Effects</a> (extension): on hover, any element rises, grows, tilts, glows or shines; the images zoom in or get their colors.</li>
+    <li><a href="gotop.html" hx-get="/pages/contents/gotop.html" hx-push-url="/?page=gotop" hx-target="#main-content">Go to top</a>: smooth scroll.</li>
+  </ul>
+
+  <h2>Try it</h2>
+
+  <label class="tmb-checkbox"><input type="checkbox" id="motion-demo-off"> Animations off on this page (<code>data-motion="off"</code> on <code>&lt;html&gt;</code>)</label>
+
+  <p>Then hover the button: its color changes at once instead of with a transition.</p>
+
+  <p><a href="#motion-demo-off" class="tmb-button" style="transition: background-color 1s, transform 1s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform=''">Slow transition (1s)</a></p>
+
+  <script>
+    (function () {
+      var box = document.getElementById('motion-demo-off');
+      var root = document.documentElement;
+      box.checked = root.getAttribute('data-motion') === 'off';
+      box.addEventListener('change', function () {
+        box.checked ? root.setAttribute('data-motion', 'off') : root.removeAttribute('data-motion');
+      });
+    })();
+  </script>
+
+</section>
+</main>
+</body>
+</html>

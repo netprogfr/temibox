@@ -1,0 +1,116 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Pagination */
+/* ============================================================================== */
+
+/*
+ * Square items with rounded corners: previous, pages, ellipsis, next.
+ *
+ * <nav class="tmb-pagination" aria-label="Pagination">
+ *   <ul>
+ *     <li><a href="?p=1" class="tmb-pagination--prev" aria-label="Previous page"></a></li>
+ *     <li><a href="?p=1">1</a></li>
+ *     <li><span class="tmb-pagination--ellipsis">&hellip;</span></li>
+ *     <li><a href="?p=2" aria-current="page">2</a></li>
+ *     <li><a href="?p=3" class="tmb-pagination--next" aria-label="Next page"></a></li>
+ *   </ul>
+ * </nav>
+ *
+ * Current page: aria-current="page". Previous / next not available: a
+ * <span> with aria-disabled="true" instead of the link.
+ * Modifiers: tmb-pagination--center, --right (alignment); --sm (smaller).
+ *
+ * The arrows are SVG masks (Remix Icon 4.6.0, arrow-left-s-line,
+ * arrow-right-s-line), without the icons extension.
+ */
+
+.tmb-pagination {
+  --tmb-pagination-size: 2.5rem;
+
+  & > ul {
+    @apply flex flex-wrap items-center gap-1.5 m-0 p-0 list-none;
+  }
+
+  & li { @apply m-0 p-0; }
+  & li::before, & li::marker { content: none; }
+
+  /* Item: square, rounded corners. */
+  & li > a,
+  & li > span {
+    @apply inline-flex items-center justify-center rounded-md
+      px-2 no-underline font-medium tabular-nums
+      border border-silver-300 bg-white text-silver-800
+      dark:border-silver-700 dark:bg-silver-900 dark:text-silver-100
+      transition-colors duration-150;
+    min-width: var(--tmb-pagination-size);
+    height: var(--tmb-pagination-size);
+  }
+
+  & li > a:hover {
+    @apply border-primary-500 bg-primary-50 text-primary-800
+      dark:bg-primary-950 dark:text-primary-200;
+  }
+
+  & li > a:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-500;
+  }
+
+  /* Current page */
+  /* Current page: same dark background as the buttons (primary-800, white
+     text), for a sufficient contrast whatever the primary color. */
+  & li > [aria-current="page"],
+  & li > [aria-current="page"]:hover {
+    @apply border-primary-800 bg-primary-800 text-white;
+  }
+
+  /* Previous / next not available */
+  & li > [aria-disabled="true"] { @apply opacity-40 cursor-not-allowed; }
+
+  /* Ellipsis: no frame. */
+  & li > .tmb-pagination--ellipsis {
+    @apply border-transparent bg-transparent dark:bg-transparent px-0
+      text-silver-500 dark:text-silver-400;
+  }
+}
+
+/* Previous / next: arrow (+ optional text). */
+.tmb-pagination--prev,
+.tmb-pagination--next {
+  @apply gap-1;
+
+  &::before, &::after { @apply shrink-0 size-5 bg-current; }
+}
+
+.tmb-pagination--prev::before,
+.tmb-pagination--next::after {
+  content: "";
+  -webkit-mask: var(--tmb-pagination-arrow) center / contain no-repeat;
+  mask: var(--tmb-pagination-arrow) center / contain no-repeat;
+}
+
+.tmb-pagination--prev {
+  --tmb-pagination-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z'/%3E%3C/svg%3E");
+}
+
+.tmb-pagination--next {
+  --tmb-pagination-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z'/%3E%3C/svg%3E");
+}
+
+/* Alignment */
+.tmb-pagination--center > ul { @apply justify-center; }
+.tmb-pagination--right > ul { @apply justify-end; }
+
+/* Small */
+.tmb-pagination--sm {
+  --tmb-pagination-size: 2rem;
+  @apply text-sm;
+}
+
+}

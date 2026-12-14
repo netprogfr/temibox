@@ -1,0 +1,1 @@
+:root[data-font-logo=text]{--font-logo:var(--font-sans)}@layer theme,base;@layer components{:root[data-font-logo] .tmb-header--logo,:root[data-font-logo] .tmb-header .tmb-header--logo{font-family:var(--font-logo)}}@layer utilities;

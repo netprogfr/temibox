@@ -1,0 +1,37 @@
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer, like the components: the utilities of the core
+   (utilities layer) win over these styles, and between them and the
+   components the specificity decides. */
+@layer components {
+
+/*
+* https://remixicon.com
+* https://github.com/Remix-Design/RemixIcon
+* Copyright RemixIcon.com
+* Released under the Apache License Version 2.0
+*/
+
+/* Optional icons: brands (operating systems, artificial intelligences,
+   CMS, web languages and frameworks, office documents). Requires icons.css (font and base styles), loaded before this file.
+   Apple, Ubuntu and Windows are also in icons-technical.css. */
+
+.tmbi-apple:before { content: "\ea40"; }
+.tmbi-chatgpt:before, .tmbi-openai:before { content: "\f34a"; }
+.tmbi-claude:before { content: "\f5b1"; }
+.tmbi-gemini:before { content: "\f53e"; }
+.tmbi-ubuntu:before { content: "\f240"; }
+.tmbi-windows:before { content: "\f2c7"; }
+.tmbi-wordpress:before { content: "\f37a"; }
+/* Drupal: drawn for Temibox after the Drupal logo (not in Remix Icon), at U+F8F0. */
+.tmbi-drupal:before { content: "\f8f0"; }
+.tmbi-html:before { content: "\ee40"; }
+.tmbi-css:before { content: "\ec03"; }
+.tmbi-javascript:before, .tmbi-js:before { content: "\f33a"; }
+.tmbi-react:before { content: "\f057"; }
+/* Office documents (also tmbi-file-word, tmbi-file-excel in icons-editor.css). */
+.tmbi-word:before { content: "\ed1a"; }
+.tmbi-excel:before { content: "\ecdc"; }
+
+}

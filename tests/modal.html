@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modal · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Modal</h1>
+
+<div data-component="modal">
+
+    <section class="test-default">
+      <button type="button" class="tmb-btn" data-modal-open="my-modal-preview">Open</button>
+
+      <dialog class="tmb-modal" id="my-modal-preview" aria-labelledby="my-modal-title-preview">
+        <div class="tmb-modal--header">
+          <h2 class="tmb-modal--title" id="my-modal-title-preview">Title</h2>
+          <button type="button" class="tmb-modal--close" data-modal-close aria-label="Close"></button>
+        </div>
+        <div class="tmb-modal--body">
+          <p>Content</p>
+        </div>
+        <div class="tmb-modal--footer">
+          <button type="button" class="tmb-btn--ghost" data-modal-close>Cancel</button>
+          <button type="button" class="tmb-btn" data-modal-close>OK</button>
+        </div>
+      </dialog>
+
+      <!-- Sizes: tmb-modal--sm, tmb-modal--lg -->
+    </section>
+
+  <h2>Examples</h2>
+
+  <div class="flex flex-wrap gap-3" data-component="button">
+    <button type="button" class="tmb-btn" data-modal-open="modal-ex-default">Default modal</button>
+    <button type="button" class="tmb-btn--secondary" data-modal-open="modal-ex-sm">Small, confirmation</button>
+    <button type="button" class="tmb-btn--silver" data-modal-open="modal-ex-lg">Large, long content</button>
+  </div>
+
+  <dialog class="tmb-modal" id="modal-ex-default" aria-labelledby="modal-ex-default-title">
+    <div class="tmb-modal--header">
+      <h2 class="tmb-modal--title" id="modal-ex-default-title">Default modal</h2>
+      <button type="button" class="tmb-modal--close" data-modal-close aria-label="Close"></button>
+    </div>
+    <div class="tmb-modal--body">
+      <p>A modal window, 36rem wide. Press <kbd>Esc</kbd>, click on the backdrop or on the cross to close it.</p>
+    </div>
+    <div class="tmb-modal--footer">
+      <button type="button" class="tmb-btn" data-modal-close>OK</button>
+    </div>
+  </dialog>
+
+  <dialog class="tmb-modal tmb-modal--sm" id="modal-ex-sm" aria-labelledby="modal-ex-sm-title">
+    <div class="tmb-modal--header">
+      <h2 class="tmb-modal--title" id="modal-ex-sm-title">Delete the file?</h2>
+      <button type="button" class="tmb-modal--close" data-modal-close aria-label="Close"></button>
+    </div>
+    <div class="tmb-modal--body">
+      <p>This action cannot be undone.</p>
+    </div>
+    <div class="tmb-modal--footer">
+      <button type="button" class="tmb-btn--ghost" data-modal-close>Cancel</button>
+      <button type="button" class="tmb-btn--red" data-modal-close>Delete</button>
+    </div>
+  </dialog>
+
+  <dialog class="tmb-modal tmb-modal--lg" id="modal-ex-lg" aria-labelledby="modal-ex-lg-title">
+    <div class="tmb-modal--header">
+      <h2 class="tmb-modal--title" id="modal-ex-lg-title">Large modal</h2>
+      <button type="button" class="tmb-modal--close" data-modal-close aria-label="Close"></button>
+    </div>
+    <div class="tmb-modal--body">
+      <p>The header and the footer stay visible, only the body scrolls.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Maecenas faucibus mollis interdum. Nullam quis risus eget urna mollis ornare vel eu leo.</p>
+      <p>Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Aenean lacinia bibendum nulla sed consectetur.</p>
+      <p>Etiam porta sem malesuada magna mollis euismod. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. Curabitur blandit tempus porttitor.</p>
+      <p>Maecenas sed diam eget risus varius blandit sit amet non magna. Sed posuere consectetur est at lobortis. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.</p>
+      <p>Donec sed odio dui. Nulla vitae elit libero, a pharetra augue. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p>
+      <p>Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+    </div>
+    <div class="tmb-modal--footer">
+      <button type="button" class="tmb-btn--ghost" data-modal-close>Close</button>
+    </div>
+  </dialog>
+
+</div>
+</main>
+</body>
+</html>

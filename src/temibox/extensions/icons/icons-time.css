@@ -1,0 +1,30 @@
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer, like the components: the utilities of the core
+   (utilities layer) win over these styles, and between them and the
+   components the specificity decides. */
+@layer components {
+
+/*
+* https://remixicon.com
+* https://github.com/Remix-Design/RemixIcon
+* Copyright RemixIcon.com
+* Released under the Apache License Version 2.0
+*/
+
+/* Optional icons: time. Requires icons.css (font and base
+   styles), loaded before this file. */
+
+.tmb-list--clock li:before,
+.tmb-list--clock li a:before,
+.tmbi-clock:before { content: "\f20f"; }
+.tmb-list--calendar li:before,
+.tmb-list--calendar li a:before,
+.tmbi-calendar:before { content: "\eb21"; }
+.tmbi-birthday:before { content: "\eb19"; }
+.tmbi-calendar-check:before { content: "\eb23"; }
+.tmbi-calendar-close:before { content: "\f38e"; }
+.tmbi-calendar-schedule:before { content: "\f3f3"; }
+
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Link · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Link</h1>
+
+<div data-component="link">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <!-- Every <a> is underlined (or class tmb-link) -->
+      <a href="...">Link</a>
+    </section>
+
+    <h2 class="mt-0">Link</h2>
+
+    <a href="#">Link</a>
+
+    <h2>External link</h2>
+
+    <a href="https://tailwindcss.com/" class="tmbi-share-box" target="_blank" rel="noopener noreferrer">Tailwind CSS<span class="sr-only"> (opens in a new tab)</span></a>
+
+    <h2>Underline that grows</h2>
+
+    <p><strong>.tmb-link--grow</strong>: no underline at rest; it grows on hover and on focus. For links recognizable otherwise (a menu, a list of links, a card), not in a paragraph: there, a link without an underline is only told apart by its color.</p>
+
+<p class="flex flex-wrap gap-x-6 gap-y-2">
+  <a href="#" class="tmb-link--grow">News</a>
+  <a href="#" class="tmb-link--grow tmb-link--line-teal">Agenda</a>
+  <a href="#" class="tmb-link--grow tmb-link--line-red">Contact</a>
+</p>
+
+    <h2>Thick underline</h2>
+
+    <p><strong>.tmb-link--thick</strong>: a thick underline, thicker on hover; fine in a paragraph.</p>
+
+    <p>Read the <a href="#" class="tmb-link--thick">user guide</a>, then ask the <a href="#" class="tmb-link--thick tmb-link--line-violet">support team</a>.</p>
+
+    <h2>Color of the underline</h2>
+
+    <p>Dark in light mode, light in dark mode; the primary color by default. <strong>.tmb-link--line-</strong>: primary, silver, blue, teal, green, orange, red, pink, fuchsia, violet (or the <code>--tmb-link-line</code> variable).</p>
+
+    <p class="flex flex-wrap gap-x-5 gap-y-2"><a href="#" class="tmb-link--thick tmb-link--line-primary">primary</a> <a href="#" class="tmb-link--thick tmb-link--line-silver">silver</a> <a href="#" class="tmb-link--thick tmb-link--line-blue">blue</a> <a href="#" class="tmb-link--thick tmb-link--line-teal">teal</a> <a href="#" class="tmb-link--thick tmb-link--line-green">green</a> <a href="#" class="tmb-link--thick tmb-link--line-orange">orange</a> <a href="#" class="tmb-link--thick tmb-link--line-red">red</a> <a href="#" class="tmb-link--thick tmb-link--line-pink">pink</a> <a href="#" class="tmb-link--thick tmb-link--line-fuchsia">fuchsia</a> <a href="#" class="tmb-link--thick tmb-link--line-violet">violet</a></p>
+
+  </section>
+</div>
+</main>
+</body>
+</html>

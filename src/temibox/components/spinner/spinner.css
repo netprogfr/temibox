@@ -1,0 +1,113 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Spinner */
+/* ============================================================================== */
+
+/*
+ * Loading indicator: a ring with a colored gradient that turns. CSS only.
+ *
+ * <span class="tmb-spinner" role="status">
+ *   <span class="sr-only">Loading...</span>
+ * </span>
+ *
+ * - Default: rainbow gradient (blue, violet, pink, orange).
+ * - One color: .tmb-spinner--primary, --info, --success, --warning, --danger.
+ * - Sizes: .tmb-spinner--sm (1rem, in a button or a text), default 2rem,
+ *   .tmb-spinner--lg (3rem), .tmb-spinner--xl (4.5rem).
+ * - .tmb-spinner--dots: three bouncing dots, in the colors of the gradient
+ *   (two <i></i> in the spinner, before the label).
+ * - Reduced motion: slower, it still shows that something happens.
+ */
+
+.tmb-spinner {
+  --tmb-spinner-size: 2rem;
+  --tmb-spinner-width: calc(var(--tmb-spinner-size) / 7);
+  --tmb-spinner-colors: var(--color-blue-500), var(--color-violet-500), var(--color-pink-500), var(--color-orange-400), transparent;
+
+  @apply relative inline-block shrink-0 align-middle rounded-full;
+  width: var(--tmb-spinner-size);
+  height: var(--tmb-spinner-size);
+  background: conic-gradient(from 90deg, transparent 10%, var(--tmb-spinner-colors));
+  /* Ring: the center cut out. */
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--tmb-spinner-width)), #000 calc(100% - var(--tmb-spinner-width) + 0.5px));
+  animation: tmb-spinner 0.9s linear infinite;
+
+  /* Round head of the gradient. */
+  &::after {
+    content: "";
+    @apply absolute top-0 rounded-full;
+    inset-inline-start: calc(50% - var(--tmb-spinner-width) / 2);
+    width: var(--tmb-spinner-width);
+    height: var(--tmb-spinner-width);
+    background: var(--tmb-spinner-head, var(--color-orange-400));
+  }
+}
+
+.tmb-spinner--primary { --tmb-spinner-colors: var(--color-primary-600), transparent; --tmb-spinner-head: var(--color-primary-600); }
+.tmb-spinner--info { --tmb-spinner-colors: var(--color-blue-500), transparent; --tmb-spinner-head: var(--color-blue-500); }
+.tmb-spinner--success { --tmb-spinner-colors: var(--color-green-600), transparent; --tmb-spinner-head: var(--color-green-600); }
+.tmb-spinner--warning { --tmb-spinner-colors: var(--color-orange-500), transparent; --tmb-spinner-head: var(--color-orange-500); }
+.tmb-spinner--danger { --tmb-spinner-colors: var(--color-red-600), transparent; --tmb-spinner-head: var(--color-red-600); }
+
+/* The single colors from the head: reversed gradient. */
+.tmb-spinner:is(.tmb-spinner--primary, .tmb-spinner--info, .tmb-spinner--success, .tmb-spinner--warning, .tmb-spinner--danger) {
+  background: conic-gradient(from 90deg, transparent 15%, var(--tmb-spinner-head) 100%);
+}
+
+:where([data-theme="dark"]) .tmb-spinner--primary { --tmb-spinner-head: var(--color-primary-400); }
+
+.tmb-spinner--sm { --tmb-spinner-size: 1rem; --tmb-spinner-width: 0.1875rem; }
+.tmb-spinner--lg { --tmb-spinner-size: 3rem; }
+.tmb-spinner--xl { --tmb-spinner-size: 4.5rem; }
+
+/* Dots: three dots that bounce one after the other. */
+.tmb-spinner--dots {
+  @apply inline-flex items-center justify-center gap-[12%] rounded-none;
+  width: calc(var(--tmb-spinner-size) * 1.6);
+  background: none;
+  mask: none;
+  animation: none;
+
+  &::before { content: ""; }
+  &::after { content: none; }
+}
+
+.tmb-spinner--dots::before,
+.tmb-spinner--dots > i {
+  @apply block rounded-full;
+  width: 26%;
+  aspect-ratio: 1;
+  animation: tmb-spinner-dot 1s ease-in-out infinite;
+}
+
+.tmb-spinner--dots::before { background: var(--color-blue-500); }
+.tmb-spinner--dots > i:nth-of-type(1) { background: var(--color-pink-500); animation-delay: 0.15s; }
+.tmb-spinner--dots > i:nth-of-type(2) { background: var(--color-orange-400); animation-delay: 0.3s; }
+
+@keyframes tmb-spinner {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes tmb-spinner-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tmb-spinner { animation-duration: 2.5s; }
+  .tmb-spinner--dots::before,
+  .tmb-spinner--dots > i { animation-duration: 2.5s; }
+}
+
+@media (forced-colors: active) {
+  .tmb-spinner { background: conic-gradient(from 90deg, transparent 15%, CanvasText); }
+}
+
+}

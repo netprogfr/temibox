@@ -1,0 +1,93 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Switch (on/off) */
+/* ============================================================================== */
+
+/*
+ * A checkbox shown as an on/off switch, inside its label (the whole label is
+ * clickable). role="switch": announced as a switch (on/off) by the screen
+ * readers.
+ *
+ * <label class="tmb-switch"><input type="checkbox" role="switch"> Notifications</label>
+ *
+ * - Sizes: .tmb-switch--sm, .tmb-switch--lg (default: between both).
+ * - Label before the switch: .tmb-switch--end (the switch at the end).
+ * - Disabled input: the label is dimmed.
+ * - Groups: .tmb-switches (stacked).
+ *
+ * The knob is a background image (no pseudo-element on an input): its
+ * position moves from the start to the end of the track.
+ * "label.tmb-switch > input" (0,1,2) beats the global styles of the input
+ * component (full width, padding, border...).
+ */
+
+.tmb-switches { @apply flex flex-col items-start gap-3; }
+
+.tmb-switch {
+  --tmb-switch-w: 2.75rem;
+  --tmb-switch-h: 1.5rem;
+
+  @apply inline-flex items-center gap-3 cursor-pointer leading-normal
+    text-silver-800 dark:text-silver-100;
+
+  &:has(input:disabled) { @apply opacity-50 cursor-not-allowed; }
+}
+
+.tmb-switch--sm { --tmb-switch-w: 2.25rem; --tmb-switch-h: 1.25rem; @apply text-sm gap-2; }
+.tmb-switch--lg { --tmb-switch-w: 3.5rem; --tmb-switch-h: 2rem; @apply text-lg; }
+
+/* Switch after the label, at the end of the line. */
+.tmb-switch--end { @apply flex justify-between; & > input { @apply order-last; } }
+
+/* Track and knob */
+label.tmb-switch > input[type="checkbox"],
+label.tmb-switch > input[type="checkbox"]:focus {
+  @apply appearance-none shrink-0 m-0 p-0 cursor-pointer rounded-full
+    border-0 ring-0 outline-none
+    bg-silver-300 dark:bg-silver-600;
+  width: var(--tmb-switch-w);
+  height: var(--tmb-switch-h);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='white'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: var(--tmb-switch-h) var(--tmb-switch-h);
+  background-position: left center;
+  transition: background-position 0.2s ease, background-color 0.2s ease;
+}
+
+label.tmb-switch:hover > input:not(:disabled):not(:checked) {
+  @apply bg-silver-400 dark:bg-silver-500;
+}
+
+/* On: primary track, knob at the end. */
+label.tmb-switch > input[type="checkbox"]:checked {
+  @apply bg-primary-600 dark:bg-primary-500;
+  background-position: right center;
+}
+
+label.tmb-switch:hover > input:not(:disabled):checked {
+  @apply bg-primary-700 dark:bg-primary-400;
+}
+
+/* Right-to-left: the knob starts on the right. */
+label.tmb-switch > input[type="checkbox"]:dir(rtl) { background-position: right center; }
+label.tmb-switch > input[type="checkbox"]:dir(rtl):checked { background-position: left center; }
+
+/* Keyboard focus */
+label.tmb-switch > input:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-500;
+}
+
+/* Windows high contrast: the track and the knob stay visible. */
+@media (forced-colors: active) {
+  label.tmb-switch > input[type="checkbox"] { border: 1px solid ButtonText; }
+  label.tmb-switch > input[type="checkbox"]:checked { background-color: Highlight; }
+}
+
+}

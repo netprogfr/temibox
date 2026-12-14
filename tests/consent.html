@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consent · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Consent</h1>
+
+<div data-component="consent">
+  <span data-component="modal" hidden></span>
+  <span data-component="button" hidden></span>
+
+  <h2>Example</h2>
+
+  <p>
+    <button type="button" class="tmb-btn" data-modal-open="consent-ex-prefs">Cookie preferences</button>
+    <button type="button" class="tmb-btn--ghost" onclick="localStorage.removeItem('tmb-consent-demo'); document.getElementById('consent-ex').hidden = false;">Show the banner again</button>
+  </p>
+
+  <section class="tmb-consent" id="consent-ex" role="region" aria-label="Cookies" data-consent-key="tmb-consent-demo" data-consent-prefs="consent-ex-prefs" hidden>
+    <div class="tmb-consent--inner">
+      <p class="tmb-consent--text">This site uses cookies for the audience measurement and the videos. You can accept them, refuse them or choose service by service. <a href="#">Privacy policy</a></p>
+      <div class="tmb-consent--actions">
+        <button type="button" class="tmb-consent--btn" data-consent-all="true">Accept all</button>
+        <button type="button" class="tmb-consent--btn" data-consent-all="false">Refuse all</button>
+        <button type="button" class="tmb-consent--link" data-modal-open="consent-ex-prefs">Customize</button>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="tmb-modal tmb-modal--lg" id="consent-ex-prefs" aria-labelledby="consent-ex-prefs-title">
+    <div class="tmb-modal--header">
+      <h2 class="tmb-modal--title" id="consent-ex-prefs-title">Cookie preferences</h2>
+      <button type="button" class="tmb-modal--close" data-modal-close aria-label="Close"></button>
+    </div>
+    <div class="tmb-modal--body">
+      <p>By allowing these services, you accept the cookies they need to work.</p>
+      <div class="tmb-consent--all">
+        <p class="tmb-consent--all-title">All the services</p>
+        <div class="tmb-consent--choice" role="group" aria-label="All the services">
+          <button type="button" data-consent-all="true" aria-pressed="false">Allow all</button>
+          <button type="button" data-consent-all="false" aria-pressed="false">Deny all</button>
+        </div>
+      </div>
+      <details class="tmb-consent--group" open>
+        <summary>Audience measurement</summary>
+        <p class="tmb-consent--group-text">Statistics of the visits, to improve the site.</p>
+        <ul class="tmb-consent--services">
+          <li class="tmb-consent--service" data-consent-service="matomo">
+            <div>
+              <p class="tmb-consent--service-name">Matomo</p>
+              <p class="tmb-consent--service-text">Anonymous audience measurement.</p>
+            </div>
+            <div class="tmb-consent--choice" role="group" aria-label="Matomo">
+              <button type="button" data-consent-value="true" aria-pressed="false">Allow</button>
+              <button type="button" data-consent-value="false" aria-pressed="false">Deny</button>
+            </div>
+          </li>
+        </ul>
+      </details>
+      <details class="tmb-consent--group">
+        <summary>Videos</summary>
+        <p class="tmb-consent--group-text">Videos hosted on other sites.</p>
+        <ul class="tmb-consent--services">
+          <li class="tmb-consent--service" data-consent-service="youtube">
+            <div>
+              <p class="tmb-consent--service-name">YouTube</p>
+              <p class="tmb-consent--service-text">Videos of the site.</p>
+            </div>
+            <div class="tmb-consent--choice" role="group" aria-label="YouTube">
+              <button type="button" data-consent-value="true" aria-pressed="false">Allow</button>
+              <button type="button" data-consent-value="false" aria-pressed="false">Deny</button>
+            </div>
+          </li>
+        </ul>
+      </details>
+    </div>
+    <div class="tmb-modal--footer">
+      <button type="button" class="tmb-btn" data-consent-save>Save</button>
+    </div>
+  </dialog>
+
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primary color · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Primary color</h1>
+
+<div data-component="button"><div data-component="tag"><div data-component="nav"><div data-component="callout"><div data-component="highlight">
+
+  <div class="tmb-hl--info mb-6">Style file: <strong>core.min.css</strong></div>
+
+  <h2 class="mt-0">Dominant color of the theme</h2>
+
+  <p>The components use the <strong>primary</strong> palette (<code>--color-primary-50</code> to <code>--color-primary-950</code>): default banner, buttons, current page of the navigation, highlights, callouts, tags... The attribute <strong>data-primary</strong> maps this palette to another color, on <code>&lt;html&gt;</code> for the whole page, or on a container for a part of it.</p>
+
+  <p>Colors: black, fuchsia, gold, green, lime, orange, pink, red, silver, teal, violet, yellow. Without the attribute, the theme uses the default palette, <strong>blue</strong> (<code>data-primary="blue"</code> gives the same result).</p>
+
+  <h2>Try it</h2>
+
+  <!-- data-primary on the example only (not on <html>): the rest of the
+       documentation keeps its color. -->
+  <div x-data="{ color: 'primary' }">
+  <div>
+    <label for="primary-color" class="font-medium mr-2">Primary color of the example</label>
+      <select id="primary-color" x-model="color" class="rounded-md border border-silver-400 bg-transparent px-3 py-2 dark:border-silver-500">
+        <option value="primary">Default (blue)</option>
+        <option value="black">Black</option>
+        <option value="fuchsia">Fuchsia</option>
+        <option value="gold">Gold</option>
+        <option value="green">Green</option>
+        <option value="lime">Lime</option>
+        <option value="orange">Orange</option>
+        <option value="pink">Pink</option>
+        <option value="red">Red</option>
+        <option value="silver">Silver</option>
+        <option value="teal">Teal</option>
+        <option value="violet">Violet</option>
+        <option value="yellow">Yellow</option>
+      </select>
+  </div>
+
+  <div class="mt-6 overflow-hidden rounded-lg ring-1 ring-silver-950/10 dark:ring-silver-50/10" :data-primary="color === 'primary' ? null : color">
+    <nav class="tmb-nav" aria-label="Example">
+      <div class="tmb-nav--block px-1">
+        <ul class="tmb-nav--menu">
+          <li><a href="#" aria-current="page">Home</a></li>
+          <li><a href="#">Components</a></li>
+          <li><a href="#">About</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="tmb-banner tmb-bg px-4 py-6" style="margin-bottom: 0"><div class="tmb-h2 m-0">Banner</div></div>
+    <div class="p-4 space-y-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button">Button</button>
+        <a href="#" class="tmb-btn">Link button</a>
+        <span class="tmb-tag">Tag</span>
+      </div>
+      <div class="tmb-hl">Highlight (tmb-hl)</div>
+      <div class="tmb-callout--sm">
+        <div class="tmbi"></div>
+        <div class="tmb-body"><div class="tmb-content"><p>Callout (tmb-callout)</p></div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+</div></div></div></div></div>
+</main>
+</body>
+</html>

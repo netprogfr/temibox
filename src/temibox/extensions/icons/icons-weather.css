@@ -1,0 +1,40 @@
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer, like the components: the utilities of the core
+   (utilities layer) win over these styles, and between them and the
+   components the specificity decides. */
+@layer components {
+
+/*
+* https://remixicon.com
+* https://github.com/Remix-Design/RemixIcon
+* Copyright RemixIcon.com
+* Released under the Apache License Version 2.0
+*/
+
+/* Optional icons: weather. Requires icons.css (font and base
+   styles), loaded before this file. */
+
+.tmbi-flashlight:before { content: "\ed3d"; }
+.tmbi-cloud:before { content: "\eb9d"; }
+.tmbi-thunderstorms:before { content: "\f209"; }
+.tmbi-umbrella:before { content: "\f243"; }
+.tmbi-windy:before { content: "\f2ca"; }
+.tmbi-snowflake:before { content: "\f511"; }
+.tmbi-sun-cloudy:before { content: "\f1bb"; }
+.tmbi-moon-clear:before { content: "\ef6f"; }
+.tmbi-moon-cloudy:before { content: "\ef71"; }
+.tmbi-cloudy:before { content: "\eba5"; }
+.tmbi-rainy:before { content: "\f056"; }
+.tmbi-showers:before { content: "\f122"; }
+.tmbi-drizzle:before { content: "\ec68"; }
+.tmbi-heavy-showers:before { content: "\ee15"; }
+.tmbi-foggy:before { content: "\ed50"; }
+.tmbi-mist:before { content: "\ef5d"; }
+.tmbi-snowy:before { content: "\f15e"; }
+.tmbi-hail:before { content: "\eded"; }
+.tmbi-drop:before { content: "\ec6a"; }
+.tmbi-temp-hot:before { content: "\f1f4"; }
+
+}

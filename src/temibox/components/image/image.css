@@ -1,0 +1,124 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Image */
+/* ============================================================================== */
+
+/*
+ * An image with its source (short text, optional).
+ *
+ * <figure class="tmb-image">
+ *   <img src="..." alt="...">
+ *   <figcaption class="tmb-image--source">Source: ...</figcaption>   (optional)
+ * </figure>
+ *
+ * Variants, on the figure:
+ *   .tmb-image--rounded  slightly rounded corners;
+ *   .tmb-image--round    round, cropped to a square (avatars). Size: 8rem,
+ *                        or any width class (w-16, w-48...);
+ *   .tmb-image--fixed    band (60vh) in which the image stays fixed while
+ *                        the page scrolls. Height: --tmb-image-height.
+ *                        The source is displayed over the image;
+ *   .tmb-image--full     full width of the window, out of the column;
+ *   .tmb-image--screen   full screen: full width, height of the window,
+ *                        source over the image.
+ *
+ * Full width / full screen: positioned by image.ts (column not centered,
+ * scrollbar); without it, centered on the column.
+ *
+ * Fixed: the image is position: fixed, clipped by the figure (clip-path).
+ * An ancestor with transform, filter or perspective breaks the effect.
+ */
+
+.tmb-image {
+  @apply my-6;
+
+  & img { @apply block w-full h-auto; }
+}
+
+/* Source: short text below the image. */
+.tmb-image--source {
+  @apply mt-2 text-sm text-silver-600 dark:text-silver-400;
+
+  & a { @apply text-inherit; }
+}
+
+/* ---------------------------------------------------------------------------- */
+/* Rounded corners */
+
+.tmb-image--rounded img { @apply rounded-lg; }
+
+/* ---------------------------------------------------------------------------- */
+/* Round (avatars) */
+
+/* Default size: a width class (w-16...) of the core wins over it. */
+.tmb-image--round { @apply w-32; }
+
+.tmb-image--round {
+  @apply max-w-full;
+
+  & img { @apply aspect-square object-cover rounded-full; }
+  & .tmb-image--source { @apply text-center; }
+}
+
+/* ---------------------------------------------------------------------------- */
+/* Fixed on scroll */
+
+.tmb-image--fixed {
+  @apply relative overflow-hidden;
+  height: var(--tmb-image-height, 60vh);
+  clip-path: inset(0);
+
+  & img {
+    @apply fixed inset-0 w-full h-screen object-cover;
+  }
+
+  /* Source over the image, at the bottom right. */
+  & .tmb-image--source {
+    @apply absolute right-0 bottom-0 m-0 px-3 py-1
+      bg-black/60 text-xs text-white;
+  }
+}
+
+/* Consecutive fixed images: one continuous band, no gap between them. */
+.tmb-image--fixed:has(+ .tmb-image--fixed) { @apply mb-0; }
+.tmb-image--fixed + .tmb-image--fixed { @apply mt-0; }
+
+/* ---------------------------------------------------------------------------- */
+/* Full width and full screen */
+
+/*
+ * From one edge of the window to the other, out of the column. Without the
+ * script (image.ts), centered on the column; with it, measured
+ * (--tmb-image-width, --tmb-image-shift).
+ */
+.tmb-image--full,
+.tmb-image--screen {
+  width: var(--tmb-image-width, 100vw);
+  max-width: none;
+  margin-inline-start: var(--tmb-image-shift, calc(50% - 50vw));
+
+  & img { @apply rounded-none; }
+  & .tmb-image--source { @apply px-4; }
+}
+
+/* Full screen: the height of the window, image cropped to fill it. */
+.tmb-image--screen {
+  @apply relative h-svh;
+
+  & img { @apply h-full object-cover; }
+
+  /* Source over the image, at the bottom right. */
+  & .tmb-image--source {
+    @apply absolute right-0 bottom-0 m-0 px-3 py-1
+      bg-black/60 text-xs text-white;
+  }
+}
+
+}

@@ -1,0 +1,54 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* DISPLAY (theme switcher) */
+/* ============================================================================== */
+
+/*
+ * <button class="tmb-display" x-data="display" ...>: icon (tmbi-sun,
+ * tmbi-moon, + icons.min.css) and optional label
+ * (.tmb-display--label). See display.ts.
+ *
+ * .tmb-display--white: white with a gray border in light mode.
+ */
+
+/* Transparent button, strong contrast in every state: dark text in light
+   mode, light text in dark mode; on hover/focus, light gray background with
+   near-black text (both modes).
+   "button.tmb-display" (0,2,1) beats the global styles of the button
+   component, ":is(button,[class*=tmb-btn]):hover/:focus" (0,2,0), whatever
+   the loading order of the stylesheets. */
+button.tmb-display,
+button.tmb-display:focus {
+  @apply cursor-pointer inline-flex items-center gap-x-2
+  py-2 px-3 rounded-md border border-transparent
+  bg-transparent text-sm font-medium
+  text-silver-950 dark:text-silver-50;
+}
+
+button.tmb-display:hover,
+button.tmb-display:focus-visible {
+  @apply bg-silver-200 text-silver-950;
+}
+
+button.tmb-display:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-600 dark:outline-primary-400;
+}
+
+/* Icon only: hide the label, keep it for screen readers (aria-label). */
+.tmb-display--icon .tmb-display--label { @apply sr-only; }
+
+/* White (.tmb-display--white): white with a gray border in light mode (on a
+   colored or image background); transparent in dark mode. */
+button.tmb-display--white,
+button.tmb-display--white:focus { @apply bg-white border-silver-300 dark:bg-transparent dark:border-transparent; }
+button.tmb-display--white:hover,
+button.tmb-display--white:focus-visible { @apply bg-white border-silver-500 dark:bg-silver-200; }
+
+}

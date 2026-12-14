@@ -1,0 +1,98 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/*
+ * Segmented control: a choice between a few exclusive options (view, period,
+ * mode...), shown as joined buttons. Radio buttons: keyboard (arrows), form
+ * submission and screen readers work as for any radio group. CSS only.
+ *
+ * <fieldset class="tmb-segmented" data-component="segmented">
+ *   <legend class="tmb-segmented--legend">Display</legend>
+ *   <div class="tmb-segmented--items">
+ *     <label><input type="radio" name="display" value="list" checked> <span class="tmbi-list-check">List</span></label>
+ *     <label><input type="radio" name="display" value="grid"> <span class="tmbi-grid">Grid</span></label>
+ *     <label><input type="radio" name="display" value="map"> <span>Map</span></label>
+ *   </div>
+ * </fieldset>
+ *
+ * - The text in a <span>, with an optional icon class (tmbi-...).
+ * - .tmb-segmented--sm: smaller; .tmb-segmented--inline: the legend on the
+ *   left of the buttons; legend class sr-only: hidden legend.
+ * - .tmb-segmented--icons: icons only (the text of the span stays for the
+ *   screen readers).
+ * - disabled on an input (or on the fieldset): not available.
+ */
+
+@layer components {
+
+.tmb-segmented {
+  @apply m-0 min-w-0 border-0 p-0;
+}
+
+.tmb-segmented--legend {
+  @apply mb-2 p-0 text-sm font-medium;
+}
+
+.tmb-segmented--inline {
+  @apply flex flex-wrap items-center gap-x-4 gap-y-2;
+
+  /* A legend is not a flex item: floated, it takes place in the row. */
+  .tmb-segmented--legend:not(.sr-only) { @apply float-left mb-0; }
+}
+
+.tmb-segmented--items {
+  @apply inline-flex max-w-full flex-wrap gap-1 rounded-lg p-1;
+  @apply bg-silver-100 dark:bg-silver-800;
+
+  label {
+    @apply relative m-0 flex cursor-pointer;
+  }
+
+  /* The radio button: invisible, still focusable and announced. */
+  input {
+    @apply absolute inset-0 m-0 cursor-pointer appearance-none opacity-0;
+  }
+
+  span {
+    @apply flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium leading-5 text-silver-800 transition-colors;
+    @apply dark:text-silver-100;
+
+    &[class*="tmbi-"]::before { @apply m-0 text-base; }
+  }
+
+  label:hover input:not(:disabled) + span {
+    @apply bg-white/70 dark:bg-silver-700;
+  }
+
+  input:checked + span {
+    @apply bg-white text-primary-700 shadow-sm ring-1 ring-primary-600;
+    @apply dark:bg-silver-950 dark:text-primary-300 dark:ring-primary-400;
+  }
+
+  input:focus-visible + span {
+    @apply outline-2 outline-offset-2 outline-primary-600 dark:outline-primary-400;
+  }
+
+  input:disabled,
+  input:disabled + span { @apply cursor-not-allowed; }
+  input:disabled + span { @apply opacity-50; }
+}
+
+.tmb-segmented--sm .tmb-segmented--items span {
+  @apply px-3 py-1 text-xs;
+}
+
+/* Icons only: the text for the screen readers. */
+.tmb-segmented--icons .tmb-segmented--items span {
+  @apply px-3 text-[0px];
+
+  &[class*="tmbi-"]::before { @apply text-base; }
+}
+
+@media (forced-colors: active) {
+  .tmb-segmented--items input:checked + span { outline: 2px solid Highlight; }
+}
+
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timeline · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Timeline</h1>
+
+<div data-component="timeline">
+
+    <section class="test-default">
+      <!-- --left, --alternate; --cards: content in boxes -->
+      <ol class="tmb-timeline" data-component="timeline">
+        <li>
+          <span class="tmb-timeline--marker tmbi-calendar"></span>  <!-- optional -->
+          <p class="tmb-timeline--date"><time datetime="2024-03">March 2024</time></p>
+          <h3 class="tmb-timeline--title">Title</h3>
+          <p>Text...</p>
+        </li>
+      </ol>
+    </section>
+
+  <h2>Items on the right (default)</h2>
+
+  <ol class="tmb-timeline">
+    <li>
+      <p class="tmb-timeline--date"><time datetime="2019">2019</time></p>
+      <h3 class="tmb-timeline--title">Creation of the association</h3>
+      <p>Five volunteers open the first workshop in a former garage.</p>
+    </li>
+    <li>
+      <p class="tmb-timeline--date"><time datetime="2021-09">September 2021</time></p>
+      <h3 class="tmb-timeline--title">New premises</h3>
+      <p>The workshop moves to the town centre, with a shop.</p>
+    </li>
+    <li>
+      <p class="tmb-timeline--date"><time datetime="2024-06">June 2024</time></p>
+      <h3 class="tmb-timeline--title">1,000 members</h3>
+      <p>A party for the thousandth member.</p>
+    </li>
+  </ol>
+
+  <h2>Items on the left, with icons</h2>
+
+  <ol class="tmb-timeline tmb-timeline--left">
+    <li>
+      <span class="tmb-timeline--marker tmbi-calendar"></span>
+      <p class="tmb-timeline--date">9:00</p>
+      <h3 class="tmb-timeline--title">Welcome</h3>
+      <p>Coffee and registration.</p>
+    </li>
+    <li>
+      <span class="tmb-timeline--marker tmbi-clock"></span>
+      <p class="tmb-timeline--date">10:00</p>
+      <h3 class="tmb-timeline--title">Talks</h3>
+      <p>Three talks of 30 minutes.</p>
+    </li>
+    <li>
+      <span class="tmb-timeline--marker tmbi-check"></span>
+      <p class="tmb-timeline--date">12:30</p>
+      <h3 class="tmb-timeline--title">Lunch</h3>
+    </li>
+  </ol>
+
+  <h2>Agenda: bands, calendar icons</h2>
+
+  <ol class="tmb-timeline tmb-timeline--striped">
+    <li>
+      <span class="tmb-timeline--marker tmbi-calendar"></span>
+      <p class="tmb-timeline--date"><time datetime="2026-12-08">08/12/2026</time></p>
+      <h3 class="tmb-timeline--title">Writing workshop</h3>
+    </li>
+    <li>
+      <span class="tmb-timeline--marker tmbi-calendar"></span>
+      <p class="tmb-timeline--date"><time datetime="2026-12-15">15/12/2026</time></p>
+      <h3 class="tmb-timeline--title">Reading at the library</h3>
+    </li>
+    <li>
+      <span class="tmb-timeline--marker tmbi-calendar"></span>
+      <p class="tmb-timeline--date"><time datetime="2026-12-29">29/12/2026</time></p>
+      <h3 class="tmb-timeline--title">General meeting</h3>
+    </li>
+  </ol>
+
+  <h2>Alternate, in boxes</h2>
+
+  <ol class="tmb-timeline tmb-timeline--alternate tmb-timeline--cards">
+    <li>
+      <p class="tmb-timeline--date"><time datetime="2026-01">January</time></p>
+      <h3 class="tmb-timeline--title">Study</h3>
+      <p>Needs of the users and choice of the tools.</p>
+    </li>
+    <li>
+      <p class="tmb-timeline--date"><time datetime="2026-03">March</time></p>
+      <h3 class="tmb-timeline--title">Design</h3>
+      <p>Mock-ups, tests with the users.</p>
+    </li>
+    <li>
+      <p class="tmb-timeline--date"><time datetime="2026-06">June</time></p>
+      <h3 class="tmb-timeline--title">Development</h3>
+      <p>Three iterations of one month.</p>
+    </li>
+    <li>
+      <p class="tmb-timeline--date"><time datetime="2026-10">October</time></p>
+      <h3 class="tmb-timeline--title">Launch</h3>
+      <p>Opening to the public.</p>
+    </li>
+  </ol>
+
+</div>
+
+<h2>Horizontal from md</h2>
+<ol class="tmb-timeline tmb-timeline--horizontal">
+  <li><p class="tmb-timeline--date"><time datetime="2022">2022</time></p><h3 class="tmb-timeline--title">Step 1</h3><p>Text of the step.</p></li>
+  <li><p class="tmb-timeline--date"><time datetime="2023">2023</time></p><h3 class="tmb-timeline--title">Step 2</h3><p>Text of the step.</p></li>
+  <li><p class="tmb-timeline--date"><time datetime="2024">2024</time></p><h3 class="tmb-timeline--title">Step 3</h3><p>Text of the step.</p></li>
+  <li><p class="tmb-timeline--date"><time datetime="2025">2025</time></p><h3 class="tmb-timeline--title">Step 4</h3><p>Text of the step.</p></li>
+  <li><p class="tmb-timeline--date"><time datetime="2026">2026</time></p><h3 class="tmb-timeline--title">Step 5</h3><p>Text of the step.</p></li>
+</ol>
+</main>
+</body>
+</html>

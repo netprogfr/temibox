@@ -1,0 +1,173 @@
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer, like the components: the utilities of the core
+   (utilities layer) win over these styles, and between them and the
+   components the specificity decides. */
+@layer components {
+
+/* Columns */
+/* ============================================================================== */
+
+/*
+ * Flexbox columns, in the manner of Bulma.
+ *
+ * <div class="tmb-columns">
+ *   <div class="tmb-column">Auto</div>
+ *   <div class="tmb-column tmb-column--half">Half</div>
+ *   <div class="tmb-column">Auto</div>
+ * </div>
+ *
+ * Below md (768px) the columns are stacked; from md, side by side.
+ * By default, the columns share the width equally.
+ *
+ * Column sizes (from md), out of 12:
+ *   tmb-column--{1..12}, --full, --three-quarters, --two-thirds, --half,
+ *   --third, --quarter; --narrow (width of its content);
+ *   tmb-column--offset-{1..11}: empty space on the left.
+ * From lg (1024px): same classes with "lg-": tmb-column--lg-4,
+ *   tmb-column--lg-offset-2, tmb-column--lg-narrow...
+ *
+ * Container modifiers:
+ *   tmb-columns--mobile     side by side on small screens too;
+ *   tmb-columns--multiline  columns wrap onto several lines (sizes > 12);
+ *   tmb-columns--centered   columns centered horizontally;
+ *   tmb-columns--vcentered  columns centered vertically;
+ *   tmb-columns--gapless, --gap-xs, --gap-sm, --gap-md, --gap-lg: gap
+ *   (0, 0.5rem, 1rem, 2rem, 3rem; default 1.5rem).
+ *
+ * The sizes take the gap into account (--tmb-columns-gap): 6 + 6, or
+ * 4 + 4 + 4, fill exactly one line.
+ */
+
+.tmb-columns {
+  --tmb-columns-gap: calc(var(--spacing) * 6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--tmb-columns-gap);
+}
+
+/* Stacked (small screens): each column takes its content height. */
+.tmb-column {
+  min-width: 0;
+}
+
+/* Gap */
+.tmb-columns--gapless { --tmb-columns-gap: 0px; }
+.tmb-columns--gap-xs { --tmb-columns-gap: calc(var(--spacing) * 2); }
+.tmb-columns--gap-sm { --tmb-columns-gap: calc(var(--spacing) * 4); }
+.tmb-columns--gap-md { --tmb-columns-gap: calc(var(--spacing) * 8); }
+.tmb-columns--gap-lg { --tmb-columns-gap: calc(var(--spacing) * 12); }
+
+/* Alignment */
+.tmb-columns--centered { justify-content: center; }
+.tmb-columns--vcentered { align-items: center; }
+
+/* Side by side on small screens too: sizes apply at every width. */
+.tmb-columns--mobile { flex-direction: row; }
+.tmb-columns--mobile > .tmb-column { flex: 1 1 0; }
+.tmb-columns--mobile.tmb-columns--multiline { flex-wrap: wrap; }
+.tmb-columns--mobile > .tmb-column--1 { flex: none; width: calc(1 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--2 { flex: none; width: calc(2 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--3 { flex: none; width: calc(3 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--4 { flex: none; width: calc(4 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--5 { flex: none; width: calc(5 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--6 { flex: none; width: calc(6 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--7 { flex: none; width: calc(7 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--8 { flex: none; width: calc(8 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--9 { flex: none; width: calc(9 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--10 { flex: none; width: calc(10 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--11 { flex: none; width: calc(11 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--12 { flex: none; width: calc(12 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--full { flex: none; width: calc(12 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--three-quarters { flex: none; width: calc(9 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--two-thirds { flex: none; width: calc(8 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--half { flex: none; width: calc(6 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--third { flex: none; width: calc(4 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--quarter { flex: none; width: calc(3 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+.tmb-columns--mobile > .tmb-column--offset-1 { margin-left: calc(1 / 12 * (100% + var(--tmb-columns-gap))); }
+.tmb-columns--mobile > .tmb-column--offset-2 { margin-left: calc(2 / 12 * (100% + var(--tmb-columns-gap))); }
+.tmb-columns--mobile > .tmb-column--offset-3 { margin-left: calc(3 / 12 * (100% + var(--tmb-columns-gap))); }
+.tmb-columns--mobile > .tmb-column--offset-4 { margin-left: calc(4 / 12 * (100% + var(--tmb-columns-gap))); }
+.tmb-columns--mobile > .tmb-column--offset-5 { margin-left: calc(5 / 12 * (100% + var(--tmb-columns-gap))); }
+.tmb-columns--mobile > .tmb-column--offset-6 { margin-left: calc(6 / 12 * (100% + var(--tmb-columns-gap))); }
+.tmb-columns--mobile > .tmb-column--offset-7 { margin-left: calc(7 / 12 * (100% + var(--tmb-columns-gap))); }
+.tmb-columns--mobile > .tmb-column--offset-8 { margin-left: calc(8 / 12 * (100% + var(--tmb-columns-gap))); }
+.tmb-columns--mobile > .tmb-column--offset-9 { margin-left: calc(9 / 12 * (100% + var(--tmb-columns-gap))); }
+.tmb-columns--mobile > .tmb-column--offset-10 { margin-left: calc(10 / 12 * (100% + var(--tmb-columns-gap))); }
+.tmb-columns--mobile > .tmb-column--offset-11 { margin-left: calc(11 / 12 * (100% + var(--tmb-columns-gap))); }
+.tmb-columns--mobile > .tmb-column--narrow { flex: none; width: auto; }
+
+/* From md: side by side. */
+@media (width >= 48rem) {
+  .tmb-columns { flex-direction: row; }
+  .tmb-column { flex: 1 1 0; }
+  .tmb-columns--multiline { flex-wrap: wrap; }
+
+  .tmb-column--1 { flex: none; width: calc(1 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--2 { flex: none; width: calc(2 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--3 { flex: none; width: calc(3 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--4 { flex: none; width: calc(4 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--5 { flex: none; width: calc(5 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--6 { flex: none; width: calc(6 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--7 { flex: none; width: calc(7 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--8 { flex: none; width: calc(8 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--9 { flex: none; width: calc(9 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--10 { flex: none; width: calc(10 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--11 { flex: none; width: calc(11 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--12 { flex: none; width: calc(12 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--full { flex: none; width: calc(12 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--three-quarters { flex: none; width: calc(9 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--two-thirds { flex: none; width: calc(8 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--half { flex: none; width: calc(6 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--third { flex: none; width: calc(4 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--quarter { flex: none; width: calc(3 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--offset-1 { margin-left: calc(1 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--offset-2 { margin-left: calc(2 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--offset-3 { margin-left: calc(3 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--offset-4 { margin-left: calc(4 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--offset-5 { margin-left: calc(5 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--offset-6 { margin-left: calc(6 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--offset-7 { margin-left: calc(7 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--offset-8 { margin-left: calc(8 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--offset-9 { margin-left: calc(9 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--offset-10 { margin-left: calc(10 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--offset-11 { margin-left: calc(11 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--narrow { flex: none; width: auto; }
+}
+
+/* From lg: lg- sizes. */
+@media (width >= 64rem) {
+  .tmb-column--lg-1 { flex: none; width: calc(1 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-2 { flex: none; width: calc(2 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-3 { flex: none; width: calc(3 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-4 { flex: none; width: calc(4 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-5 { flex: none; width: calc(5 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-6 { flex: none; width: calc(6 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-7 { flex: none; width: calc(7 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-8 { flex: none; width: calc(8 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-9 { flex: none; width: calc(9 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-10 { flex: none; width: calc(10 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-11 { flex: none; width: calc(11 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-12 { flex: none; width: calc(12 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-full { flex: none; width: calc(12 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-three-quarters { flex: none; width: calc(9 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-two-thirds { flex: none; width: calc(8 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-half { flex: none; width: calc(6 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-third { flex: none; width: calc(4 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-quarter { flex: none; width: calc(3 / 12 * (100% + var(--tmb-columns-gap)) - var(--tmb-columns-gap)); }
+  .tmb-column--lg-offset-1 { margin-left: calc(1 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--lg-offset-2 { margin-left: calc(2 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--lg-offset-3 { margin-left: calc(3 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--lg-offset-4 { margin-left: calc(4 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--lg-offset-5 { margin-left: calc(5 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--lg-offset-6 { margin-left: calc(6 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--lg-offset-7 { margin-left: calc(7 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--lg-offset-8 { margin-left: calc(8 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--lg-offset-9 { margin-left: calc(9 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--lg-offset-10 { margin-left: calc(10 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--lg-offset-11 { margin-left: calc(11 / 12 * (100% + var(--tmb-columns-gap))); }
+  .tmb-column--lg-narrow { flex: none; width: auto; }
+}
+
+}

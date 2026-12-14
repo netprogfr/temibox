@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Weather</h1>
+
+<div data-component="weather">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <div class="tmb-box">
+        <div class="tmb-weather" data-weather-city="Lyon" data-weather-country="FR"></div>
+      </div>
+    </section>
+
+    <h2>A city, in a box</h2>
+
+    <div class="tmb-box">
+      <div class="tmb-weather" data-weather-city="Lyon" data-weather-country="FR"></div>
+    </div>
+
+    <h2>GPS coordinates, in a block, 5 days</h2>
+
+    <div class="tmb-block tmb-block--primary">
+      <div class="tmb-weather" data-weather-lat="35.68" data-weather-lon="139.69" data-weather-place="Tokyo" data-weather-days="5"></div>
+    </div>
+
+    <h2>Fahrenheit, no forecast</h2>
+
+    <div class="tmb-box max-w-sm">
+      <div class="tmb-weather" data-weather-city="New York" data-weather-units="fahrenheit" data-weather-days="0"></div>
+    </div>
+
+  </section>
+</div>
+</main>
+</body>
+</html>

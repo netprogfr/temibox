@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Grid</h1>
+
+<div data-component="grid">
+
+  <h2 class="mt-0">Structure</h2>
+
+  <p>CSS grid, in the manner of the <a href="https://bulma.io/documentation/grid/" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Bulma grid</a>: a <strong>.tmb-grid</strong> container with <strong>.tmb-cell</strong> children. Unlike the <strong>columns</strong>, the cells go onto as many rows as needed, and they all have the same width.</p>
+
+  <h2>Smart grid</h2>
+
+  <div class="tmb-grid">
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 1</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 2</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 3</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 4</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 5</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 6</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 7</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 8</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 9</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 10</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 11</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 12</div>
+  </div>
+
+  <div class="tmb-grid tmb-grid--min-12">
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 1</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 2</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 3</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 4</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 5</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 6</div>
+  </div>
+
+  <h2>Fixed grid</h2>
+
+  <div class="tmb-grid tmb-grid--cols-2 tmb-grid--md-cols-3 tmb-grid--lg-cols-4">
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 1</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 2</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 3</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 4</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 5</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 6</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 7</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 8</div>
+  </div>
+
+  <h2>Cells</h2>
+
+  <div class="tmb-grid tmb-grid--cols-4">
+    <div class="tmb-cell tmb-cell--col-span-2 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--col-span-2</div>
+    <div class="tmb-cell p-3 rounded-md bg-silver-100 dark:bg-silver-800">Cell</div>
+    <div class="tmb-cell tmb-cell--row-span-2 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--row-span-2</div>
+    <div class="tmb-cell p-3 rounded-md bg-silver-100 dark:bg-silver-800">Cell</div>
+    <div class="tmb-cell p-3 rounded-md bg-silver-100 dark:bg-silver-800">Cell</div>
+    <div class="tmb-cell p-3 rounded-md bg-silver-100 dark:bg-silver-800">Cell</div>
+    <div class="tmb-cell tmb-cell--col-start-2 tmb-cell--col-span-2 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--col-start-2 --col-span-2</div>
+    <div class="tmb-cell tmb-cell--col-from-end-1 p-3 rounded-md bg-primary-100 dark:bg-primary-950">--col-from-end-1</div>
+  </div>
+
+  <h2>Gap</h2>
+
+  <div class="tmb-grid tmb-grid--cols-4 tmb-grid--gap-xs">
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 1</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 2</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 3</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 4</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 5</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 6</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 7</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 8</div>
+  </div>
+
+  <div class="tmb-grid tmb-grid--cols-4 tmb-grid--col-gap-lg tmb-grid--row-gap-0">
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 1</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 2</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 3</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 4</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 5</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 6</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 7</div>
+    <div class="tmb-cell p-3 rounded-md bg-primary-100 dark:bg-primary-950">Cell 8</div>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

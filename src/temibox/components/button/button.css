@@ -1,0 +1,48 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* BUTTON */
+/* ============================================================================== */
+
+button, [class*="tmb-btn"] { 
+  @apply cursor-pointer contents
+  text-sm text-white font-medium 
+  py-2 px-3 inline-flex items-center gap-x-2 
+  rounded-md border border-transparent 
+  bg-primary-800 hover:bg-primary-950 
+  focus:outline-hidden focus:bg-primary-700 
+  disabled:opacity-50 disabled:pointer-events-none;
+}
+
+/* Links styled as buttons: no underline (base style of the links). */
+a[class*="tmb-btn"] { @apply no-underline; }
+
+.tmb-btn--secondary { @apply  bg-secondary-800 hover:bg-secondary-950 focus:bg-secondary-700; }
+
+.tmb-btn--black { @apply  bg-black-800 hover:bg-black-950 focus:bg-black-700; }
+.tmb-btn--blue { @apply  bg-blue-800 hover:bg-blue-950 focus:bg-blue-700; }
+.tmb-btn--fuchsia { @apply  bg-fuchsia-800 hover:bg-fuchsia-950 focus:bg-fuchsia-700; }
+.tmb-btn--gold { @apply  bg-gold-800 hover:bg-gold-950 focus:bg-gold-700; }
+.tmb-btn--green { @apply  bg-green-800 hover:bg-green-950 focus:bg-green-700; } 
+.tmb-btn--lime { @apply  bg-lime-800 hover:bg-lime-950 focus:bg-lime-700; }
+.tmb-btn--orange { @apply  bg-orange-800 hover:bg-orange-950 focus:bg-orange-700; }
+.tmb-btn--pink { @apply  bg-pink-800 hover:bg-pink-950 focus:bg-pink-700; }
+.tmb-btn--red { @apply  bg-red-800 hover:bg-red-900 focus:bg-red-700; }
+.tmb-btn--silver { @apply  bg-silver-800 hover:bg-silver-950 focus:bg-silver-700; }
+.tmb-btn--teal { @apply  bg-teal-800 hover:bg-teal-950 focus:bg-teal-700; }
+.tmb-btn--violet { @apply  bg-violet-800 hover:bg-violet-950 focus:bg-violet-700; }
+.tmb-btn--yellow { @apply  bg-yellow-800 hover:bg-yellow-950 focus:bg-yellow-700; }
+
+/* Sizes: tmb-btn-sm, tmb-btn-lg (default: between both), with any color. */
+[class*="tmb-btn"].tmb-btn-sm { @apply text-xs py-1 px-2 gap-x-1.5; }
+[class*="tmb-btn"].tmb-btn-lg { @apply text-base py-3 px-5 gap-x-2.5 rounded-lg; }
+
+.tmb-btn--ghost { @apply bg-transparent text-inherit hover:bg-silver-200 dark:hover:bg-silver-950; }
+
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Tabs</h1>
+
+<div data-component="tabs">
+
+    <section class="test-default">
+      <div class="tmb-tabs" data-component="tabs" x-data="tabs">
+        <div class="tmb-tabs--list" aria-label="Label">
+          <button type="button" class="tmb-tabs--tab" aria-controls="tab-one-preview">One</button>
+          <button type="button" class="tmb-tabs--tab" aria-controls="tab-two-preview">Two</button>
+        </div>
+        <div class="tmb-tabs--panel" id="tab-one-preview"></div>
+        <div class="tmb-tabs--panel" id="tab-two-preview"></div>
+      </div>
+    </section>
+
+  <h2>Example</h2>
+
+  <div class="tmb-tabs" x-data="tabs">
+    <div class="tmb-tabs--list" aria-label="Example">
+      <button type="button" class="tmb-tabs--tab" aria-controls="tabs-ex-description">Description</button>
+      <button type="button" class="tmb-tabs--tab" aria-controls="tabs-ex-features">Features</button>
+      <button type="button" class="tmb-tabs--tab" aria-controls="tabs-ex-install">Installation</button>
+    </div>
+    <div class="tmb-tabs--panel" id="tabs-ex-description">
+      <p>Classic tabs, slightly rounded, separated by light grey lines. The selected tab is open on its panel.</p>
+    </div>
+    <div class="tmb-tabs--panel" id="tabs-ex-features">
+      <ul>
+        <li>Accessible: roles, ARIA attributes and keyboard.</li>
+        <li>Horizontal scroll of the tabs on small screens.</li>
+        <li>Light and dark mode.</li>
+      </ul>
+    </div>
+    <div class="tmb-tabs--panel" id="tabs-ex-install">
+      <p>Load <strong>tabs.min.css</strong> and <strong>tabs.min.js</strong>, or add <code>data-component="tabs"</code> to let the loader do it.</p>
+    </div>
+  </div>
+
+  <h2>Second tab selected at start</h2>
+
+  <div class="tmb-tabs" x-data="tabs">
+    <div class="tmb-tabs--list" aria-label="Second example">
+      <button type="button" class="tmb-tabs--tab" aria-controls="tabs-ex2-one">One</button>
+      <button type="button" class="tmb-tabs--tab" aria-controls="tabs-ex2-two" aria-selected="true">Two</button>
+      <button type="button" class="tmb-tabs--tab" aria-controls="tabs-ex2-three">Three</button>
+    </div>
+    <div class="tmb-tabs--panel" id="tabs-ex2-one"><p>First panel.</p></div>
+    <div class="tmb-tabs--panel" id="tabs-ex2-two"><p>Second panel, selected with <code>aria-selected="true"</code> on its tab.</p></div>
+    <div class="tmb-tabs--panel" id="tabs-ex2-three"><p>Third panel.</p></div>
+  </div>
+
+  <h2>With icons</h2>
+
+  <div class="tmb-tabs" data-component="tabs" x-data="tabs">
+    <div class="tmb-tabs--list" aria-label="Steps">
+      <button type="button" class="tmb-tabs--tab tmbi-info" aria-controls="tab-icons-1">Step 1</button>
+      <button type="button" class="tmb-tabs--tab tmbi-search" aria-controls="tab-icons-2">Step 2</button>
+      <button type="button" class="tmb-tabs--tab tmbi-star" aria-controls="tab-icons-3">Step 3</button>
+      <button type="button" class="tmb-tabs--tab tmbi-user" aria-controls="tab-icons-4">Step 4</button>
+    </div>
+    <div class="tmb-tabs--panel" id="tab-icons-1"><p>Content of the first step.</p></div>
+    <div class="tmb-tabs--panel" id="tab-icons-2"><p>Content of the second step.</p></div>
+    <div class="tmb-tabs--panel" id="tab-icons-3"><p>Content of the third step.</p></div>
+    <div class="tmb-tabs--panel" id="tab-icons-4"><p>Content of the fourth step.</p></div>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Input · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Input</h1>
+
+<div data-component="input">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <!-- Every <input> is styled (or class tmb-input) -->
+      <label for="name-preview">Label</label>
+      <input type="text" id="name-preview" name="name-preview">
+    </section>
+
+    <h2 class="mt-0">Input</h2>
+
+    <div class="md:w-1/2">
+      <label for="hero-field">Label</label>
+      <input type="text" id="hero-field" name="hero-field" placeholder="">
+    </div>
+
+    <h2>With an icon</h2>
+
+    <div class="grid gap-x-6 gap-y-4 md:grid-cols-2">
+      <div>
+        <label for="field-email">Email</label>
+        <div class="tmb-field tmbi-mail">
+          <input type="email" autocomplete="email" id="field-email" name="email" placeholder="name@example.com">
+        </div>
+      </div>
+      <div>
+        <label for="field-user">User</label>
+        <div class="tmb-field tmbi-user">
+          <input type="text" autocomplete="username" id="field-user" name="user" placeholder="Username">
+        </div>
+      </div>
+      <div>
+        <label for="field-tel">Phone</label>
+        <div class="tmb-field tmbi-phone">
+          <input type="tel" autocomplete="tel" id="field-tel" name="tel" placeholder="+33 6 12 34 56 78">
+        </div>
+      </div>
+      <div>
+        <label for="field-date">Date</label>
+        <div class="tmb-field tmbi-calendar">
+          <input type="date" id="field-date" name="date">
+        </div>
+      </div>
+      <div>
+        <label for="field-search">Search</label>
+        <div class="tmb-field tmbi-search">
+          <input type="search" id="field-search" name="search" placeholder="Search...">
+        </div>
+      </div>
+      <div>
+        <label for="field-password">Password</label>
+        <div class="tmb-field tmbi-key">
+          <input type="password" autocomplete="current-password" id="field-password" name="password">
+        </div>
+      </div>
+      <div>
+        <label for="field-facebook">Facebook</label>
+        <div class="tmb-field tmbi-facebook-circle">
+          <input type="url" id="field-facebook" name="facebook" placeholder="https://www.facebook.com/...">
+        </div>
+      </div>
+      <div>
+        <label for="field-x">X</label>
+        <div class="tmb-field tmbi-twitter-x">
+          <input type="url" id="field-x" name="x" placeholder="https://x.com/...">
+        </div>
+      </div>
+      <div>
+        <label for="field-instagram">Instagram</label>
+        <div class="tmb-field tmbi-instagram">
+          <input type="url" id="field-instagram" name="instagram" placeholder="https://www.instagram.com/...">
+        </div>
+      </div>
+      <div>
+        <label for="field-linkedin">LinkedIn</label>
+        <div class="tmb-field tmbi-linkedin-box">
+          <input type="url" id="field-linkedin" name="linkedin" placeholder="https://www.linkedin.com/in/...">
+        </div>
+      </div>
+      <div>
+        <label for="field-youtube">YouTube</label>
+        <div class="tmb-field tmbi-youtube">
+          <input type="url" id="field-youtube" name="youtube" placeholder="https://www.youtube.com/@...">
+        </div>
+      </div>
+      <div>
+        <label for="field-tiktok">TikTok</label>
+        <div class="tmb-field tmbi-tiktok">
+          <input type="url" id="field-tiktok" name="tiktok" placeholder="https://www.tiktok.com/@...">
+        </div>
+      </div>
+      <div>
+        <label for="field-whatsapp">WhatsApp</label>
+        <div class="tmb-field tmbi-whatsapp">
+          <input type="tel" autocomplete="tel" id="field-whatsapp" name="whatsapp" placeholder="+33 6 12 34 56 78">
+        </div>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto mt-8">
+
+    </div>
+
+  </section>
+</div>
+
+<h2>States</h2>
+<div class="grid gap-x-6 gap-y-4 md:grid-cols-2">
+  <div><label for="s-required">Required</label><input type="text" id="s-required" required></div>
+  <div><label for="s-invalid">Invalid</label><input type="email" id="s-invalid" value="not an email" aria-invalid="true" aria-describedby="s-error"><p id="s-error">Enter an email address.</p></div>
+  <div><label for="s-invalid-icon">Invalid, with an icon</label><div class="tmb-field tmbi-mail"><input type="email" id="s-invalid-icon" aria-invalid="true" aria-describedby="s-error-icon"></div><p id="s-error-icon">Enter an email address.</p></div>
+  <div><label for="s-invalid-text">Invalid textarea</label><textarea id="s-invalid-text" aria-invalid="true" aria-describedby="s-error-text"></textarea><p id="s-error-text">Enter a message.</p></div>
+  <div><label for="s-disabled">Disabled</label><input type="text" id="s-disabled" value="Disabled" disabled></div>
+  <div><label for="s-readonly">Read only</label><input type="text" id="s-readonly" value="Read only" readonly></div>
+</div>
+</main>
+</body>
+</html>

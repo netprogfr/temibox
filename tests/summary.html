@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summary · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Summary</h1>
+
+<div data-component="summary">
+
+    <section class="test-default">
+      <article>
+        <h1>Article title</h1>
+
+        <!-- Analyzes the enclosing article (or data-summary-target="#selector") -->
+        <nav class="tmb-summary" x-data="summary" aria-label="Summary">
+          <div class="tmb-summary--title">Summary</div>
+        </nav>
+
+        <h2>First part</h2>
+        <h3>Detail</h3>
+        <h2>Second part</h2>
+
+        <!-- Not in the summary -->
+        <aside data-summary-ignore><h2>Related</h2></aside>
+      </article>
+    </section>
+
+  <h2>Example</h2>
+
+  <article class="tmb-block">
+
+      <div class="tmb-h2 mt-0">An article</div>
+
+      <nav class="tmb-summary my-6" x-data="summary" aria-label="Summary">
+        <div class="tmb-summary--title">Summary</div>
+      </nav>
+
+      <h2>Introduction</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer facilisis libero id quam tincidunt lobortis.</p>
+
+      <h2>Installation</h2>
+      <p>Suspendisse eu odio vel quam sodales lacinia a eu nulla.</p>
+      <h3>With Composer</h3>
+      <p>Phasellus imperdiet hendrerit ligula, ut maximus risus venenatis sit amet.</p>
+      <h3>Without Composer</h3>
+      <p>Pellentesque ac enim lectus. Duis scelerisque felis ut nisi pretium.</p>
+
+      <h2>Configuration</h2>
+      <p>Donec semper egestas turpis eget dignissim. Ut a turpis eget diam sodales rutrum.</p>
+      <h3>Thème et réglages</h3>
+      <p>Accents are removed from the generated anchors (<code>#theme-et-reglages</code>).</p>
+
+      <aside data-summary-ignore class="mt-6">
+        <h2>Related articles</h2>
+        <p>This heading is in a <code>data-summary-ignore</code> zone: not in the summary.</p>
+      </aside>
+
+  </article>
+
+</div>
+</main>
+</body>
+</html>

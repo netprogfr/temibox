@@ -1,0 +1,62 @@
+@import "tailwindcss" source(none);
+
+/* ======================================================================= */
+/* Global styles */
+/* ======================================================================= */
+
+@import "./tmb-theme.css" layer(theme);
+@import "./tmb-primary.css" layer(theme);
+@import "./tmb-base.css" layer(base);
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Extension */
+/* ============================================================================== */
+/* Colors override for text, background, border */
+/*@import "./tmb-colors.css"; */
+
+/* ======================================================================= */
+/* Components styles */
+/* ======================================================================= */
+/* Force Tailwind v4 to scan and process the styles of your components */
+@source "../../components/**/*.css";
+@source "../../components/**/*.ts";
+@source "../../extensions/**/*.css";
+@source "../**/*.{css,ts}";
+/* Utilities offered to the sites: listed, not deduced from the pages. */
+@import "./tmb-safelist.css";
+
+@import "./tmb-colors.css" layer(utilities);
+
+/* Temibox utilities (text alignment, padding, margin): unlayered and
+   !important, so that they win over the styles of the components. */
+@import "./tmb-utilities.css";
+
+@utility tmb-container { 
+  @apply w-full md:w-[95%] md:max-w-[95%] md:mx-auto 
+}
+
+/* ======================================================================= */
+/* Common components styles */
+
+/* In the components layer, like the components (whose own rules come after
+   them and win at equal specificity); the utilities win over them. */
+@layer components {
+
+/* Default ring components */
+
+[class^="tmb-alert"], 
+.tmb-block, .tmb-box, 
+.tmb-card {
+  @apply rounded-lg bg-white dark:bg-silver-900 ring-1 ring-silver-950/10;
+}
+
+/* ---------------------------------------------------------------------------- */  
+/* Default shadow components */
+
+[class^="tmb-alert"], 
+.tmb-block,  
+.tmb-card {
+  @apply shadow-md shadow-black/5;
+}
+
+}

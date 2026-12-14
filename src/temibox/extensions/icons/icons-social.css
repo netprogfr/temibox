@@ -1,0 +1,31 @@
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer, like the components: the utilities of the core
+   (utilities layer) win over these styles, and between them and the
+   components the specificity decides. */
+@layer components {
+
+/*
+* https://remixicon.com
+* https://github.com/Remix-Design/RemixIcon
+* Copyright RemixIcon.com
+* Released under the Apache License Version 2.0
+*/
+
+/* Optional icons: social. Requires icons.css (font and base
+   styles), loaded before this file. */
+
+.tmbi-discord:before { content: "\ec38"; }
+.tmbi-facebook-circle:before { content: "\ecba"; }
+.tmbi-github:before { content: "\edca"; }
+.tmbi-gitlab:before { content: "\edcc"; }
+.tmbi-instagram:before { content: "\ee66"; }
+.tmbi-linkedin-box:before { content: "\eeb3"; }
+.tmbi-spotify:before { content: "\f17d"; }
+.tmbi-tiktok:before { content: "\f373"; }
+.tmbi-twitter-x:before { content: "\f3e7"; }
+.tmbi-whatsapp:before { content: "\f2bc"; }
+.tmbi-youtube:before { content: "\f2d4"; }
+
+}

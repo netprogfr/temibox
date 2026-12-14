@@ -1,0 +1,114 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Search bar */
+/* ============================================================================== */
+
+/*
+ * Search bar of the site, in the manner of the DSFR: a search input (input
+ * component) and, against it on the right, a "Search" button in the primary
+ * color. No JavaScript: a plain form sent to the search page. The button
+ * is not essential (Enter submits the form) but gives an explicit action.
+ *
+ * <form class="tmb-search" role="search" action="/search">
+ *   <label class="sr-only" for="search-q">Search the site</label>
+ *   <input type="search" id="search-q" name="q" placeholder="Search">
+ *   <button type="submit" class="tmb-search--button tmbi-search">Search</button>
+ * </form>
+ *
+ * - .tmb-search--icon: button with the icon only (text in a span.sr-only).
+ * - .tmb-search--lg: larger bar (home page, search page).
+ *
+ * The bar is "position: relative": a suggestion menu (autocomplete) can be
+ * placed under it.
+ *
+ * Autocomplete (search.ts): with data-search-index, the results are listed
+ * under the bar in .tmb-search--results (role="listbox", created by the
+ * script): title (typed words in <mark>), group under it, the chosen result
+ * (aria-selected) highlighted.
+ *
+ * "button.tmb-search--button" (0,1,1 / 0,2,1 with :hover/:focus) beats the
+ * global styles of the button component.
+ */
+
+.tmb-search {
+  @apply relative flex items-stretch w-full m-0;
+
+  & > input {
+    @apply flex-1 min-w-0 w-auto m-0;
+  }
+
+  /* Native clear button of the search inputs: kept, in the text color. */
+  & > input::-webkit-search-cancel-button { @apply cursor-pointer; }
+}
+
+button.tmb-search--button,
+button.tmb-search--button:focus {
+  @apply inline-flex shrink-0 items-center justify-center gap-2 m-0 px-4 py-0
+    rounded-none border-0 bg-primary-800 text-white text-base font-medium
+    whitespace-nowrap cursor-pointer
+    transition-colors duration-150;
+
+  &::before {
+    margin: 0 !important;
+    font-size: 1.25rem !important;
+    line-height: 1 !important;
+    vertical-align: 0 !important;
+  }
+}
+
+button.tmb-search--button:hover { @apply bg-primary-950; }
+
+button.tmb-search--button:focus-visible {
+  @apply outline-solid outline-2 outline-offset-2 outline-primary-500;
+}
+
+/* Icon only: a square button (as wide as the input is high: 42px). */
+.tmb-search--icon button.tmb-search--button { @apply px-0 w-10.5; }
+
+/* Large. */
+.tmb-search--lg {
+  & > input { @apply py-2 px-4 text-lg leading-8; }
+  & button.tmb-search--button { @apply px-6 text-lg; }
+  &.tmb-search--icon button.tmb-search--button { @apply px-0 w-12.5; }
+}
+
+
+/* ---- Autocomplete (search.ts) ---------------------------------------------- */
+
+.tmb-search--results {
+  @apply absolute top-full inset-x-0 z-50 m-0 mt-1 p-1 list-none max-h-[min(70vh,28rem)] overflow-y-auto
+    rounded-md bg-white shadow-lg ring-1 ring-silver-950/10
+    dark:bg-silver-900 dark:ring-silver-50/10;
+
+  & li { @apply m-0 p-0; }
+  & li::before { content: none; }
+
+  & a {
+    @apply flex flex-col gap-0.5 px-3 py-2 rounded no-underline text-silver-900 dark:text-silver-100;
+  }
+
+  & [role="option"]:hover a,
+  & [aria-selected="true"] a {
+    @apply bg-primary-50 text-primary-900 dark:bg-primary-950/60 dark:text-primary-100;
+  }
+
+  /* The chosen result: also a bar on the start side (not only the color). */
+  & [aria-selected="true"] a { @apply shadow-[inset_3px_0_0] shadow-primary-600 dark:shadow-primary-400; }
+
+  & mark { @apply m-0 p-0 rounded-none bg-transparent text-inherit font-bold underline underline-offset-2; }
+}
+
+.tmb-search--result-title { @apply font-medium; }
+
+.tmb-search--result-group { @apply text-sm text-silver-600 dark:text-silver-400; }
+
+.tmb-search--empty { @apply px-3 py-2 text-silver-600 dark:text-silver-400; }
+
+}

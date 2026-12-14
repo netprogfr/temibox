@@ -1,0 +1,109 @@
+/* UTILITIES */
+/* ============================================================================== */
+
+/*
+ * Temibox utility classes: text alignment, padding and margin.
+ * Unlike the Tailwind classes, they are always in the built CSS (useful in
+ * Drupal, in the WYSIWYG editor...).
+ *
+ * Unlayered and !important, like the utilities of most libraries: they win
+ * over the styles of the components (e.g. tmb-p--lg on a tmb-box).
+ *
+ * Spacing scale: xs (0.5rem), sm (1rem), md (2rem), lg (3rem), and 0.
+ */
+
+/* ----------------------------------------------------------------------------- */
+/* Text alignment */
+
+.tmb-text--left { text-align: left !important; }
+.tmb-text--center { text-align: center !important; }
+.tmb-text--right { text-align: right !important; }
+.tmb-text--justify { text-align: justify !important; }
+
+/* ----------------------------------------------------------------------------- */
+/* Padding: tmb-p--{size}, tmb-p{x,y,t,r,b,l}--{size} */
+.tmb-p--0 { padding: 0 !important; }
+.tmb-px--0 { padding-left: 0 !important; padding-right: 0 !important; }
+.tmb-py--0 { padding-top: 0 !important; padding-bottom: 0 !important; }
+.tmb-pt--0 { padding-top: 0 !important; }
+.tmb-pr--0 { padding-right: 0 !important; }
+.tmb-pb--0 { padding-bottom: 0 !important; }
+.tmb-pl--0 { padding-left: 0 !important; }
+
+.tmb-p--xs { padding: calc(var(--spacing) * 2) !important; }
+.tmb-px--xs { padding-left: calc(var(--spacing) * 2) !important; padding-right: calc(var(--spacing) * 2) !important; }
+.tmb-py--xs { padding-top: calc(var(--spacing) * 2) !important; padding-bottom: calc(var(--spacing) * 2) !important; }
+.tmb-pt--xs { padding-top: calc(var(--spacing) * 2) !important; }
+.tmb-pr--xs { padding-right: calc(var(--spacing) * 2) !important; }
+.tmb-pb--xs { padding-bottom: calc(var(--spacing) * 2) !important; }
+.tmb-pl--xs { padding-left: calc(var(--spacing) * 2) !important; }
+
+.tmb-p--sm { padding: calc(var(--spacing) * 4) !important; }
+.tmb-px--sm { padding-left: calc(var(--spacing) * 4) !important; padding-right: calc(var(--spacing) * 4) !important; }
+.tmb-py--sm { padding-top: calc(var(--spacing) * 4) !important; padding-bottom: calc(var(--spacing) * 4) !important; }
+.tmb-pt--sm { padding-top: calc(var(--spacing) * 4) !important; }
+.tmb-pr--sm { padding-right: calc(var(--spacing) * 4) !important; }
+.tmb-pb--sm { padding-bottom: calc(var(--spacing) * 4) !important; }
+.tmb-pl--sm { padding-left: calc(var(--spacing) * 4) !important; }
+
+.tmb-p--md { padding: calc(var(--spacing) * 8) !important; }
+.tmb-px--md { padding-left: calc(var(--spacing) * 8) !important; padding-right: calc(var(--spacing) * 8) !important; }
+.tmb-py--md { padding-top: calc(var(--spacing) * 8) !important; padding-bottom: calc(var(--spacing) * 8) !important; }
+.tmb-pt--md { padding-top: calc(var(--spacing) * 8) !important; }
+.tmb-pr--md { padding-right: calc(var(--spacing) * 8) !important; }
+.tmb-pb--md { padding-bottom: calc(var(--spacing) * 8) !important; }
+.tmb-pl--md { padding-left: calc(var(--spacing) * 8) !important; }
+
+.tmb-p--lg { padding: calc(var(--spacing) * 12) !important; }
+.tmb-px--lg { padding-left: calc(var(--spacing) * 12) !important; padding-right: calc(var(--spacing) * 12) !important; }
+.tmb-py--lg { padding-top: calc(var(--spacing) * 12) !important; padding-bottom: calc(var(--spacing) * 12) !important; }
+.tmb-pt--lg { padding-top: calc(var(--spacing) * 12) !important; }
+.tmb-pr--lg { padding-right: calc(var(--spacing) * 12) !important; }
+.tmb-pb--lg { padding-bottom: calc(var(--spacing) * 12) !important; }
+.tmb-pl--lg { padding-left: calc(var(--spacing) * 12) !important; }
+
+
+/* ----------------------------------------------------------------------------- */
+/* Margin: tmb-m--{size}, tmb-m{x,y,t,r,b,l}--{size} */
+.tmb-m--0 { margin: 0 !important; }
+.tmb-mx--0 { margin-left: 0 !important; margin-right: 0 !important; }
+.tmb-my--0 { margin-top: 0 !important; margin-bottom: 0 !important; }
+.tmb-mt--0 { margin-top: 0 !important; }
+.tmb-mr--0 { margin-right: 0 !important; }
+.tmb-mb--0 { margin-bottom: 0 !important; }
+.tmb-ml--0 { margin-left: 0 !important; }
+
+.tmb-m--xs { margin: calc(var(--spacing) * 2) !important; }
+.tmb-mx--xs { margin-left: calc(var(--spacing) * 2) !important; margin-right: calc(var(--spacing) * 2) !important; }
+.tmb-my--xs { margin-top: calc(var(--spacing) * 2) !important; margin-bottom: calc(var(--spacing) * 2) !important; }
+.tmb-mt--xs { margin-top: calc(var(--spacing) * 2) !important; }
+.tmb-mr--xs { margin-right: calc(var(--spacing) * 2) !important; }
+.tmb-mb--xs { margin-bottom: calc(var(--spacing) * 2) !important; }
+.tmb-ml--xs { margin-left: calc(var(--spacing) * 2) !important; }
+
+.tmb-m--sm { margin: calc(var(--spacing) * 4) !important; }
+.tmb-mx--sm { margin-left: calc(var(--spacing) * 4) !important; margin-right: calc(var(--spacing) * 4) !important; }
+.tmb-my--sm { margin-top: calc(var(--spacing) * 4) !important; margin-bottom: calc(var(--spacing) * 4) !important; }
+.tmb-mt--sm { margin-top: calc(var(--spacing) * 4) !important; }
+.tmb-mr--sm { margin-right: calc(var(--spacing) * 4) !important; }
+.tmb-mb--sm { margin-bottom: calc(var(--spacing) * 4) !important; }
+.tmb-ml--sm { margin-left: calc(var(--spacing) * 4) !important; }
+
+.tmb-m--md { margin: calc(var(--spacing) * 8) !important; }
+.tmb-mx--md { margin-left: calc(var(--spacing) * 8) !important; margin-right: calc(var(--spacing) * 8) !important; }
+.tmb-my--md { margin-top: calc(var(--spacing) * 8) !important; margin-bottom: calc(var(--spacing) * 8) !important; }
+.tmb-mt--md { margin-top: calc(var(--spacing) * 8) !important; }
+.tmb-mr--md { margin-right: calc(var(--spacing) * 8) !important; }
+.tmb-mb--md { margin-bottom: calc(var(--spacing) * 8) !important; }
+.tmb-ml--md { margin-left: calc(var(--spacing) * 8) !important; }
+
+.tmb-m--lg { margin: calc(var(--spacing) * 12) !important; }
+.tmb-mx--lg { margin-left: calc(var(--spacing) * 12) !important; margin-right: calc(var(--spacing) * 12) !important; }
+.tmb-my--lg { margin-top: calc(var(--spacing) * 12) !important; margin-bottom: calc(var(--spacing) * 12) !important; }
+.tmb-mt--lg { margin-top: calc(var(--spacing) * 12) !important; }
+.tmb-mr--lg { margin-right: calc(var(--spacing) * 12) !important; }
+.tmb-mb--lg { margin-bottom: calc(var(--spacing) * 12) !important; }
+.tmb-ml--lg { margin-left: calc(var(--spacing) * 12) !important; }
+
+/* Horizontal centering */
+.tmb-mx--auto { margin-left: auto !important; margin-right: auto !important; }

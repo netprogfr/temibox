@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accordion (details) · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Accordion (details)</h1>
+
+<div class="tmb-accordion">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <div class="tmb-details-group" data-component="accordion" x-data="accordion">
+        <details>
+          <summary>First item</summary>
+          <p>Content of the first item.</p>
+        </details>
+        <details>
+          <summary>Second item</summary>
+          <p>Content of the second item.</p>
+        </details>
+      </div>
+    </section>
+
+    <div>
+
+      <h3 id="details-single">Simple</h3>
+
+      <p>details &gt; summary</p>
+
+      <details>
+        <summary>Single item</summary>
+        <p>...</p>
+      </details>
+
+      <h3>Simple Multilevel</h3>
+
+      <details>
+        <summary>Single item 2 multilevel</summary>
+        <details>
+          <summary>Single item 2.1</summary>
+          <p>...</p>
+        </details>
+      </details>
+
+      <h3>Multiple</h3>
+
+      <p>.tmb-details-group &gt; details</p>
+
+      <div class="tmb-details-group">
+        <details>
+          <summary>Item 10</summary>
+          <p>Content 10</p>
+        </details>
+        <details>
+          <summary>Item 11</summary>
+          <p>Content 11</p>
+        </details>
+        <details>
+          <summary>Item 12</summary>
+          <p>Content 12</p>
+        </details>
+      </div>
+
+      <h3 id="details-once">Multiple open one at a time</h3>
+
+      <div class="tmb-hl--info mb-4">Requires <strong>accordion.min.js</strong> (Alpine.js): <code>x-data="accordion"</code> on the group.</div>
+
+      <div class="tmb-details-group" data-component="accordion" x-data="accordion">
+        <details>
+          <summary>Item 20</summary>
+          <p>Content 20</p>
+        </details>
+        <details>
+          <summary>Item 21</summary>
+          <p>Content 21</p>
+        </details>
+        <details>
+          <summary>Item 22</summary>
+          <p>Content 22</p>
+        </details>
+        <details>
+          <summary>Item 23</summary>
+          <p>Content 23</p>
+        </details>
+      </div>
+
+    </div>
+
+  </section>
+
+</div> 
+</main>
+</body>
+</html>

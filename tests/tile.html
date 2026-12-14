@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tile · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Tile</h1>
+
+<div data-component="tile">
+
+    <section class="test-default">
+      <div class="grid gap-6 sm:grid-cols-2">
+        <a href="..." class="tmb-tile">
+          <span class="tmb-tile--title">Title</span>
+          <span class="tmb-tile--text">Short description (255 characters max)</span>
+        </a>
+        <a href="..." class="tmb-tile">
+          <span class="tmb-tile--icon tmbi-book" aria-hidden="true"></span>
+          <span class="tmb-tile--title">Title</span>
+          <span class="tmb-tile--text">Short description</span>
+        </a>
+      </div>
+    </section>
+
+  <h2>Examples</h2>
+
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+    <a href="#" class="tmb-tile">
+      <span class="tmb-tile--title">Title and description</span>
+      <span class="tmb-tile--text">A short description of the page the tile leads to. It is kept under 255 characters so that the tiles stay compact in a grid.</span>
+    </a>
+
+    <a href="#" class="tmb-tile">
+      <span class="tmb-tile--title">Short description</span>
+      <span class="tmb-tile--text">In a grid, the tiles get the same height.</span>
+    </a>
+
+    <a href="#" class="tmb-tile">
+      <span class="tmb-tile--title">Title only</span>
+    </a>
+
+  </div>
+
+  <h2>With an icon</h2>
+
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+    <a href="#" class="tmb-tile">
+      <span class="tmb-tile--icon tmbi-book" aria-hidden="true"></span>
+      <span class="tmb-tile--title">Documentation</span>
+      <span class="tmb-tile--text">Guides and references to get started with the library.</span>
+    </a>
+
+    <a href="#" class="tmb-tile">
+      <span class="tmb-tile--icon tmbi-download" aria-hidden="true"></span>
+      <span class="tmb-tile--title">Download</span>
+      <span class="tmb-tile--text">The latest version, with Composer or as an archive.</span>
+    </a>
+
+    <a href="#" class="tmb-tile">
+      <span class="tmb-tile--icon tmbi-discuss" aria-hidden="true"></span>
+      <span class="tmb-tile--title">Contact</span>
+    </a>
+
+  </div>
+
+  <h2>With an image</h2>
+
+  <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+    <a href="#" class="tmb-tile">
+      <img class="tmb-tile--image" src="img/logos/tailwindcss.webp" alt="" width="160" height="96">
+      <span class="tmb-tile--title">Tailwind CSS</span>
+      <span class="tmb-tile--text">Utility classes and colors.</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--teal">
+      <img class="tmb-tile--image" src="img/logos/alpinejs.webp" alt="" width="160" height="74">
+      <span class="tmb-tile--title">Alpine.js</span>
+      <span class="tmb-tile--text">With a color (tmb-tile--teal).</span>
+    </a>
+  </div>
+
+  <h2>Colors</h2>
+
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <a href="#" class="tmb-tile">
+      <span class="tmb-tile--title">Primary</span>
+      <span class="tmb-tile--text">Default</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--secondary">
+      <span class="tmb-tile--title">Secondary</span>
+      <span class="tmb-tile--text">tmb-tile--secondary</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--black">
+      <span class="tmb-tile--title">Black</span>
+      <span class="tmb-tile--text">tmb-tile--black</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--blue">
+      <span class="tmb-tile--title">Blue</span>
+      <span class="tmb-tile--text">tmb-tile--blue</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--fuchsia">
+      <span class="tmb-tile--title">Fuchsia</span>
+      <span class="tmb-tile--text">tmb-tile--fuchsia</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--gold">
+      <span class="tmb-tile--title">Gold</span>
+      <span class="tmb-tile--text">tmb-tile--gold</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--green">
+      <span class="tmb-tile--title">Green</span>
+      <span class="tmb-tile--text">tmb-tile--green</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--lime">
+      <span class="tmb-tile--title">Lime</span>
+      <span class="tmb-tile--text">tmb-tile--lime</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--orange">
+      <span class="tmb-tile--title">Orange</span>
+      <span class="tmb-tile--text">tmb-tile--orange</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--pink">
+      <span class="tmb-tile--title">Pink</span>
+      <span class="tmb-tile--text">tmb-tile--pink</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--red">
+      <span class="tmb-tile--title">Red</span>
+      <span class="tmb-tile--text">tmb-tile--red</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--silver">
+      <span class="tmb-tile--title">Silver</span>
+      <span class="tmb-tile--text">tmb-tile--silver</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--teal">
+      <span class="tmb-tile--title">Teal</span>
+      <span class="tmb-tile--text">tmb-tile--teal</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--violet">
+      <span class="tmb-tile--title">Violet</span>
+      <span class="tmb-tile--text">tmb-tile--violet</span>
+    </a>
+    <a href="#" class="tmb-tile tmb-tile--yellow">
+      <span class="tmb-tile--title">Yellow</span>
+      <span class="tmb-tile--text">tmb-tile--yellow</span>
+    </a>
+  </div>
+
+  <h2>External link</h2>
+
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <a href="https://tailwindcss.com/docs" class="tmb-tile tmb-tile--external">
+      <span class="tmb-tile--title">Tailwind CSS</span>
+      <span class="tmb-tile--text">The documentation of the utility classes.</span>
+    </a>
+    <a href="https://alpinejs.dev/" class="tmb-tile" target="_blank" rel="noopener noreferrer">
+      <span class="tmb-tile--title">Alpine.js</span>
+      <span class="tmb-tile--text">In a new window (target="_blank").</span>
+      <span class="sr-only">(opens in a new window)</span>
+    </a>
+    <a href="https://github.com/netprogfr/temibox" class="tmb-tile tmb-tile--external" target="_blank" rel="noopener noreferrer">
+      <span class="tmb-tile--icon tmbi-gitlab" aria-hidden="true"></span>
+      <span class="tmb-tile--title">Source code</span>
+      <span class="tmb-tile--text">The repository of Temibox on GitHub.</span>
+      <span class="sr-only">(opens in a new window)</span>
+    </a>
+  </div>
+
+</div>
+
+<h2>Preview, compact</h2>
+<div class="grid gap-6 md:grid-cols-3">
+  <a href="#" class="tmb-tile"><img class="tmb-tile--preview" src="img/cover.svg" alt="" width="800" height="500" loading="lazy"><span class="tmb-tile--title">With a preview</span></a>
+  <a href="#" class="tmb-tile tmb-tile--sm"><span class="tmb-tile--title">Compact</span></a>
+  <a href="#" class="tmb-tile tmb-tile--sm"><span class="tmb-tile--icon tmbi-home" aria-hidden="true"></span><span class="tmb-tile--title">Compact, with an icon</span></a>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+    "name": "netprogfr/temibox",
+    "description": "Temibox front-end library (built files): Tailwind CSS, Alpine.js and HTMX components.",
+    "type": "drupal-library",
+    "license": "MIT",
+    "homepage": "https://github.com/netprogfr/temibox",
+    "support": {
+        "issues": "https://github.com/netprogfr/temibox/issues",
+        "source": "https://github.com/netprogfr/temibox"
+    },
+    "require": {
+        "composer/installers": "^2.0"
+    }
+}

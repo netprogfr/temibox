@@ -1,0 +1,182 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Calendar */
+/* ============================================================================== */
+
+/*
+ * Compact month calendar, built by calendar.ts: month and year, previous /
+ * next month buttons, then the days in a table; the days of the week shown
+ * with their first letter (full name for the screen readers).
+ *
+ * <div class="tmb-calendar" data-component="calendar"
+ *   data-calendar-lang="fr"              (en, fr, es, it, de; default: the
+ *                                         language of the page, else en)
+ *   data-calendar-first-day="1"          (0 Sunday ... 6 Saturday; default:
+ *                                         1, Monday)
+ *   data-calendar-month="2026-12"        (month shown first; default: the
+ *                                         current month)
+ *   data-calendar-dates="2026-12-24 2026-12-31"    (marked dates, optional)
+ *   data-calendar-events='{"2026-12-24": "Concert"}'   (optional: dates
+ *                                         marked, with their titles in a
+ *                                         tooltip; a list for several)
+ *   data-calendar-min="2020-01-01"       (optional: first month shown)
+ *   data-calendar-max="2027-12">         (optional: last month; default:
+ *                                         December of next year)
+ * </div>
+ *
+ * - Today: in the primary color (aria-current="date").
+ * - Marked dates: a dot under the number.
+ * - Events: the day is a button; its titles in a tooltip, on hover and on
+ *   focus (Esc hides it).
+ * - The previous / next button is disabled at the limits.
+ * - .tmb-calendar--sm: smaller.
+ *
+ * Buttons with their text: data-buttons="text" on the component or on any
+ * ancestor (<html> for the whole site): the icon buttons show their text
+ * next to the icon (RGAA: no button reduced to an icon).
+ */
+
+.tmb-calendar {
+  @apply inline-block my-4 p-3 rounded-lg
+    bg-white dark:bg-silver-900 ring-1 ring-silver-950/10 shadow-md shadow-black/5;
+  --tmb-calendar-cell: 2.25rem;
+}
+
+.tmb-calendar--sm { --tmb-calendar-cell: 1.875rem; @apply text-sm p-2; }
+
+/* Header: previous, month and year, next. */
+.tmb-calendar--header {
+  @apply flex items-center justify-between gap-2 mb-2;
+}
+
+.tmb-calendar--title {
+  @apply m-0 text-base font-semibold text-silver-900 dark:text-silver-100;
+
+  /* "décembre 2026" → "Décembre 2026" (only the first letter). */
+  &::first-letter { @apply uppercase; }
+}
+
+.tmb-calendar .tmb-calendar--header button {
+  @apply inline-flex items-center justify-center size-8 p-0 m-0 rounded-full border-0
+    bg-transparent text-primary-800 dark:text-primary-300 cursor-pointer
+    transition-colors duration-150;
+
+  &:hover { @apply bg-primary-50 dark:bg-primary-950; }
+  &:focus-visible { @apply outline-2 outline-offset-2 outline-primary-500; }
+
+  /* Chevrons: SVG masks (Remix Icon 4.6.0), without the icons extension. */
+  &::before {
+    content: "";
+    @apply size-5 bg-current;
+    -webkit-mask: var(--tmb-calendar-chevron) center / contain no-repeat;
+    mask: var(--tmb-calendar-chevron) center / contain no-repeat;
+  }
+}
+
+.tmb-calendar--prev {
+  --tmb-calendar-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z'/%3E%3C/svg%3E");
+}
+
+.tmb-calendar--next {
+  --tmb-calendar-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z'/%3E%3C/svg%3E");
+}
+
+.tmb-calendar:dir(rtl) .tmb-calendar--header button::before { transform: scaleX(-1); }
+
+/* Days */
+.tmb-calendar table {
+  @apply m-0 border-collapse border-0 w-auto bg-transparent;
+}
+
+.tmb-calendar :is(th, td) {
+  @apply p-0 m-0 border-0 bg-transparent text-center tabular-nums;
+  width: var(--tmb-calendar-cell);
+  height: var(--tmb-calendar-cell);
+}
+
+.tmb-calendar th {
+  @apply text-xs font-semibold uppercase text-silver-500 dark:text-silver-400;
+
+  & abbr { @apply no-underline; text-decoration: none; cursor: default; }
+}
+
+.tmb-calendar--day {
+  @apply relative inline-flex items-center justify-center rounded-full
+    text-silver-800 dark:text-silver-100;
+  width: calc(var(--tmb-calendar-cell) - 0.25rem);
+  height: calc(var(--tmb-calendar-cell) - 0.25rem);
+}
+
+/* Today */
+.tmb-calendar--day[aria-current="date"] {
+  @apply font-bold bg-primary-700 text-white dark:bg-primary-400 dark:text-silver-950;
+}
+
+/* Marked dates: a dot under the number. */
+.tmb-calendar--marked::after {
+  content: "";
+  @apply absolute bottom-0.5 left-1/2 -translate-x-1/2 size-1 rounded-full bg-primary-600;
+}
+.tmb-calendar--marked:where([data-theme=dark], [data-theme=dark] *)::after { @apply bg-primary-400; }
+
+.tmb-calendar--marked[aria-current="date"]::after { @apply bg-white; }
+.tmb-calendar--marked[aria-current="date"]:where([data-theme=dark], [data-theme=dark] *)::after { @apply bg-silver-950; }
+
+/* Event day: a button around the number, its tooltip above it. */
+.tmb-calendar--has-event { @apply relative; }
+/* "button.tmb-calendar--event:hover" (0,2,1) beats the global styles of the
+   button component, ":is(button,[class*=tmb-btn]):hover/:focus" (0,2,0)
+   (dark background), whatever the loading order of the stylesheets. */
+button.tmb-calendar--event,
+button.tmb-calendar--event:hover,
+button.tmb-calendar--event:focus {
+  @apply inline-flex p-0 border-0 bg-transparent rounded-full cursor-pointer text-inherit;
+  font: inherit;
+}
+button.tmb-calendar--event:hover > .tmb-calendar--day:not([aria-current]) { @apply bg-silver-100 dark:bg-silver-800; }
+button.tmb-calendar--event:focus-visible { @apply outline-2 outline-offset-1 outline-primary-600; }
+.tmb-calendar--event > .tmb-calendar--day { @apply font-semibold; }
+.tmb-calendar--tooltip {
+  @apply absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-1 hidden w-max max-w-56
+    px-2.5 py-1.5 rounded-md text-start text-xs font-normal leading-snug
+    bg-silver-900 text-white shadow-lg dark:bg-silver-100 dark:text-silver-950;
+
+  & > span { @apply block; }
+}
+.tmb-calendar--has-event:hover > .tmb-calendar--tooltip,
+.tmb-calendar--has-event:focus-within > .tmb-calendar--tooltip { @apply block; }
+.tmb-calendar[data-calendar-dismissed] .tmb-calendar--tooltip { @apply hidden; }
+
+/* Buttons at a limit (data-calendar-min, data-calendar-max). */
+.tmb-calendar--prev:disabled, .tmb-calendar--next:disabled { @apply opacity-40 cursor-not-allowed; }
+
+/* Weekend columns (Saturday, Sunday): dimmed. */
+.tmb-calendar--weekend > .tmb-calendar--day:not([aria-current]) { @apply text-silver-500 dark:text-silver-400; }
+
+@media (forced-colors: active) {
+  .tmb-calendar--day[aria-current="date"] { border: 2px solid Highlight; }
+}
+
+/* Buttons with their text (data-buttons="text" on an ancestor): the title on
+   its own row, the buttons below it, with their aria-label. */
+[data-buttons="text"] .tmb-calendar .tmb-calendar--header,
+.tmb-calendar[data-buttons="text"] .tmb-calendar--header {
+  @apply flex-wrap;
+
+  .tmb-calendar--title { @apply order-first basis-full text-center; }
+
+  button {
+    @apply w-auto gap-1 ps-1.5 pe-2.5 rounded-md text-sm;
+    &::after { content: attr(aria-label); }
+  }
+  button.tmb-calendar--next { @apply flex-row-reverse ps-2.5 pe-1.5; }
+}
+
+}

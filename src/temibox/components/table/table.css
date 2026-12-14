@@ -1,0 +1,37 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Table */
+/* ============================================================================== */
+
+/*
+ * A simple data table: full width, a line under each row.
+ *
+ * <table class="tmb-table" data-component="table">
+ *   <caption>Caption</caption>                  (optional)
+ *   <thead><tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Score</th></tr></thead>
+ *   <tbody><tr><td>1</td><td>Ana</td><td class="tmb-table--number">12 400</td></tr></tbody>
+ * </table>
+ *
+ * .tmb-table--number on a cell: figures of the same width, in bold.
+ */
+
+.tmb-table {
+  @apply w-full border-collapse;
+
+  & :is(th, td) {
+    @apply py-2 px-3 text-start border-b border-current/15;
+  }
+
+  & caption { @apply mb-2 text-start font-semibold; }
+}
+
+.tmb-table--number { @apply tabular-nums font-semibold; }
+
+}

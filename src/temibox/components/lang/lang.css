@@ -1,0 +1,138 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Language switcher */
+/* ============================================================================== */
+
+/*
+ * The languages of the site, on one line or in a dropdown.
+ *
+ * One line:
+ * <nav class="tmb-lang" aria-label="Language">
+ *   <ul>
+ *     <li><a href="/en" hreflang="en" lang="en" aria-current="true">English</a></li>
+ *     <li><a href="/fr" hreflang="fr" lang="fr">Français</a></li>
+ *   </ul>
+ * </nav>
+ *
+ * Dropdown (a <details>: works without JavaScript; the script closes it on
+ * a click outside, Escape or a choice):
+ * <nav class="tmb-lang tmb-lang--dropdown" aria-label="Language">
+ *   <details>
+ *     <summary><span class="sr-only">Language: </span>English</summary>
+ *     <ul>...same list...</ul>
+ *   </details>
+ * </nav>
+ *
+ * - The name of each language in that language (lang, hreflang); the
+ *   current one with aria-current="true".
+ * - .tmb-lang--codes: short labels (EN, FR...): give the full name to the
+ *   screen readers (<abbr title> or a sr-only span).
+ * - Globe and chevron icons are drawn by the component (no icon font).
+ */
+
+.tmb-lang {
+  --tmb-lang-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM9.71002 19.6674C8.74743 17.6259 8.15732 15.3742 8.02731 13H4.06189C4.458 16.1765 6.71639 18.7747 9.71002 19.6674ZM10.0307 13C10.1811 15.4388 10.8778 17.7297 12 19.752C13.1222 17.7297 13.8189 15.4388 13.9693 13H10.0307ZM19.9381 13H15.9727C15.8427 15.3742 15.2526 17.6259 14.29 19.6674C17.2836 18.7747 19.542 16.1765 19.9381 13ZM4.06189 11H8.02731C8.15732 8.62577 8.74743 6.37407 9.71002 4.33256C6.71639 5.22533 4.458 7.8235 4.06189 11ZM10.0307 11H13.9693C13.8189 8.56122 13.1222 6.27025 12 4.24799C10.8778 6.27025 10.1811 8.56122 10.0307 11ZM14.29 4.33256C15.2526 6.37407 15.8427 8.62577 15.9727 11H19.9381C19.542 7.8235 17.2836 5.22533 14.29 4.33256Z'/%3E%3C/svg%3E");
+  --tmb-lang-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z'/%3E%3C/svg%3E");
+
+  @apply inline-flex items-center text-sm;
+
+  & ul {
+    @apply flex flex-wrap items-center m-0 p-0 list-none;
+  }
+
+  & li {
+    @apply m-0 p-0;
+
+    &::before { content: none; }
+  }
+
+  & a {
+    @apply block px-2 py-1 rounded-md no-underline text-silver-700 dark:text-silver-300
+      hover:bg-silver-100 hover:text-silver-950 dark:hover:bg-silver-800 dark:hover:text-white
+      focus-visible:outline-2 focus-visible:outline-primary-500;
+
+    & abbr { @apply no-underline; }
+
+    &[aria-current="true"] {
+      @apply font-semibold text-primary-800 dark:text-primary-300;
+    }
+  }
+}
+
+/* One line: globe before the list, a thin line between the languages. */
+.tmb-lang:not(.tmb-lang--dropdown) {
+  @apply gap-1;
+
+  &::before {
+    content: "";
+    @apply shrink-0 size-4.5 bg-current text-silver-500;
+    -webkit-mask: var(--tmb-lang-globe) center / contain no-repeat;
+    mask: var(--tmb-lang-globe) center / contain no-repeat;
+  }
+
+  & li + li { @apply border-s border-silver-300 dark:border-silver-600; }
+  & li + li a { @apply ms-1; }
+
+  & a[aria-current="true"] { @apply underline decoration-2 underline-offset-4; }
+}
+
+/* Dropdown. */
+.tmb-lang--dropdown {
+  @apply relative;
+
+  & details { @apply relative border-0; }
+
+  & summary {
+    @apply flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer list-none select-none
+      text-silver-800 dark:text-silver-200 ring-1 ring-silver-300 dark:ring-silver-600
+      hover:bg-silver-100 dark:hover:bg-silver-800
+      focus-visible:outline-2 focus-visible:outline-primary-500;
+
+    &::-webkit-details-marker { display: none; }
+
+    &::before,
+    &::after {
+      content: "";
+      @apply shrink-0 bg-current;
+    }
+
+    &::before {
+      @apply size-4.5;
+      -webkit-mask: var(--tmb-lang-globe) center / contain no-repeat;
+      mask: var(--tmb-lang-globe) center / contain no-repeat;
+    }
+
+    &::after {
+      @apply size-4 transition-transform duration-200 motion-reduce:transition-none;
+      -webkit-mask: var(--tmb-lang-chevron) center / contain no-repeat;
+      mask: var(--tmb-lang-chevron) center / contain no-repeat;
+    }
+  }
+
+  & details[open] > summary::after { @apply rotate-180; }
+
+  & ul {
+    @apply absolute z-30 top-full end-0 mt-1 min-w-40 flex-col items-stretch p-1 rounded-lg
+      bg-white dark:bg-silver-900 shadow-lg shadow-black/10 ring-1 ring-silver-950/10 dark:ring-white/10;
+  }
+
+  & a { @apply py-1.5; }
+
+  & a[aria-current="true"] { @apply bg-primary-50 dark:bg-primary-900/50; }
+}
+
+/* Start side (e.g. at the start of a header): the list opens to the end. */
+.tmb-lang--start ul { @apply start-0 end-auto; }
+
+@media (forced-colors: active) {
+  .tmb-lang a[aria-current="true"] { border: 1px solid Highlight; }
+}
+
+}

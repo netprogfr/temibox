@@ -1,0 +1,49 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Filter */
+/* ============================================================================== */
+
+/*
+ * A search field that filters a list of items while typing. See filter.ts
+ * for the markup. The script hides items, groups and the "no result"
+ * message with the hidden attribute: it wins over the display utilities
+ * (flex, grid...) of the items.
+ */
+
+.tmb-filter [hidden] {
+  display: none !important;
+}
+
+/* Field and count, on one line when there is room. */
+.tmb-filter--bar {
+  @apply flex flex-wrap items-center gap-x-6 gap-y-2 mb-6;
+
+  & > .tmb-field,
+  & > input {
+    @apply w-full max-w-md;
+  }
+}
+
+.tmb-filter--count {
+  @apply m-0 text-silver-600 dark:text-silver-400;
+}
+
+.tmb-filter--empty {
+  @apply text-silver-600 dark:text-silver-400 italic;
+}
+
+/* Without JavaScript (or before Alpine): all the items are visible, the
+   search bar and the empty message are hidden. */
+.tmb-filter:not([data-filter-ready]) .tmb-filter--bar,
+.tmb-filter:not([data-filter-ready]) [data-filter-empty] {
+  display: none;
+}
+
+}

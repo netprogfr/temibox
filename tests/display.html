@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Display · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Display</h1>
+
+<div data-component="display">
+
+    <section class="test-default">
+      <!-- With label -->
+      <button type="button" class="tmb-display" x-data="display" @click="toggle()" :class="icon" :aria-label="label" :title="label">
+        <span class="tmb-display--label" x-text="text"></span>
+      </button>
+
+      <!-- Icon only: add tmb-display--icon -->
+      <button type="button" class="tmb-display tmb-display--icon" x-data="display" @click="toggle()" :class="icon" :aria-label="label" :title="label">
+        <span class="tmb-display--label" x-text="text"></span>
+      </button>
+    </section>
+
+  <h2 class="mt-0">Theme switcher</h2>
+
+  <div class="flex flex-wrap items-center gap-4">
+    <button type="button" class="tmb-display" x-data="display" @click="toggle()" :class="icon" :aria-label="label" :title="label">
+      <span class="tmb-display--label" x-text="text"></span>
+    </button>
+
+    <button type="button" class="tmb-display tmb-display--icon" x-data="display" @click="toggle()" :class="icon" :aria-label="label" :title="label">
+      <span class="tmb-display--label" x-text="text"></span>
+    </button>
+  </div>
+
+</div>
+
+<h2>White, on a colored background</h2>
+<div class="tmb-box bg-primary-200">
+  <button type="button" class="tmb-display tmb-display--white" x-data="display" @click="toggle()" :class="icon" :aria-label="label" :title="label">
+    <span class="tmb-display--label" x-text="text"></span>
+  </button>
+</div>
+</main>
+</body>
+</html>

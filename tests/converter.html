@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Converters · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Converters</h1>
+
+<div data-component="converter">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <div class="tmb-box">
+        <div class="tmb-converter" data-converter="temperature"></div>
+      </div>
+    </section>
+
+    <h2>Temperature</h2>
+
+    <div class="tmb-box">
+      <div class="tmb-converter" data-converter="temperature"></div>
+    </div>
+
+    <h2>VAT</h2>
+
+    <div class="tmb-box">
+      <div class="tmb-converter" data-converter="vat" data-converter-rates="20,10,5.5,2.1"></div>
+    </div>
+
+    <h2>Measure</h2>
+
+    <div class="tmb-box">
+      <div class="tmb-converter" data-converter="measure" data-converter-kind="length"></div>
+    </div>
+
+    <h2>Currency</h2>
+
+    <div class="tmb-box">
+      <div class="tmb-converter" data-converter="currency" data-converter-currencies="EUR,USD,CNY,JPY,THB"></div>
+    </div>
+
+  </section>
+</div>
+</main>
+</body>
+</html>

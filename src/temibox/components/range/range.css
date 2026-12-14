@@ -1,0 +1,135 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Range (slider) */
+/* ============================================================================== */
+
+/*
+ * The native <input type="range">: a thin track, filled in the primary color
+ * up to a round thumb. Every range input is styled (or class tmb-range).
+ *
+ * <label for="volume">Volume</label>
+ * <div class="tmb-range-field">
+ *   <input type="range" id="volume" min="0" max="100" value="40">
+ *   <output for="volume">40</output>              (optional: the value)
+ * </div>
+ *
+ * - The filled part of the track: native in Firefox; elsewhere, set by
+ *   range.ts (--tmb-range-progress), which also updates the <output for>
+ *   of the input. Without JavaScript, the track is not filled.
+ * - .tmb-range-field: the input and its value on one line.
+ * - Disabled input: dimmed.
+ *
+ * "input[type=range]" (0,1,1) beats the global styles of the input component.
+ */
+
+input[type="range"], .tmb-range {
+  --tmb-range-track: 0.375rem;
+  --tmb-range-thumb: 1.25rem;
+  --tmb-range-progress: 0%;
+  --tmb-range-fill: var(--color-primary-600);
+  --tmb-range-empty: var(--color-silver-300);
+
+  @apply appearance-none w-full m-0 p-0 bg-transparent border-0 rounded-none
+    cursor-pointer outline-none;
+  height: var(--tmb-range-thumb);
+
+  &:focus { @apply outline-none; }
+  &:disabled { @apply opacity-50 cursor-not-allowed; }
+
+  /* Track: WebKit / Blink (filled up to --tmb-range-progress). */
+  &::-webkit-slider-runnable-track {
+    height: var(--tmb-range-track);
+    border-radius: 9999px;
+    background: linear-gradient(to right, var(--tmb-range-fill) var(--tmb-range-progress), var(--tmb-range-empty) var(--tmb-range-progress));
+  }
+
+  &:dir(rtl)::-webkit-slider-runnable-track {
+    background: linear-gradient(to left, var(--tmb-range-fill) var(--tmb-range-progress), var(--tmb-range-empty) var(--tmb-range-progress));
+  }
+
+  /* Track: Firefox (filled part native). */
+  &::-moz-range-track {
+    height: var(--tmb-range-track);
+    border-radius: 9999px;
+    background: var(--tmb-range-empty);
+  }
+
+  &::-moz-range-progress {
+    height: var(--tmb-range-track);
+    border-radius: 9999px;
+    background: var(--tmb-range-fill);
+  }
+
+  /* Thumb */
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: var(--tmb-range-thumb);
+    height: var(--tmb-range-thumb);
+    margin-top: calc((var(--tmb-range-track) - var(--tmb-range-thumb)) / 2);
+    border-radius: 9999px;
+    border: 2px solid white;
+    background: var(--tmb-range-fill);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+    transition: transform 0.15s ease;
+  }
+
+  &::-moz-range-thumb {
+    width: var(--tmb-range-thumb);
+    height: var(--tmb-range-thumb);
+    box-sizing: border-box;
+    border-radius: 9999px;
+    border: 2px solid white;
+    background: var(--tmb-range-fill);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+    transition: transform 0.15s ease;
+  }
+
+  &:not(:disabled):hover::-webkit-slider-thumb,
+  &:not(:disabled):active::-webkit-slider-thumb { transform: scale(1.15); }
+  &:not(:disabled):hover::-moz-range-thumb,
+  &:not(:disabled):active::-moz-range-thumb { transform: scale(1.15); }
+
+  /* Keyboard focus: ring around the thumb. */
+  &:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+}
+
+:is(input[type="range"], .tmb-range):where([data-theme=dark], [data-theme=dark] *) {
+  --tmb-range-fill: var(--color-primary-400);
+  --tmb-range-empty: var(--color-silver-600);
+
+  &::-webkit-slider-thumb { border-color: var(--color-silver-900); }
+  &::-moz-range-thumb { border-color: var(--color-silver-900); }
+}
+
+/* The input and its value on one line. */
+.tmb-range-field {
+  @apply flex items-center gap-3;
+
+  & > output {
+    @apply shrink-0 min-w-10 px-2 py-0.5 rounded text-center text-sm font-semibold tabular-nums
+      bg-silver-100 text-silver-800 dark:bg-silver-800 dark:text-silver-100;
+  }
+}
+
+/* Windows high contrast */
+@media (forced-colors: active) {
+  input[type="range"], .tmb-range { --tmb-range-fill: Highlight; --tmb-range-empty: GrayText; }
+}
+
+}

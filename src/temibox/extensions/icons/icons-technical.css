@@ -1,0 +1,44 @@
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer, like the components: the utilities of the core
+   (utilities layer) win over these styles, and between them and the
+   components the specificity decides. */
+@layer components {
+
+/*
+* https://remixicon.com
+* https://github.com/Remix-Design/RemixIcon
+* Copyright RemixIcon.com
+* Released under the Apache License Version 2.0
+*/
+
+/* Optional icons: technical. Requires icons.css (font and base
+   styles), loaded before this file. */
+
+.tmbi-ai:before { content: "\f599"; }
+.tmbi-apple:before { content: "\ea40"; }
+.tmbi-battery:before { content: "\eab0"; }
+.tmbi-battery-charge:before { content: "\eaae"; }
+.tmbi-battery-low:before { content: "\eab2"; }
+.tmbi-bluetooth:before { content: "\eacb"; }
+.tmbi-braces:before { content: "\eae9"; }
+.tmbi-briefcase:before { content: "\eaf1"; }
+.tmbi-code:before, .tmbi-code-s-slash:before { content: "\ebad"; }
+.tmbi-database:before { content: "\ec16"; }
+.tmbi-hard-drive:before { content: "\f395"; }
+.tmbi-robot:before { content: "\f3d9"; }
+.tmbi-sparkling:before { content: "\f36d"; }
+.tmbi-save:before { content: "\f0b1"; }
+.tmbi-sd-card-mini:before { content: "\f0cb"; }
+.tmbi-settings:before { content: "\f0e8"; }
+.tmbi-stack:before { content: "\f181"; }
+.tmbi-terminal:before { content: "\f1f8"; }
+.tmbi-tools:before { content: "\f21a"; }
+.tmbi-ubuntu:before { content: "\f240"; }
+.tmbi-u-disk:before { content: "\f23f"; }
+.tmbi-wifi:before { content: "\f2bf"; }
+.tmbi-window:before { content: "\f2c5"; }
+.tmbi-windows:before { content: "\f2c7"; }
+
+}

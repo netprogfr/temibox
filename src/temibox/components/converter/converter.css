@@ -1,0 +1,103 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Converter */
+/* ============================================================================== */
+
+/*
+ * Converters built by the script in an empty element:
+ *
+ * <div class="tmb-converter" data-converter="temperature"></div>
+ *
+ * - data-converter: "temperature" (Celsius, Fahrenheit, Kelvin), "vat"
+ *   (excl. / incl. tax), "measure" (length, mass, volume, area, speed),
+ *   "currency" (euro, dollar, yuan, yen, baht).
+ * - VAT: data-converter-rates="20,10,5.5,2.1" (rates in %, the first one
+ *   selected; default: the French rates).
+ * - Currency: the rates of the European Central Bank, from the free API
+ *   Frankfurter (api.frankfurter.dev, no key: the browser of the visitor
+ *   calls it). data-converter-rates='{"USD":1.08,"JPY":162}' (per euro):
+ *   fixed rates, no call. data-converter-currencies="EUR,USD,CNY,JPY,THB".
+ * - Labels in en, fr, de, es, it (lang of the page, or data-converter-lang);
+ *   the names of the units and currencies from Intl.
+ * - Put it in a box or a block for a frame: <div class="tmb-box">...</div>.
+ */
+
+.tmb-converter {
+  @apply grid gap-4;
+
+  & label,
+  & legend {
+    @apply block mb-1 text-sm font-semibold text-silver-700 dark:text-silver-300;
+  }
+
+  & fieldset { @apply m-0 p-0 border-0 min-w-0; }
+
+  & input[type="number"],
+  & select {
+    @apply w-full min-w-0 h-10.5 m-0 rounded-none py-1 px-3 leading-8 text-base
+      bg-silver-100 dark:bg-silver-800 text-silver-900 dark:text-silver-100
+      border-0 border-b-2 border-b-primary-800 dark:border-b-primary-400
+      outline-none focus:outline-2 focus:outline-offset-2 focus:outline-primary-500;
+  }
+
+  & input[type="number"] { @apply tabular-nums; }
+}
+
+.tmb-converter--row {
+  @apply grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] items-end;
+}
+
+/* Swap button (measure, currency). */
+.tmb-converter--swap {
+  @apply inline-flex items-center justify-center size-10 rounded-full cursor-pointer self-end
+    bg-transparent text-primary-800 ring-1 ring-primary-300 hover:bg-primary-50
+    dark:text-primary-200 dark:ring-primary-700 dark:hover:bg-primary-900/50
+    focus-visible:outline-2 focus-visible:outline-primary-500;
+
+  &::before {
+    content: "";
+    @apply size-5 bg-current;
+    -webkit-mask: var(--tmb-converter-swap) center / contain no-repeat;
+    mask: var(--tmb-converter-swap) center / contain no-repeat;
+  }
+}
+
+.tmb-converter {
+  --tmb-converter-swap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.0503 12.0498L21 16.9996L16.0503 21.9493L14.636 20.5351L17.172 17.9988L4 17.9996V15.9996L17.172 15.9988L14.636 13.464L16.0503 12.0498ZM7.94975 2.0498L9.36396 3.46402L6.828 5.9988L20 5.99955V7.99955L6.828 7.9988L9.36396 10.5351L7.94975 11.9493L3 6.99955L7.94975 2.0498Z'/%3E%3C/svg%3E");
+}
+
+/* Result. */
+.tmb-converter--result {
+  @apply m-0 p-3 rounded-lg bg-primary-50 dark:bg-primary-950/50
+    text-lg font-semibold tabular-nums text-primary-900 dark:text-primary-100;
+}
+
+.tmb-converter--table {
+  @apply w-full m-0 text-base tabular-nums border-collapse;
+
+  & th { @apply py-1.5 pe-4 text-start font-normal text-silver-700 dark:text-silver-300; }
+  & td { @apply py-1.5 text-end font-semibold; }
+  & tr + tr { @apply border-t border-silver-200 dark:border-silver-700; }
+  & tr:last-child td { @apply text-primary-800 dark:text-primary-200; }
+}
+
+/* Choice in a row (VAT: excl. / incl. tax). */
+.tmb-converter--choices {
+  @apply flex flex-wrap gap-4;
+
+  & label { @apply inline-flex items-center gap-2 m-0 font-normal text-base cursor-pointer; }
+  & input { @apply size-4 accent-primary-700 m-0; }
+}
+
+.tmb-converter--note {
+  @apply m-0 text-xs text-silver-600 dark:text-silver-400;
+}
+
+}

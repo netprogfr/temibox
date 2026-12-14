@@ -1,0 +1,129 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Consent (cookies, GDPR) */
+/* ============================================================================== */
+
+/*
+ * Bottom banner asking the consent for the cookies and trackers, with a
+ * preferences window (modal component) listing the services by category.
+ * Accept and refuse have the same weight (CNIL guidelines). See consent.ts
+ * for the markup and the behavior. consent-tarteaucitron.css gives the same
+ * look to tarteaucitron.js.
+ */
+
+.tmb-consent {
+  @apply fixed inset-x-0 bottom-0 z-50
+    bg-white text-silver-950 dark:bg-silver-900 dark:text-silver-100
+    border-t border-silver-200 dark:border-silver-700
+    shadow-[0_-0.5rem_1.5rem_rgb(0_0_0/0.12)];
+
+  &[hidden] { @apply hidden; }
+}
+
+.tmb-consent--inner {
+  @apply mx-auto max-w-7xl px-4 py-4 flex flex-col gap-4
+    md:flex-row md:items-center md:gap-8;
+}
+
+.tmb-consent--text {
+  @apply m-0 flex-1 text-sm leading-relaxed;
+
+  & a { @apply font-medium; }
+}
+
+.tmb-consent--actions {
+  @apply flex flex-wrap items-center gap-2 shrink-0;
+}
+
+/* Accept and refuse: same style. */
+button.tmb-consent--btn,
+button.tmb-consent--btn:focus {
+  @apply inline-flex items-center justify-center min-h-10 px-4 py-2
+    rounded-md border border-transparent text-sm font-semibold
+    bg-primary-800 text-white;
+}
+
+button.tmb-consent--btn:hover { @apply bg-primary-950; }
+
+/* Customize: outlined. */
+button.tmb-consent--link,
+button.tmb-consent--link:focus {
+  @apply inline-flex items-center justify-center min-h-10 px-4 py-2
+    rounded-md text-sm font-semibold bg-transparent text-inherit
+    border border-silver-400 dark:border-silver-500;
+}
+
+button.tmb-consent--link:hover { @apply bg-silver-100 dark:bg-silver-800; }
+
+button.tmb-consent--btn:focus-visible,
+button.tmb-consent--link:focus-visible,
+.tmb-consent--choice button:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-500;
+}
+
+/* Preferences window: preferences for all the services, then the
+   categories (details) and their services. */
+.tmb-consent--all {
+  @apply flex flex-wrap items-center justify-between gap-3 mb-4 p-3
+    rounded-md bg-silver-100 dark:bg-silver-800;
+}
+
+.tmb-consent--all-title { @apply m-0 font-semibold; }
+
+.tmb-consent--group {
+  @apply border-b border-silver-200 dark:border-silver-700;
+
+  & > summary {
+    @apply py-3 font-semibold cursor-pointer;
+  }
+}
+
+.tmb-consent--group-text {
+  @apply mt-0 mb-2 text-sm text-silver-600 dark:text-silver-300;
+}
+
+ul.tmb-consent--services {
+  @apply m-0 mb-3 p-0 list-none;
+
+  & > li { @apply m-0 p-0; }
+  & > li::before { content: none; }
+}
+
+.tmb-consent--service {
+  @apply flex flex-wrap items-center justify-between gap-3 py-3
+    border-t border-silver-100 dark:border-silver-800;
+}
+
+.tmb-consent--service-name { @apply m-0 font-medium; }
+
+.tmb-consent--service-text {
+  @apply m-0 text-sm text-silver-600 dark:text-silver-300;
+}
+
+/* Allow / deny: segmented buttons, aria-pressed. */
+.tmb-consent--choice {
+  @apply inline-flex shrink-0 rounded-md overflow-hidden
+    border border-silver-300 dark:border-silver-600;
+
+  & button,
+  & button:focus {
+    @apply m-0 px-3 py-1.5 min-h-9 rounded-none border-0 text-sm font-medium
+      bg-white text-silver-800 dark:bg-silver-900 dark:text-silver-100;
+  }
+
+  & button + button { @apply border-l border-silver-300 dark:border-silver-600; }
+  & button:hover { @apply bg-silver-100 dark:bg-silver-800; }
+  & button[data-consent-value="true"][aria-pressed="true"],
+  & button[data-consent-all="true"][aria-pressed="true"] { @apply bg-green-700 text-white; }
+  & button[data-consent-value="false"][aria-pressed="true"],
+  & button[data-consent-all="false"][aria-pressed="true"] { @apply bg-red-700 text-white; }
+}
+
+}

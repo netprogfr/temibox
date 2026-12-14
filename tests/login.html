@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign-in prompt · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Sign-in prompt</h1>
+
+<div data-component="template">
+
+  <h2>1. Image as a background</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--cover">
+      <img class="tmb-template--image" src="img/cover.svg" alt="">
+      <div class="tmb-template--content">
+        <h2 class="tmb-h1">Sign in</h2>
+        <p>Sign in to reach your account.</p>
+        <form class="grid gap-4" action="#" method="post" onsubmit="return false" data-component="input">
+          <div>
+            <label for="login-email-cover">Email</label>
+            <input type="email" id="login-email-cover" name="email" autocomplete="username" required>
+          </div>
+          <div>
+            <label for="login-password-cover">Password</label>
+            <input type="password" id="login-password-cover" name="password" autocomplete="current-password" required>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2" data-component="checkbox">
+            <label class="tmb-checkbox"><input type="checkbox" name="remember"> Remember me</label>
+            <a href="#">Forgot your password?</a>
+          </div>
+          <div data-component="button">
+            <button type="submit" class="tmb-btn">Sign in</button>
+          </div>
+        </form>
+        <p>No account yet? <a href="#">Create an account</a></p>
+      </div>
+    </section>
+  </div>
+
+  <h2>2. Two columns: image, text</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--split">
+      <img class="tmb-template--image" src="img/image-tall.svg" alt="">
+      <div class="tmb-template--content">
+        <h2 class="tmb-h1">Sign in</h2>
+        <p>Sign in to reach your account.</p>
+        <form class="grid gap-4" action="#" method="post" onsubmit="return false" data-component="input">
+          <div>
+            <label for="login-email-split">Email</label>
+            <input type="email" id="login-email-split" name="email" autocomplete="username" required>
+          </div>
+          <div>
+            <label for="login-password-split">Password</label>
+            <input type="password" id="login-password-split" name="password" autocomplete="current-password" required>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2" data-component="checkbox">
+            <label class="tmb-checkbox"><input type="checkbox" name="remember"> Remember me</label>
+            <a href="#">Forgot your password?</a>
+          </div>
+          <div data-component="button">
+            <button type="submit" class="tmb-btn">Sign in</button>
+          </div>
+        </form>
+        <p>No account yet? <a href="#">Create an account</a></p>
+      </div>
+    </section>
+  </div>
+
+  <h2>3. Two columns: text, image</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--split tmb-template--reverse">
+      <img class="tmb-template--image" src="img/image-tall.svg" alt="">
+      <div class="tmb-template--content">
+        <h2 class="tmb-h1">Sign in</h2>
+        <p>Sign in to reach your account.</p>
+        <form class="grid gap-4" action="#" method="post" onsubmit="return false" data-component="input">
+          <div>
+            <label for="login-email-reverse">Email</label>
+            <input type="email" id="login-email-reverse" name="email" autocomplete="username" required>
+          </div>
+          <div>
+            <label for="login-password-reverse">Password</label>
+            <input type="password" id="login-password-reverse" name="password" autocomplete="current-password" required>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2" data-component="checkbox">
+            <label class="tmb-checkbox"><input type="checkbox" name="remember"> Remember me</label>
+            <a href="#">Forgot your password?</a>
+          </div>
+          <div data-component="button">
+            <button type="submit" class="tmb-btn">Sign in</button>
+          </div>
+        </form>
+        <p>No account yet? <a href="#">Create an account</a></p>
+      </div>
+    </section>
+  </div>
+
+  <h2>4. In a modal, with a "Sign up" tab</h2>
+
+  <div data-component="button">
+    <button type="button" class="tmb-btn--secondary tmbi-user" data-modal-open="login-modal">Sign in</button>
+
+    <dialog class="tmb-modal" id="login-modal" aria-labelledby="login-modal-title" data-component="modal">
+      <div class="tmb-modal--header">
+        <h2 class="tmb-modal--title" id="login-modal-title">My account</h2>
+        <button type="button" class="tmb-modal--close" data-modal-close aria-label="Close"></button>
+      </div>
+      <div class="tmb-modal--body tmb-template--login" data-component="template">
+        <div class="tmb-tabs" data-component="tabs" x-data="tabs">
+          <div class="tmb-tabs--list" aria-label="My account">
+            <button type="button" class="tmb-tabs--tab" aria-controls="login-modal-in">Sign in</button>
+            <button type="button" class="tmb-tabs--tab" aria-controls="login-modal-up">Sign up</button>
+          </div>
+          <div class="tmb-tabs--panel" id="login-modal-in">
+            <form action="#" method="post" onsubmit="return false" data-component="input">
+              <div>
+                <label for="login-modal-in-email">Email</label>
+                <input type="email" id="login-modal-in-email" name="email" autocomplete="username" required>
+              </div>
+              <div>
+                <label for="login-modal-in-password">Password</label>
+                <input type="password" id="login-modal-in-password" name="password" autocomplete="current-password" required>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2" data-component="checkbox">
+                <label class="tmb-checkbox"><input type="checkbox" name="remember"> Remember me</label>
+                <a href="#">Forgot your password?</a>
+              </div>
+              <div data-component="button">
+                <button type="submit" class="tmb-btn">Sign in</button>
+              </div>
+            </form>
+          </div>
+          <div class="tmb-tabs--panel" id="login-modal-up">
+            <form action="#" method="post" onsubmit="return false" data-component="input">
+              <div>
+                <label for="login-modal-up-name">Username</label>
+                <input type="text" id="login-modal-up-name" name="name" autocomplete="nickname" required>
+              </div>
+              <div>
+                <label for="login-modal-up-email">Email</label>
+                <input type="email" id="login-modal-up-email" name="email" autocomplete="email" required>
+              </div>
+              <div>
+                <label for="login-modal-up-password">Password (8 characters or more)</label>
+                <input type="password" id="login-modal-up-password" name="password" autocomplete="new-password" minlength="8" required>
+              </div>
+              <div data-component="checkbox">
+                <label class="tmb-checkbox"><input type="checkbox" name="terms" required> I accept the <a href="#">terms of use</a></label>
+              </div>
+              <div data-component="button">
+                <button type="submit" class="tmb-btn">Create my account</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

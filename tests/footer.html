@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Footer · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Footer</h1>
+
+<div data-component="footer">
+<div data-component="grid" hidden></div>
+<div data-component="social" hidden></div>
+<div data-component="input" hidden></div>
+<div data-component="button" hidden></div>
+
+    <section class="test-default">
+      <footer class="tmb-footer" data-component="footer">
+        <div class="tmb-footer--split">
+          <form class="tmb-footer--newsletter" action="#">
+            <h2 class="tmb-footer--title">Newsletter</h2>
+            <p>News of the library, once a month.</p>
+            <div class="tmb-footer--field">
+              <label class="sr-only" for="footer-email-preview">Your email address</label>
+              <input type="email" id="footer-email-preview" name="email" placeholder="name@example.com" autocomplete="email">
+              <button type="submit">Subscribe</button>
+            </div>
+          </form>
+          <nav class="tmb-social" aria-labelledby="footer-social-preview" data-component="social">
+            <p class="tmb-social--title" id="footer-social-preview">Follow us</p>
+            <ul class="tmb-social--list">
+              <li><a class="tmb-social--link tmbi-facebook-circle" href="#"><span class="tmb-social--name">Facebook</span></a></li>
+              <li><a class="tmb-social--link tmbi-linkedin-box" href="#"><span class="tmb-social--name">LinkedIn</span></a></li>
+              <li><a class="tmb-social--link tmbi-youtube" href="#"><span class="tmb-social--name">YouTube</span></a></li>
+              <li><a class="tmb-social--link tmbi-gitlab" href="#"><span class="tmb-social--name">GitLab</span></a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="tmb-footer--columns">
+          <div>
+            <h2 class="tmb-footer--title">Temibox</h2>
+            <p>A really lightweight design library, based on Tailwind CSS.</p>
+          </div>
+          <div>
+            <h2 class="tmb-footer--title">Address</h2>
+            <address>1 rue de la Paix<br>75002 Paris</address>
+          </div>
+          <div>
+            <h2 class="tmb-footer--title">The library</h2>
+            <ul>
+              <li><a href="#">Getting started</a></li>
+              <li><a href="#">Components</a></li>
+              <li><a href="#">Extensions</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="tmb-footer--title">Community</h2>
+            <ul>
+              <li><a href="#">GitLab</a></li>
+              <li><a href="#">Issues</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tmb-footer--bottom">
+          <p>© 2026 Temibox</p>
+          <ul>
+            <li><a href="#">Legal notice</a></li>
+            <li><a href="#">Personal data</a></li>
+            <li><a href="#">Site map</a></li>
+          </ul>
+          <p class="tmb-footer--a11y tmb-footer--a11y-untested"><a href="#">Accessibility: not tested</a></p>
+        </div>
+      </footer>
+    </section>
+
+  <h2 class="mt-0">Structure</h2>
+
+  <footer class="tmb-footer" data-component="footer">
+    <div class="tmb-footer--split">
+      <form class="tmb-footer--newsletter" action="#">
+        <h2 class="tmb-footer--title">Newsletter</h2>
+        <p>News of the library, once a month.</p>
+        <div class="tmb-footer--field">
+          <label class="sr-only" for="footer-email">Your email address</label>
+          <input type="email" id="footer-email" name="email" placeholder="name@example.com" autocomplete="email">
+          <button type="submit">Subscribe</button>
+        </div>
+      </form>
+      <nav class="tmb-social" aria-labelledby="footer-social" data-component="social">
+        <p class="tmb-social--title" id="footer-social">Follow us</p>
+        <ul class="tmb-social--list">
+          <li><a class="tmb-social--link tmbi-facebook-circle" href="#"><span class="tmb-social--name">Facebook</span></a></li>
+          <li><a class="tmb-social--link tmbi-linkedin-box" href="#"><span class="tmb-social--name">LinkedIn</span></a></li>
+          <li><a class="tmb-social--link tmbi-youtube" href="#"><span class="tmb-social--name">YouTube</span></a></li>
+          <li><a class="tmb-social--link tmbi-gitlab" href="#"><span class="tmb-social--name">GitLab</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="tmb-footer--columns">
+      <div>
+        <h2 class="tmb-footer--title">Temibox</h2>
+        <p>A really lightweight design library, based on Tailwind CSS.</p>
+      </div>
+      <div>
+        <h2 class="tmb-footer--title">Address</h2>
+        <address>1 rue de la Paix<br>75002 Paris</address>
+      </div>
+      <div>
+        <h2 class="tmb-footer--title">The library</h2>
+        <ul>
+          <li><a href="#">Getting started</a></li>
+          <li><a href="#">Components</a></li>
+          <li><a href="#">Extensions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="tmb-footer--title">Community</h2>
+        <ul>
+          <li><a href="#">GitLab</a></li>
+          <li><a href="#">Issues</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tmb-footer--bottom">
+      <p>© 2026 Temibox</p>
+      <ul>
+        <li><a href="#">Legal notice</a></li>
+        <li><a href="#">Personal data</a></li>
+        <li><a href="#">Site map</a></li>
+      </ul>
+      <p class="tmb-footer--a11y tmb-footer--a11y-untested"><a href="#">Accessibility: not tested</a></p>
+    </div>
+  </footer>
+
+  <h2>Other parts, with the grid extension</h2>
+
+  <footer class="tmb-footer">
+    <div class="tmb-footer--top tmb-grid tmb-grid--min-8">
+      <div class="tmb-cell">
+        <h3>The library</h3>
+        <ul>
+          <li><a href="#">Getting started</a></li>
+          <li><a href="#">Components</a></li>
+          <li><a href="#">Extensions</a></li>
+        </ul>
+      </div>
+      <div class="tmb-cell">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Drupal theme</a></li>
+        </ul>
+      </div>
+      <div class="tmb-cell">
+        <h3>Community</h3>
+        <ul>
+          <li><a href="#">GitLab</a></li>
+          <li><a href="#">Issues</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tmb-footer--body">
+      <p class="m-0">Temibox: a really lightweight design library, based on Tailwind CSS.</p>
+    </div>
+    <div class="tmb-footer--bottom">
+      <ul>
+        <li><a href="#">Legal notice</a></li>
+        <li><a href="#">Accessibility</a></li>
+        <li><a href="#">Personal data</a></li>
+      </ul>
+      <p>© 2026 Temibox</p>
+    </div>
+  </footer>
+
+  <h2 id="accessibility-compliance">Accessibility compliance</h2>
+
+  <footer class="tmb-footer">
+    <div class="tmb-footer--bottom">
+      <p class="tmb-footer--a11y tmb-footer--a11y-untested"><a href="#">Accessibility: not tested</a></p>
+      <p class="tmb-footer--a11y tmb-footer--a11y-none"><a href="#">Accessibility: not compliant</a></p>
+      <p class="tmb-footer--a11y tmb-footer--a11y-partial"><a href="#">Accessibility: partially compliant</a></p>
+      <p class="tmb-footer--a11y tmb-footer--a11y-full"><a href="#">Accessibility: fully compliant</a></p>
+    </div>
+  </footer>
+
+</div>
+
+<h2>Links under the body</h2>
+<footer class="tmb-footer" data-component="footer">
+  <div class="tmb-footer--body"><p>Logo and text of the site.</p></div>
+  <div class="tmb-footer--links tmb-grid tmb-grid--min-8">
+    <div class="tmb-cell"><h3 class="tmb-footer--title">Partners</h3><ul><li><a href="#">First partner</a></li><li><a href="#">Second partner</a></li></ul></div>
+    <div class="tmb-cell"><h3 class="tmb-footer--title">Help</h3><ul><li><a href="#">Contact</a></li><li><a href="#">Sitemap</a></li></ul></div>
+  </div>
+</footer>
+</main>
+</body>
+</html>

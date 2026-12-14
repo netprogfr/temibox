@@ -1,0 +1,242 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Timeline */
+/* ============================================================================== */
+
+/*
+ * Events on a vertical line, each with a dot (or an icon) on the line.
+ *
+ * <ol class="tmb-timeline">                       (--left, --alternate)
+ *   <li>
+ *     <span class="tmb-timeline--marker tmbi-flag"></span>   (optional: icon
+ *                                                    instead of the dot)
+ *     <p class="tmb-timeline--date"><time datetime="2024-03">March 2024</time></p>
+ *     <h3 class="tmb-timeline--title">Title</h3>
+ *     <p>Text...</p>
+ *   </li>
+ * </ol>
+ *
+ * - Default: the line on the start side, the items on its right (in a
+ *   left-to-right language).
+ * - .tmb-timeline--left: the line on the end side, the items on its left,
+ *   aligned on the line.
+ * - .tmb-timeline--alternate: the line in the middle, the items on its left
+ *   and on its right in turn; on small screens, like the default.
+ * - .tmb-timeline--cards: the content of the items in boxes.
+ * - .tmb-timeline--striped: the items in bands, white and light grey in
+ *   turn, joined (an agenda); with icon markers (tmbi-calendar...) or dots.
+ * - .tmb-timeline--horizontal: from md, the items side by side, the line
+ *   across, the dots above; 5 items at most (the next ones are not shown).
+ */
+
+.tmb-timeline {
+  --tmb-tl-marker: 1.75rem;   /* Box of the dot or of the icon. */
+  --tmb-tl-dot: 0.875rem;
+  --tmb-tl-line: 2px;
+  --tmb-tl-gap: 1rem;         /* Between the marker and the content. */
+  --tmb-tl-top: 0.125rem;     /* Marker: from the top of the item. */
+
+  @apply relative my-6 p-0 list-none;
+
+  & > li {
+    @apply relative m-0 pb-8 list-none;
+    padding-inline-start: calc(var(--tmb-tl-marker) + var(--tmb-tl-gap));
+
+    &:last-child { @apply pb-0; }
+    &::marker { content: none; }
+
+    /* Line: from the marker to the marker of the next item. */
+    &::before {
+      content: '';
+      @apply absolute bg-silver-300;
+      inset-inline-start: calc(var(--tmb-tl-marker) / 2 - var(--tmb-tl-line) / 2);
+      top: calc(var(--tmb-tl-top) + var(--tmb-tl-marker) / 2);
+      bottom: calc(-1 * (var(--tmb-tl-top) + var(--tmb-tl-marker) / 2));
+      width: var(--tmb-tl-line);
+    }
+    &:where([data-theme=dark], [data-theme=dark] *)::before { @apply bg-silver-700; }
+
+    &:last-child::before { content: none; }
+
+    /* Dot, when there is no icon marker. */
+    &::after {
+      content: '';
+      @apply absolute z-1 rounded-full bg-primary-600 ring-4 ring-white;
+      inset-inline-start: calc((var(--tmb-tl-marker) - var(--tmb-tl-dot)) / 2);
+      top: calc(var(--tmb-tl-top) + (var(--tmb-tl-marker) - var(--tmb-tl-dot)) / 2);
+      width: var(--tmb-tl-dot);
+      height: var(--tmb-tl-dot);
+    }
+    &:where([data-theme=dark], [data-theme=dark] *)::after { @apply bg-primary-400 ring-silver-950; }
+
+    &:has(> .tmb-timeline--marker)::after { content: none; }
+
+    & > :first-child:not(.tmb-timeline--marker),
+    & > .tmb-timeline--marker + * { @apply mt-0; }
+    & > :last-child { @apply mb-0; }
+  }
+}
+
+/* Icon instead of the dot. */
+.tmb-timeline--marker {
+  @apply absolute z-1 inline-flex items-center justify-center rounded-full
+    bg-primary-100 text-primary-800 ring-4 ring-white
+    dark:bg-primary-900 dark:text-primary-100 dark:ring-silver-950;
+  inset-inline-start: 0;
+  top: var(--tmb-tl-top);
+  width: var(--tmb-tl-marker);
+  height: var(--tmb-tl-marker);
+
+  &::before { @apply text-sm leading-none m-0; }
+}
+
+.tmb-timeline--date {
+  @apply mt-0 mb-1 text-sm font-semibold uppercase tracking-wide
+    text-primary-700 dark:text-primary-300;
+}
+
+.tmb-timeline--title {
+  @apply mt-0 mb-1 text-lg;
+
+  & + * { @apply mt-0; }
+}
+
+/* Content in boxes. */
+.tmb-timeline--cards > li > :not(.tmb-timeline--marker) {
+  @apply m-0 px-4 bg-silver-50 dark:bg-silver-900;
+}
+
+.tmb-timeline--cards > li > :not(.tmb-timeline--marker):first-child,
+.tmb-timeline--cards > li > .tmb-timeline--marker + * {
+  @apply pt-3 rounded-t-md;
+}
+
+.tmb-timeline--cards > li > :last-child {
+  @apply pb-3 rounded-b-md;
+}
+
+/* Bands, white and light grey in turn (agenda). The band starts after the
+   marker; the marker and the line stay on the left. */
+.tmb-timeline--striped {
+  --tmb-tl-band: 0.75rem;     /* Padding of the band. */
+  --tmb-tl-top: calc(var(--tmb-tl-band) + 0.125rem);
+  --tmb-tl-stripe: var(--color-white);
+
+  & > li {
+    padding-block: var(--tmb-tl-band);
+    padding-inline-end: var(--tmb-tl-band);
+    padding-inline-start: calc(var(--tmb-tl-marker) + var(--tmb-tl-gap) + var(--tmb-tl-band));
+    background: linear-gradient(to right, transparent calc(var(--tmb-tl-marker) + var(--tmb-tl-gap) / 2), var(--tmb-tl-stripe) 0);
+
+    &:last-child { padding-bottom: var(--tmb-tl-band); }
+    &:nth-child(even) { --tmb-tl-stripe: color-mix(in oklab, var(--color-silver-100) 60%, var(--color-silver-200)); }
+    &:dir(rtl) { background: linear-gradient(to left, transparent calc(var(--tmb-tl-marker) + var(--tmb-tl-gap) / 2), var(--tmb-tl-stripe) 0); }
+  }
+}
+.tmb-timeline--striped:where([data-theme=dark], [data-theme=dark] *) {
+  --tmb-tl-stripe: var(--color-silver-950);
+
+  & > li:nth-child(even) { --tmb-tl-stripe: var(--color-silver-800); }
+}
+
+/* Line on the end side, items on its left. */
+.tmb-timeline--left > li {
+  @apply text-end;
+  padding-inline-start: 0;
+  padding-inline-end: calc(var(--tmb-tl-marker) + var(--tmb-tl-gap));
+
+  &::before {
+    inset-inline-start: auto;
+    inset-inline-end: calc(var(--tmb-tl-marker) / 2 - var(--tmb-tl-line) / 2);
+  }
+
+  &::after {
+    inset-inline-start: auto;
+    inset-inline-end: calc((var(--tmb-tl-marker) - var(--tmb-tl-dot)) / 2);
+  }
+
+  & > .tmb-timeline--marker {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+}
+
+/* Line in the middle, items on each side in turn (from md). */
+@media (min-width: 48rem) {
+  .tmb-timeline--alternate > li {
+    @apply w-1/2;
+
+    /* Odd items: on the left of the line, aligned on it. */
+    &:nth-child(odd) {
+      @apply text-end;
+      padding-inline-start: 0;
+      padding-inline-end: calc(var(--tmb-tl-marker) / 2 + var(--tmb-tl-gap));
+
+      &::before {
+        inset-inline-start: auto;
+        inset-inline-end: calc(-1 * var(--tmb-tl-line) / 2);
+      }
+
+      &::after {
+        inset-inline-start: auto;
+        inset-inline-end: calc(-1 * var(--tmb-tl-dot) / 2);
+      }
+
+      & > .tmb-timeline--marker {
+        inset-inline-start: auto;
+        inset-inline-end: calc(-1 * var(--tmb-tl-marker) / 2);
+      }
+    }
+
+    /* Even items: on the right of the line. */
+    &:nth-child(even) {
+      margin-inline-start: 50%;
+      padding-inline-start: calc(var(--tmb-tl-marker) / 2 + var(--tmb-tl-gap));
+
+      &::before { inset-inline-start: calc(-1 * var(--tmb-tl-line) / 2); }
+      &::after { inset-inline-start: calc(-1 * var(--tmb-tl-dot) / 2); }
+      & > .tmb-timeline--marker { inset-inline-start: calc(-1 * var(--tmb-tl-marker) / 2); }
+    }
+  }
+}
+
+/* Horizontal (from md): the items side by side, the line across, the dots
+   above the items; 5 items at most (the next ones are not shown). Below md,
+   like the default. */
+@variant md {
+  .tmb-timeline--horizontal {
+    --tmb-tl-col-gap: 1.5rem;
+    @apply grid grid-flow-col auto-cols-fr;
+    column-gap: var(--tmb-tl-col-gap);
+
+    & > li {
+      @apply pb-0;
+      padding-inline-start: 0;
+      padding-top: calc(var(--tmb-tl-marker) + var(--tmb-tl-gap));
+
+      &:nth-child(n+6) { @apply hidden; }
+      &:nth-child(5)::before { content: none; }
+
+      &::before {
+        top: calc(var(--tmb-tl-marker) / 2 - var(--tmb-tl-line) / 2);
+        bottom: auto;
+        inset-inline-start: calc(var(--tmb-tl-marker) / 2);
+        width: calc(100% + var(--tmb-tl-col-gap));
+        height: var(--tmb-tl-line);
+      }
+
+      &::after { top: calc((var(--tmb-tl-marker) - var(--tmb-tl-dot)) / 2); }
+
+      & > .tmb-timeline--marker { top: 0; }
+    }
+  }
+}
+
+}

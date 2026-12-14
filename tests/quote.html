@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Quote</h1>
+
+<div data-component="quote">
+
+  <section class="content container">
+
+    <div class="tmb-hl--info mb-6">Style file: <strong>quote.min.css</strong> (+ icons.min.css)</div>
+
+    <section class="test-default">
+      <figure class="tmb-quote">
+        <blockquote>
+          <p>Quote</p>
+        </blockquote>
+        <figcaption class="tmb-quote--caption">
+          <span class="tmb-quote--author">Author</span>
+          <!-- Optional source: italic text... -->
+          <cite class="tmb-quote--source">Book, article...</cite>
+          <!-- ...or a link -->
+          <a class="tmb-quote--source" href="...">Source</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <p>The author and the optional source go in <strong>.tmb-quote--caption</strong> (<code>&lt;figcaption&gt;</code>), smaller than the quoted text. The source, below the author, is an italic text (<code>&lt;cite class="tmb-quote--source"&gt;</code>) or a link (<code>&lt;a class="tmb-quote--source"&gt;</code>).</p>
+
+    <div>
+      <figure class="tmb-quote">
+        <blockquote>
+          <p>Temibox is just awesome. It contains tons of predesigned components and pages starting from login screen to complex dashboard. Perfect choice for your next SaaS application.</p>
+        </blockquote>
+        <figcaption class="tmb-quote--caption">
+          <span class="tmb-quote--author">Sali</span>
+        </figcaption>
+      </figure>
+      <figure class="tmb-quote mt-6">
+        <blockquote>
+          <p>Simplicity is prerequisite for reliability.</p>
+        </blockquote>
+        <figcaption class="tmb-quote--caption">
+          <span class="tmb-quote--author">Edsger W. Dijkstra</span>
+          <cite class="tmb-quote--source">How do we tell truths that might hurt?, 1975</cite>
+        </figcaption>
+      </figure>
+      <figure class="tmb-quote mt-6">
+        <blockquote>
+          <p>I agree. That's a game changer.</p>
+        </blockquote>
+        <figcaption class="tmb-quote--caption">
+          <span class="tmb-quote--author">Serge</span>
+          <a class="tmb-quote--source" href="https://github.com/netprogfr/temibox" target="_blank" rel="noopener">Temibox on GitHub</a>
+        </figcaption>
+      </figure>
+    </div>
+
+  </section>
+  <section>
+    <h2>Soft colors</h2>
+    <p><strong>.tmb-quote--&lt;color&gt;</strong>: a light background and colored quote marks. Colors: primary, secondary, black, blue, fuchsia, gold, green, lime, orange, pink, red, silver, teal, violet, yellow.</p>
+    <div class="grid gap-6 md:grid-cols-2">
+      <figure class="tmb-quote tmb-quote--primary">
+        <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+        <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--primary</span></figcaption>
+      </figure>
+      <figure class="tmb-quote tmb-quote--blue">
+        <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+        <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--blue</span></figcaption>
+      </figure>
+      <figure class="tmb-quote tmb-quote--green">
+        <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+        <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--green</span></figcaption>
+      </figure>
+      <figure class="tmb-quote tmb-quote--gold">
+        <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+        <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--gold</span></figcaption>
+      </figure>
+      <figure class="tmb-quote tmb-quote--pink">
+        <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+        <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--pink</span></figcaption>
+      </figure>
+      <figure class="tmb-quote tmb-quote--silver">
+        <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+        <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--silver</span></figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<h2>Other colors</h2>
+<div class="grid gap-4 md:grid-cols-3">
+  <figure class="tmb-quote tmb-quote--secondary">
+    <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+    <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--secondary</span></figcaption>
+  </figure>
+  <figure class="tmb-quote tmb-quote--black">
+    <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+    <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--black</span></figcaption>
+  </figure>
+  <figure class="tmb-quote tmb-quote--red">
+    <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+    <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--red</span></figcaption>
+  </figure>
+  <figure class="tmb-quote tmb-quote--orange">
+    <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+    <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--orange</span></figcaption>
+  </figure>
+  <figure class="tmb-quote tmb-quote--yellow">
+    <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+    <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--yellow</span></figcaption>
+  </figure>
+  <figure class="tmb-quote tmb-quote--lime">
+    <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+    <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--lime</span></figcaption>
+  </figure>
+  <figure class="tmb-quote tmb-quote--teal">
+    <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+    <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--teal</span></figcaption>
+  </figure>
+  <figure class="tmb-quote tmb-quote--violet">
+    <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+    <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--violet</span></figcaption>
+  </figure>
+  <figure class="tmb-quote tmb-quote--fuchsia">
+    <blockquote><p>Simplicity is prerequisite for reliability.</p></blockquote>
+    <figcaption class="tmb-quote--caption"><span class="tmb-quote--author">.tmb-quote--fuchsia</span></figcaption>
+  </figure>
+</div>
+</main>
+</body>
+</html>

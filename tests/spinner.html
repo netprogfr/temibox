@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spinner · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Spinner</h1>
+
+<div data-component="spinner">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <span class="tmb-spinner" role="status">
+        <span class="sr-only">Loading...</span>
+      </span>
+    </section>
+
+    <h2>Default</h2>
+
+    <div class="flex flex-wrap items-center gap-6 my-6">
+      <span class="tmb-spinner" role="status">
+        <span class="sr-only">Loading...</span>
+      </span>
+    </div>
+
+    <h2>Sizes</h2>
+
+    <div class="flex flex-wrap items-center gap-6 my-6">
+      <span class="tmb-spinner tmb-spinner--sm" role="status"><span class="sr-only">Loading...</span></span>
+      <span class="tmb-spinner" role="status"><span class="sr-only">Loading...</span></span>
+      <span class="tmb-spinner tmb-spinner--lg" role="status"><span class="sr-only">Loading...</span></span>
+      <span class="tmb-spinner tmb-spinner--xl" role="status"><span class="sr-only">Loading...</span></span>
+    </div>
+
+    <h2>One color</h2>
+
+    <div class="flex flex-wrap items-center gap-6 my-6">
+      <span class="tmb-spinner tmb-spinner--lg tmb-spinner--primary" role="status"><span class="sr-only">Loading...</span></span>
+      <span class="tmb-spinner tmb-spinner--lg tmb-spinner--info" role="status"><span class="sr-only">Loading...</span></span>
+      <span class="tmb-spinner tmb-spinner--lg tmb-spinner--success" role="status"><span class="sr-only">Loading...</span></span>
+      <span class="tmb-spinner tmb-spinner--lg tmb-spinner--warning" role="status"><span class="sr-only">Loading...</span></span>
+      <span class="tmb-spinner tmb-spinner--lg tmb-spinner--danger" role="status"><span class="sr-only">Loading...</span></span>
+    </div>
+
+    <h2>Dots</h2>
+
+    <div class="flex flex-wrap items-center gap-6 my-6">
+      <span class="tmb-spinner tmb-spinner--lg tmb-spinner--dots" role="status">
+        <i></i><i></i>
+        <span class="sr-only">Loading...</span>
+      </span>
+    </div>
+
+    <h2>In a text</h2>
+
+    <p class="flex items-center gap-2" role="status">
+      <span class="tmb-spinner tmb-spinner--sm" aria-hidden="true"></span>
+      Saving your changes...
+    </p>
+
+  </section>
+</div>
+</main>
+</body>
+</html>

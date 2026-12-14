@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Code</h1>
+
+<!-- Code Component ./contents/code.html -->
+
+<div data-component="code">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <span class="tmbi">Test</span>
+    </section>
+
+    <div class="tmb-code">
+      <div class="tmb-header">
+        <span>CSS</span>
+        <button type="button" class="tmbi-copy" data-copy>
+          <span data-copy-label>Copy</span>
+        </button>
+      </div>
+      <div class="tmb-body">
+        <pre><code class="language-css">body {
+  color: yellow;
+}</code></pre>
+      </div>
+    </div>
+
+    <div class="tmb-code mt-6">
+      <div class="tmb-header">
+        <span>HTML</span>
+        <button type="button" class="tmbi-copy" data-copy>
+          <span data-copy-label>Copy</span>
+        </button>
+      </div>
+      <div class="tmb-body">
+        <pre><code class="language-html">&lt;span class="tmbi"&gt;Test&lt;/span&gt;</code></pre>
+      </div>
+    </div>
+
+  <h2>Copy any text</h2>
+
+  <div data-component="button">
+<p class="flex flex-wrap items-center gap-2">
+  <code id="copy-install">composer require netprogfr/temibox</code>
+  <button type="button" class="tmb-btn--ghost tmb-btn-sm tmbi-copy" data-copy="#copy-install">
+    <span data-copy-label>Copy</span>
+  </button>
+</p>
+  </div>
+
+  <div class="tmb-code mt-4">
+    <div class="tmb-header">
+      <span>HTML</span>
+      <button type="button" class="tmbi-copy" data-copy>
+        <span data-copy-label>Copy</span>
+      </button>
+    </div>
+    <div class="tmb-body">
+      <pre><code class="language-html">&lt;p class="flex flex-wrap items-center gap-2"&gt;
+  &lt;code id="copy-install"&gt;composer require netprogfr/temibox&lt;/code&gt;
+  &lt;button type="button" class="tmb-btn--ghost tmb-btn-sm tmbi-copy" data-copy="#copy-install"&gt;
+    &lt;span data-copy-label&gt;Copy&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/p&gt;</code></pre>
+    </div>
+  </div>
+
+</section>
+</div>
+</main>
+</body>
+</html>

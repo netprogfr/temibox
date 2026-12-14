@@ -1,0 +1,155 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Sidebar */
+/* ============================================================================== */
+
+/*
+ * Side menu: groups of links in cards (as the menu of this documentation),
+ * icons, current page highlighted. CSS only.
+ *
+ * <nav class="tmb-sidebar" aria-label="Documentation">
+ *   <div class="tmb-sidebar--group">
+ *     <h2 class="tmb-sidebar--title">Getting started</h2>
+ *     <ul>
+ *       <li><a href="/install" class="tmbi-download" aria-current="page">Installation</a></li>
+ *       <li><a href="/config" class="tmbi-settings">Configuration</a></li>
+ *     </ul>
+ *   </div>
+ *   ...
+ * </nav>
+ *
+ * Accordion: each group is a <details> (open by default with "open"), its
+ * title a <summary>. The visitor closes and opens the groups.
+ *
+ *   <details class="tmb-sidebar--group" open>
+ *     <summary class="tmb-sidebar--title">Getting started</summary>
+ *     <ul>...</ul>
+ *   </details>
+ *
+ * - Icons: any tmbi-* class on the links (+ icons.min.css); optional.
+ * - Lower levels: a <ul> in a <li>, indented. An item without link:
+ *   <span class="tmb-sidebar--text">. A label above the groups:
+ *   <h2 class="tmb-sidebar--label">.
+ * - .tmb-sidebar--compact: one card for all the groups, separated by a line.
+ * - .tmb-sidebar--sticky: stays at the top of the window while the page
+ *   scrolls (from lg), with its own scrollbar (at most 2/3 of the window).
+ */
+
+.tmb-sidebar {
+  --tmb-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z'/%3E%3C/svg%3E");
+
+  @apply flex flex-col gap-4;
+
+  & ul {
+    @apply block m-0 p-0 list-none;
+  }
+
+  & li {
+    @apply m-0 p-0 border-b border-silver-300 dark:border-silver-700 last:border-b-0;
+
+    &::before { content: none; }
+  }
+
+  & a {
+    @apply flex items-center gap-2 px-1 py-1.5 rounded-sm no-underline
+      text-silver-900 dark:text-silver-100
+      hover:bg-primary-50 dark:hover:bg-primary-900/60
+      focus-visible:outline-2 focus-visible:outline-primary-500;
+
+    &::before { @apply m-0 shrink-0 text-lg leading-none text-silver-600; }
+    &:where([data-theme=dark], [data-theme=dark] *)::before { @apply text-silver-400; }
+
+    /* Current page. */
+    &[aria-current="page"] {
+      @apply font-bold text-primary-800 bg-primary-50 dark:text-primary-200 dark:bg-primary-900/60;
+
+      &::before { @apply text-primary-700; }
+      &:where([data-theme=dark], [data-theme=dark] *)::before { @apply text-primary-300; }
+    }
+  }
+}
+
+/* Label of the whole menu (optional, above the groups). */
+.tmb-sidebar--label {
+  @apply m-0 text-sm font-semibold uppercase tracking-wide text-silver-600 dark:text-silver-400;
+  font-family: inherit;
+}
+
+/* Item without link (e.g. a parent without page). */
+.tmb-sidebar--text {
+  @apply block px-1 py-1.5 font-semibold text-silver-700 dark:text-silver-300;
+}
+
+/* Lower levels: indented, a line on the start side. */
+.tmb-sidebar li ul {
+  @apply ms-2 ps-2 border-s border-silver-300 dark:border-silver-700;
+
+  & li:first-child { @apply border-t border-silver-300 dark:border-silver-700; }
+}
+
+/* Group: a card. */
+.tmb-sidebar--group {
+  @apply block p-4 m-0 rounded-lg bg-white dark:bg-silver-900 ring-1 ring-silver-950/10 dark:ring-white/10 shadow-md shadow-black/5;
+}
+
+.tmb-sidebar--title {
+  @apply block m-0 pb-3 font-bold text-xl text-silver-950 dark:text-white;
+  font-family: inherit;
+}
+
+/* Accordion: the title opens and closes the group (also when the accordion
+   styles of the details are loaded). */
+.tmb-sidebar details.tmb-sidebar--group {
+  @apply border-0;
+
+  & > summary.tmb-sidebar--title {
+    @apply flex items-center justify-between gap-3 -m-2 p-2 rounded-md cursor-pointer list-none
+      hover:bg-silver-100 dark:hover:bg-silver-800
+      focus-visible:outline-2 focus-visible:outline-primary-500;
+
+    &::-webkit-details-marker { display: none; }
+
+    &::after {
+      content: "";
+      @apply shrink-0 size-5 bg-current transition-transform duration-200 motion-reduce:transition-none;
+      -webkit-mask: var(--tmb-chevron) center / contain no-repeat;
+      mask: var(--tmb-chevron) center / contain no-repeat;
+    }
+  }
+
+  &[open] > summary.tmb-sidebar--title {
+    @apply mb-1;
+
+    &::after { @apply rotate-180; }
+  }
+}
+
+/* Compact: one card, the groups separated by a line. */
+.tmb-sidebar--compact {
+  @apply gap-0 p-4 rounded-lg bg-white dark:bg-silver-900 ring-1 ring-silver-950/10 dark:ring-white/10 shadow-md shadow-black/5;
+
+  & .tmb-sidebar--group {
+    @apply p-0 py-3 rounded-none bg-transparent ring-0 shadow-none
+      border-t border-silver-200 dark:border-silver-700 first:border-t-0 first:pt-0 last:pb-0;
+  }
+
+  & .tmb-sidebar--title { @apply text-base pb-2; }
+}
+
+/* Sticky (from lg). */
+.tmb-sidebar--sticky {
+  @apply lg:sticky lg:top-4 lg:self-start lg:overflow-y-auto lg:p-1 lg:max-h-[66vh];
+}
+
+@media (forced-colors: active) {
+  .tmb-sidebar a[aria-current="page"] { border-inline-start: 3px solid Highlight; }
+}
+
+}

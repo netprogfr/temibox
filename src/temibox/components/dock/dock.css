@@ -1,0 +1,104 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Dock (bottom menu on mobile) */
+/* ============================================================================== */
+
+/*
+ * A bar fixed at the bottom of the window on small screens (below md), with
+ * 3 to 5 links: icon above a short label. CSS only.
+ *
+ * <nav class="tmb-dock" aria-label="Quick access">
+ *   <ul>
+ *     <li><a href="/" class="tmbi-home" aria-current="page">Home</a></li>
+ *     <li><a href="/search" class="tmbi-search">Search</a></li>
+ *     <li><a href="/account" class="tmbi-user">Account</a></li>
+ *   </ul>
+ * </nav>
+ *
+ * - Icons: any tmbi-* class on the link (+ icons.min.css).
+ * - 5 links max (the next ones are not shown).
+ * - .tmb-dock--always: also on large screens.
+ * - .tmb-dock--static: not fixed (e.g. a preview in a page).
+ * - The page gets a bottom padding, and the "go to top" button moves up,
+ *   so that the dock hides nothing. The bottom safe area of the phones
+ *   (notch, home bar) is respected.
+ */
+
+.tmb-dock {
+  --tmb-dock-height: 4rem;
+
+  @apply fixed inset-x-0 bottom-0 z-40 md:hidden
+    bg-white/95 dark:bg-silver-900/95 backdrop-blur
+    border-t border-silver-200 dark:border-silver-700
+    shadow-[0_-4px_12px_rgb(0_0_0/0.06)];
+  padding-bottom: env(safe-area-inset-bottom);
+
+  & ul {
+    @apply flex items-stretch justify-around m-0 p-0 list-none;
+    height: var(--tmb-dock-height);
+  }
+
+  & li {
+    @apply flex flex-1 m-0 p-0 max-w-32;
+
+    &::before { content: none; }
+    &:nth-child(n + 6) { @apply hidden; }
+  }
+
+  & a {
+    @apply relative flex flex-1 flex-col items-center justify-center gap-0.5 px-1
+      text-xs font-medium no-underline leading-tight
+      text-silver-600 dark:text-silver-300
+      hover:text-primary-700 dark:hover:text-primary-300
+      focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500;
+
+    /* Icon above the label. */
+    &::before { @apply m-0 text-2xl leading-none; }
+
+    /* Current page: primary color, a bar on the top. */
+    &[aria-current="page"] {
+      @apply text-primary-700 dark:text-primary-300 font-semibold;
+
+      &::after {
+        content: "";
+        @apply absolute top-0 inset-x-1/4 h-0.75 rounded-b bg-primary-600;
+      }
+      &:where([data-theme=dark], [data-theme=dark] *)::after { @apply bg-primary-400; }
+    }
+  }
+}
+
+.tmb-dock--always { @apply md:block; }
+
+.tmb-dock--static {
+  @apply static z-auto md:block;
+  padding-bottom: 0;
+}
+
+/* The page and the "go to top" button above the dock (small screens). */
+@media (max-width: 47.999rem) {
+  body:has(.tmb-dock:not(.tmb-dock--static)) {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+
+    & .tmb-gotop { bottom: calc(4rem + env(safe-area-inset-bottom) + 1rem); }
+  }
+}
+
+body:has(.tmb-dock--always:not(.tmb-dock--static)) {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+
+  & .tmb-gotop { bottom: calc(4rem + env(safe-area-inset-bottom) + 1rem); }
+}
+
+@media print {
+  .tmb-dock { display: none; }
+}
+
+}

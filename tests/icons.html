@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icons · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Icons</h1>
+
+<style>
+  /* Icons page only: each icon is a button that opens its code.
+     "button.tmb-icons--item" beats the global styles of the button component. */
+  button.tmb-icons--item,
+  button.tmb-icons--item:focus {
+    display: flex; align-items: center; gap: .5rem; width: 100%; margin: 0;
+    padding: .25rem .5rem; border: 0; border-radius: .375rem;
+    background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  }
+  button.tmb-icons--item:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+  button.tmb-icons--item:focus-visible { outline: 2px solid var(--color-primary-500); outline-offset: -2px; }
+  button.tmb-icons--item > i::before { margin-right: 0; }
+</style>
+
+<section class="tmb-filter" data-component="filter" x-data="filter">
+<div data-component="modal" x-data="{
+    icon: '',
+    open(event) {
+      const item = event.target.closest('[data-icon]');
+      if (!item) return;
+      this.icon = item.dataset.icon;
+      this.$refs.iconModal.showModal();
+      this.$nextTick(() =&gt; this.$refs.iconModal.querySelectorAll('code').forEach((code) =&gt; window.Prism?.highlightElement(code)));
+    },
+  }">
+
+  <div class="tmb-hl--info mb-6">
+    Optional extension of the core: <strong>extensions/icons/icons.min.css</strong> (+ the font, <strong>assets/remixicon.woff2</strong>), the default set: arrows, system and users icons, and the icons of the components (lists, highlights, alerts, callouts, quotes).
+    The other themes are optional, one file each, loaded after it: <strong>extensions/icons/icons-&lt;theme&gt;.min.css</strong> (for example icons-social.min.css). Icons from
+    <a href="https://remixicon.com/" target="_blank" rel="noopener">Remix Icon</a>.
+  </div>
+
+  <div class="flex">
+    <div class="mr-3 tmbi">.tmbi (or .tmbi-arrow)</div>
+    <div class="mr-3 tmbi-home">.tmbi-home</div>
+    <div class="tmbi-warning">.tmbi-warning</div>
+  </div>
+
+  <div class="mt-2">
+    <span class="tmbi tmbi--blue mr-3">.tmbi--blue</span>
+    <span class="tmbi tmbi--green mr-3">.tmbi--green</span>
+    <span class="tmbi tmbi--grey mr-3">.tmbi--grey</span>
+    <span class="tmbi tmbi--orange mr-3">.tmbi--orange</span>
+    <span class="tmbi tmbi--red mr-3">.tmbi--red</span>
+    <span class="tmbi-warning tmbi--red">.tmbi-warning + .tmbi--red</span>
+  </div>
+
+  <div class="tmb-filter--bar mt-8" data-component="input">
+    <div class="tmb-field tmbi-search">
+      <input type="search" data-filter-input placeholder="Filter the icons (arrow, mail, user...)" aria-label="Filter the icons">
+    </div>
+    <p class="tmb-filter--count" data-filter-count data-filter-none="No icon found" data-filter-one="1 icon" data-filter-many="{n} icons"></p>
+  </div>
+  <p class="text-sm text-silver-600 dark:text-silver-400">Click an icon to get its code.</p>
+  <p class="tmb-filter--empty" data-filter-empty>No icon matches this search.</p>
+
+  <div @click="open($event)">
+
+    <div data-filter-group>
+      <h2>Arrows</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons.min.css</strong> (default set)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="arrow"><i class="tmbi-arrow" aria-hidden="true"></i><span>.tmbi-arrow</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="arrow-left"><i class="tmbi-arrow-left" aria-hidden="true"></i><span>.tmbi-arrow-left</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="chevron-up"><i class="tmbi-chevron-up" aria-hidden="true"></i><span>.tmbi-chevron-up</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="chevron-left-double"><i class="tmbi-chevron-left-double" aria-hidden="true"></i><span>.tmbi-chevron-left-double</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="chevron-left"><i class="tmbi-chevron-left" aria-hidden="true"></i><span>.tmbi-chevron-left</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="chevron"><i class="tmbi-chevron" aria-hidden="true"></i><span>.tmbi-chevron</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="chevron-right-double"><i class="tmbi-chevron-right-double" aria-hidden="true"></i><span>.tmbi-chevron-right-double</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="share-box"><i class="tmbi-share-box" aria-hidden="true"></i><span>.tmbi-share-box</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="upload"><i class="tmbi-upload" aria-hidden="true"></i><span>.tmbi-upload</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="download"><i class="tmbi-download" aria-hidden="true"></i><span>.tmbi-download</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="loop"><i class="tmbi-loop" aria-hidden="true"></i><span>.tmbi-loop</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="enter"><i class="tmbi-enter" aria-hidden="true"></i><span>.tmbi-enter</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Brands</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons-brands.min.css</strong> (optional, after icons.min.css). .tmbi-openai is the same as .tmbi-chatgpt, .tmbi-js as .tmbi-javascript.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="apple"><i class="tmbi-apple" aria-hidden="true"></i><span>.tmbi-apple</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="windows"><i class="tmbi-windows" aria-hidden="true"></i><span>.tmbi-windows</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="ubuntu"><i class="tmbi-ubuntu" aria-hidden="true"></i><span>.tmbi-ubuntu</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="wordpress"><i class="tmbi-wordpress" aria-hidden="true"></i><span>.tmbi-wordpress</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="drupal"><i class="tmbi-drupal" aria-hidden="true"></i><span>.tmbi-drupal</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="claude"><i class="tmbi-claude" aria-hidden="true"></i><span>.tmbi-claude</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="gemini"><i class="tmbi-gemini" aria-hidden="true"></i><span>.tmbi-gemini</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="chatgpt"><i class="tmbi-chatgpt" aria-hidden="true"></i><span>.tmbi-chatgpt</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="html"><i class="tmbi-html" aria-hidden="true"></i><span>.tmbi-html</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="css"><i class="tmbi-css" aria-hidden="true"></i><span>.tmbi-css</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="javascript"><i class="tmbi-javascript" aria-hidden="true"></i><span>.tmbi-javascript</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="react"><i class="tmbi-react" aria-hidden="true"></i><span>.tmbi-react</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="word"><i class="tmbi-word" aria-hidden="true"></i><span>.tmbi-word</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="excel"><i class="tmbi-excel" aria-hidden="true"></i><span>.tmbi-excel</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Commerce</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons-commerce.min.css</strong> (optional, after icons.min.css)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="price-tag"><i class="tmbi-price-tag" aria-hidden="true"></i><span>.tmbi-price-tag</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="shopping-cart"><i class="tmbi-shopping-cart" aria-hidden="true"></i><span>.tmbi-shopping-cart</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="visa"><i class="tmbi-visa" aria-hidden="true"></i><span>.tmbi-visa</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="mastercard"><i class="tmbi-mastercard" aria-hidden="true"></i><span>.tmbi-mastercard</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="paypal"><i class="tmbi-paypal" aria-hidden="true"></i><span>.tmbi-paypal</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="truck"><i class="tmbi-truck" aria-hidden="true"></i><span>.tmbi-truck</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="gift"><i class="tmbi-gift" aria-hidden="true"></i><span>.tmbi-gift</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Communication</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons-communication.min.css</strong> (optional, after icons.min.css)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="global"><i class="tmbi-global" aria-hidden="true"></i><span>.tmbi-global</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="mail"><i class="tmbi-mail" aria-hidden="true"></i><span>.tmbi-mail</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="mail-unread"><i class="tmbi-mail-unread" aria-hidden="true"></i><span>.tmbi-mail-unread</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="attachment"><i class="tmbi-attachment" aria-hidden="true"></i><span>.tmbi-attachment</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="notification"><i class="tmbi-notification" aria-hidden="true"></i><span>.tmbi-notification</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="phone"><i class="tmbi-phone" aria-hidden="true"></i><span>.tmbi-phone</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="record-mail"><i class="tmbi-record-mail" aria-hidden="true"></i><span>.tmbi-record-mail</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="megaphone"><i class="tmbi-megaphone" aria-hidden="true"></i><span>.tmbi-megaphone</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="discuss"><i class="tmbi-discuss" aria-hidden="true"></i><span>.tmbi-discuss</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="links"><i class="tmbi-links" aria-hidden="true"></i><span>.tmbi-links</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="speak-ai"><i class="tmbi-speak-ai" aria-hidden="true"></i><span>.tmbi-speak-ai</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Design</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons-design.min.css</strong> (optional, after icons.min.css)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="list-check"><i class="tmbi-list-check" aria-hidden="true"></i><span>.tmbi-list-check</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="grid"><i class="tmbi-grid" aria-hidden="true"></i><span>.tmbi-grid</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="device"><i class="tmbi-device" aria-hidden="true"></i><span>.tmbi-device</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="smartphone"><i class="tmbi-smartphone" aria-hidden="true"></i><span>.tmbi-smartphone</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="tablet"><i class="tmbi-tablet" aria-hidden="true"></i><span>.tmbi-tablet</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="macbook"><i class="tmbi-macbook" aria-hidden="true"></i><span>.tmbi-macbook</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="mac"><i class="tmbi-mac" aria-hidden="true"></i><span>.tmbi-mac</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="computer"><i class="tmbi-computer" aria-hidden="true"></i><span>.tmbi-computer</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="tv"><i class="tmbi-tv" aria-hidden="true"></i><span>.tmbi-tv</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="palette"><i class="tmbi-palette" aria-hidden="true"></i><span>.tmbi-palette</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="pencil-ruler"><i class="tmbi-pencil-ruler" aria-hidden="true"></i><span>.tmbi-pencil-ruler</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="layout"><i class="tmbi-layout" aria-hidden="true"></i><span>.tmbi-layout</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="layout-masonry"><i class="tmbi-layout-masonry" aria-hidden="true"></i><span>.tmbi-layout-masonry</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="dashboard-horizontal"><i class="tmbi-dashboard-horizontal" aria-hidden="true"></i><span>.tmbi-dashboard-horizontal</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Editor</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons-editor.min.css</strong> (optional, after icons.min.css)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="pencil"><i class="tmbi-pencil" aria-hidden="true"></i><span>.tmbi-pencil</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="draft"><i class="tmbi-draft" aria-hidden="true"></i><span>.tmbi-draft</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="printer"><i class="tmbi-printer" aria-hidden="true"></i><span>.tmbi-printer</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="file-pdf"><i class="tmbi-file-pdf" aria-hidden="true"></i><span>.tmbi-file-pdf</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="file-text"><i class="tmbi-file-text" aria-hidden="true"></i><span>.tmbi-file-text</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="file-copy"><i class="tmbi-file-copy" aria-hidden="true"></i><span>.tmbi-file-copy</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="file-word"><i class="tmbi-file-word" aria-hidden="true"></i><span>.tmbi-file-word</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="file-excel"><i class="tmbi-file-excel" aria-hidden="true"></i><span>.tmbi-file-excel</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="archive"><i class="tmbi-archive" aria-hidden="true"></i><span>.tmbi-archive</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="slideshow"><i class="tmbi-slideshow" aria-hidden="true"></i><span>.tmbi-slideshow</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="clipboard"><i class="tmbi-clipboard" aria-hidden="true"></i><span>.tmbi-clipboard</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="double-quotes-l"><i class="tmbi-double-quotes-l" aria-hidden="true"></i><span>.tmbi-double-quotes-l</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="double-quotes-r"><i class="tmbi-double-quotes-r" aria-hidden="true"></i><span>.tmbi-double-quotes-r</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="calculator"><i class="tmbi-calculator" aria-hidden="true"></i><span>.tmbi-calculator</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="pie-chart"><i class="tmbi-pie-chart" aria-hidden="true"></i><span>.tmbi-pie-chart</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="book"><i class="tmbi-book" aria-hidden="true"></i><span>.tmbi-book</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="book-shelf"><i class="tmbi-book-shelf" aria-hidden="true"></i><span>.tmbi-book-shelf</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="quill-pen"><i class="tmbi-quill-pen" aria-hidden="true"></i><span>.tmbi-quill-pen</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="quill-pen-ai"><i class="tmbi-quill-pen-ai" aria-hidden="true"></i><span>.tmbi-quill-pen-ai</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Media</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons-media.min.css</strong> (optional, after icons.min.css)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="image"><i class="tmbi-image" aria-hidden="true"></i><span>.tmbi-image</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="multi-image"><i class="tmbi-multi-image" aria-hidden="true"></i><span>.tmbi-multi-image</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="image-ai"><i class="tmbi-image-ai" aria-hidden="true"></i><span>.tmbi-image-ai</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="video-on"><i class="tmbi-video-on" aria-hidden="true"></i><span>.tmbi-video-on</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="video-on-ai"><i class="tmbi-video-on-ai" aria-hidden="true"></i><span>.tmbi-video-on-ai</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="music"><i class="tmbi-music" aria-hidden="true"></i><span>.tmbi-music</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="music-ai"><i class="tmbi-music-ai" aria-hidden="true"></i><span>.tmbi-music-ai</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Social</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons-social.min.css</strong> (optional, after icons.min.css)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="facebook-circle"><i class="tmbi-facebook-circle" aria-hidden="true"></i><span>.tmbi-facebook-circle</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="twitter-x"><i class="tmbi-twitter-x" aria-hidden="true"></i><span>.tmbi-twitter-x</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="instagram"><i class="tmbi-instagram" aria-hidden="true"></i><span>.tmbi-instagram</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="linkedin-box"><i class="tmbi-linkedin-box" aria-hidden="true"></i><span>.tmbi-linkedin-box</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="tiktok"><i class="tmbi-tiktok" aria-hidden="true"></i><span>.tmbi-tiktok</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="youtube"><i class="tmbi-youtube" aria-hidden="true"></i><span>.tmbi-youtube</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="spotify"><i class="tmbi-spotify" aria-hidden="true"></i><span>.tmbi-spotify</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="whatsapp"><i class="tmbi-whatsapp" aria-hidden="true"></i><span>.tmbi-whatsapp</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="discord"><i class="tmbi-discord" aria-hidden="true"></i><span>.tmbi-discord</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="github"><i class="tmbi-github" aria-hidden="true"></i><span>.tmbi-github</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="gitlab"><i class="tmbi-gitlab" aria-hidden="true"></i><span>.tmbi-gitlab</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>System</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons.min.css</strong> (default set)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="home"><i class="tmbi-home" aria-hidden="true"></i><span>.tmbi-home</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="dashboard"><i class="tmbi-dashboard" aria-hidden="true"></i><span>.tmbi-dashboard</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="info"><i class="tmbi-info" aria-hidden="true"></i><span>.tmbi-info</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="check"><i class="tmbi-check" aria-hidden="true"></i><span>.tmbi-check</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="warning"><i class="tmbi-warning" aria-hidden="true"></i><span>.tmbi-warning</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="bug"><i class="tmbi-bug" aria-hidden="true"></i><span>.tmbi-bug</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="emotion-unhappy"><i class="tmbi-emotion-unhappy" aria-hidden="true"></i><span>.tmbi-emotion-unhappy</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="question"><i class="tmbi-question" aria-hidden="true"></i><span>.tmbi-question</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="lightbulb"><i class="tmbi-lightbulb" aria-hidden="true"></i><span>.tmbi-lightbulb</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="add-circle"><i class="tmbi-add-circle" aria-hidden="true"></i><span>.tmbi-add-circle</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="copy"><i class="tmbi-copy" aria-hidden="true"></i><span>.tmbi-copy</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="close-circle"><i class="tmbi-close-circle" aria-hidden="true"></i><span>.tmbi-close-circle</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="delete-bin"><i class="tmbi-delete-bin" aria-hidden="true"></i><span>.tmbi-delete-bin</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="lock"><i class="tmbi-lock" aria-hidden="true"></i><span>.tmbi-lock</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="key"><i class="tmbi-key" aria-hidden="true"></i><span>.tmbi-key</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="lifebuoy"><i class="tmbi-lifebuoy" aria-hidden="true"></i><span>.tmbi-lifebuoy</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="drag"><i class="tmbi-drag" aria-hidden="true"></i><span>.tmbi-drag</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="bookmark-empty"><i class="tmbi-bookmark-empty" aria-hidden="true"></i><span>.tmbi-bookmark-empty</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="bookmark"><i class="tmbi-bookmark" aria-hidden="true"></i><span>.tmbi-bookmark</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="bookmark-star"><i class="tmbi-bookmark-star" aria-hidden="true"></i><span>.tmbi-bookmark-star</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="bookmark-remove"><i class="tmbi-bookmark-remove" aria-hidden="true"></i><span>.tmbi-bookmark-remove</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="star-empty"><i class="tmbi-star-empty" aria-hidden="true"></i><span>.tmbi-star-empty</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="star-half"><i class="tmbi-star-half" aria-hidden="true"></i><span>.tmbi-star-half</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="star"><i class="tmbi-star" aria-hidden="true"></i><span>.tmbi-star</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="eye"><i class="tmbi-eye" aria-hidden="true"></i><span>.tmbi-eye</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="eye-off"><i class="tmbi-eye-off" aria-hidden="true"></i><span>.tmbi-eye-off</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="search"><i class="tmbi-search" aria-hidden="true"></i><span>.tmbi-search</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="align-justify"><i class="tmbi-align-justify" aria-hidden="true"></i><span>.tmbi-align-justify</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="sun"><i class="tmbi-sun" aria-hidden="true"></i><span>.tmbi-sun</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="moon"><i class="tmbi-moon" aria-hidden="true"></i><span>.tmbi-moon</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Technical</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons-technical.min.css</strong> (optional, after icons.min.css)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="settings"><i class="tmbi-settings" aria-hidden="true"></i><span>.tmbi-settings</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="tools"><i class="tmbi-tools" aria-hidden="true"></i><span>.tmbi-tools</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="briefcase"><i class="tmbi-briefcase" aria-hidden="true"></i><span>.tmbi-briefcase</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="robot"><i class="tmbi-robot" aria-hidden="true"></i><span>.tmbi-robot</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="ai"><i class="tmbi-ai" aria-hidden="true"></i><span>.tmbi-ai</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="window"><i class="tmbi-window" aria-hidden="true"></i><span>.tmbi-window</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="windows"><i class="tmbi-windows" aria-hidden="true"></i><span>.tmbi-windows</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="apple"><i class="tmbi-apple" aria-hidden="true"></i><span>.tmbi-apple</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="ubuntu"><i class="tmbi-ubuntu" aria-hidden="true"></i><span>.tmbi-ubuntu</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="stack"><i class="tmbi-stack" aria-hidden="true"></i><span>.tmbi-stack</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="save"><i class="tmbi-save" aria-hidden="true"></i><span>.tmbi-save</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="database"><i class="tmbi-database" aria-hidden="true"></i><span>.tmbi-database</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="hard-drive"><i class="tmbi-hard-drive" aria-hidden="true"></i><span>.tmbi-hard-drive</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="sd-card-mini"><i class="tmbi-sd-card-mini" aria-hidden="true"></i><span>.tmbi-sd-card-mini</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="u-disk"><i class="tmbi-u-disk" aria-hidden="true"></i><span>.tmbi-u-disk</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="terminal"><i class="tmbi-terminal" aria-hidden="true"></i><span>.tmbi-terminal</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="code-s-slash"><i class="tmbi-code-s-slash" aria-hidden="true"></i><span>.tmbi-code-s-slash</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="bluetooth"><i class="tmbi-bluetooth" aria-hidden="true"></i><span>.tmbi-bluetooth</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="wifi"><i class="tmbi-wifi" aria-hidden="true"></i><span>.tmbi-wifi</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="battery"><i class="tmbi-battery" aria-hidden="true"></i><span>.tmbi-battery</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="battery-low"><i class="tmbi-battery-low" aria-hidden="true"></i><span>.tmbi-battery-low</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="battery-charge"><i class="tmbi-battery-charge" aria-hidden="true"></i><span>.tmbi-battery-charge</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="braces"><i class="tmbi-braces" aria-hidden="true"></i><span>.tmbi-braces</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="sparkling"><i class="tmbi-sparkling" aria-hidden="true"></i><span>.tmbi-sparkling</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Travel</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons-travel.min.css</strong> (optional, after icons.min.css)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="map-pin"><i class="tmbi-map-pin" aria-hidden="true"></i><span>.tmbi-map-pin</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="road-map"><i class="tmbi-road-map" aria-hidden="true"></i><span>.tmbi-road-map</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="pushpin"><i class="tmbi-pushpin" aria-hidden="true"></i><span>.tmbi-pushpin</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="unpin"><i class="tmbi-unpin" aria-hidden="true"></i><span>.tmbi-unpin</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="stethoscope"><i class="tmbi-stethoscope" aria-hidden="true"></i><span>.tmbi-stethoscope</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="hospital"><i class="tmbi-hospital" aria-hidden="true"></i><span>.tmbi-hospital</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="goblet"><i class="tmbi-goblet" aria-hidden="true"></i><span>.tmbi-goblet</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="cup"><i class="tmbi-cup" aria-hidden="true"></i><span>.tmbi-cup</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="restaurant"><i class="tmbi-restaurant" aria-hidden="true"></i><span>.tmbi-restaurant</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="zzz"><i class="tmbi-zzz" aria-hidden="true"></i><span>.tmbi-zzz</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="store"><i class="tmbi-store" aria-hidden="true"></i><span>.tmbi-store</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="school"><i class="tmbi-school" aria-hidden="true"></i><span>.tmbi-school</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="bank"><i class="tmbi-bank" aria-hidden="true"></i><span>.tmbi-bank</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="scales"><i class="tmbi-scales" aria-hidden="true"></i><span>.tmbi-scales</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="community"><i class="tmbi-community" aria-hidden="true"></i><span>.tmbi-community</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="tent"><i class="tmbi-tent" aria-hidden="true"></i><span>.tmbi-tent</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="earth"><i class="tmbi-earth" aria-hidden="true"></i><span>.tmbi-earth</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="flag"><i class="tmbi-flag" aria-hidden="true"></i><span>.tmbi-flag</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="direction"><i class="tmbi-direction" aria-hidden="true"></i><span>.tmbi-direction</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="suitcase"><i class="tmbi-suitcase" aria-hidden="true"></i><span>.tmbi-suitcase</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="walk"><i class="tmbi-walk" aria-hidden="true"></i><span>.tmbi-walk</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="riding"><i class="tmbi-riding" aria-hidden="true"></i><span>.tmbi-riding</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="car"><i class="tmbi-car" aria-hidden="true"></i><span>.tmbi-car</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="taxi"><i class="tmbi-taxi" aria-hidden="true"></i><span>.tmbi-taxi</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="bus"><i class="tmbi-bus" aria-hidden="true"></i><span>.tmbi-bus</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="train"><i class="tmbi-train" aria-hidden="true"></i><span>.tmbi-train</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="parking"><i class="tmbi-parking" aria-hidden="true"></i><span>.tmbi-parking</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="gas-station"><i class="tmbi-gas-station" aria-hidden="true"></i><span>.tmbi-gas-station</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="charging-pile"><i class="tmbi-charging-pile" aria-hidden="true"></i><span>.tmbi-charging-pile</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="plane"><i class="tmbi-plane" aria-hidden="true"></i><span>.tmbi-plane</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="ship"><i class="tmbi-ship" aria-hidden="true"></i><span>.tmbi-ship</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Time</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons-time.min.css</strong> (optional, after icons.min.css)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="clock"><i class="tmbi-clock" aria-hidden="true"></i><span>.tmbi-clock</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="calendar"><i class="tmbi-calendar" aria-hidden="true"></i><span>.tmbi-calendar</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="calendar-check"><i class="tmbi-calendar-check" aria-hidden="true"></i><span>.tmbi-calendar-check</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="calendar-close"><i class="tmbi-calendar-close" aria-hidden="true"></i><span>.tmbi-calendar-close</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="calendar-schedule"><i class="tmbi-calendar-schedule" aria-hidden="true"></i><span>.tmbi-calendar-schedule</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="birthday"><i class="tmbi-birthday" aria-hidden="true"></i><span>.tmbi-birthday</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Users</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons.min.css</strong> (default set)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="user"><i class="tmbi-user" aria-hidden="true"></i><span>.tmbi-user</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="user-add"><i class="tmbi-user-add" aria-hidden="true"></i><span>.tmbi-user-add</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="user-unfollow"><i class="tmbi-user-unfollow" aria-hidden="true"></i><span>.tmbi-user-unfollow</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="id-card"><i class="tmbi-id-card" aria-hidden="true"></i><span>.tmbi-id-card</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="contacts-book"><i class="tmbi-contacts-book" aria-hidden="true"></i><span>.tmbi-contacts-book</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="team"><i class="tmbi-team" aria-hidden="true"></i><span>.tmbi-team</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="parent"><i class="tmbi-parent" aria-hidden="true"></i><span>.tmbi-parent</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="accessibility"><i class="tmbi-accessibility" aria-hidden="true"></i><span>.tmbi-accessibility</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Weather</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons-weather.min.css</strong> (optional, after icons.min.css)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="cloud"><i class="tmbi-cloud" aria-hidden="true"></i><span>.tmbi-cloud</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="windy"><i class="tmbi-windy" aria-hidden="true"></i><span>.tmbi-windy</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="umbrella"><i class="tmbi-umbrella" aria-hidden="true"></i><span>.tmbi-umbrella</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="flashlight"><i class="tmbi-flashlight" aria-hidden="true"></i><span>.tmbi-flashlight</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="thunderstorms"><i class="tmbi-thunderstorms" aria-hidden="true"></i><span>.tmbi-thunderstorms</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="snowflake"><i class="tmbi-snowflake" aria-hidden="true"></i><span>.tmbi-snowflake</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="sun-cloudy"><i class="tmbi-sun-cloudy" aria-hidden="true"></i><span>.tmbi-sun-cloudy</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="moon-clear"><i class="tmbi-moon-clear" aria-hidden="true"></i><span>.tmbi-moon-clear</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="moon-cloudy"><i class="tmbi-moon-cloudy" aria-hidden="true"></i><span>.tmbi-moon-cloudy</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="cloudy"><i class="tmbi-cloudy" aria-hidden="true"></i><span>.tmbi-cloudy</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="rainy"><i class="tmbi-rainy" aria-hidden="true"></i><span>.tmbi-rainy</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="showers"><i class="tmbi-showers" aria-hidden="true"></i><span>.tmbi-showers</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="drizzle"><i class="tmbi-drizzle" aria-hidden="true"></i><span>.tmbi-drizzle</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="heavy-showers"><i class="tmbi-heavy-showers" aria-hidden="true"></i><span>.tmbi-heavy-showers</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="foggy"><i class="tmbi-foggy" aria-hidden="true"></i><span>.tmbi-foggy</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="mist"><i class="tmbi-mist" aria-hidden="true"></i><span>.tmbi-mist</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="snowy"><i class="tmbi-snowy" aria-hidden="true"></i><span>.tmbi-snowy</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="hail"><i class="tmbi-hail" aria-hidden="true"></i><span>.tmbi-hail</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="drop"><i class="tmbi-drop" aria-hidden="true"></i><span>.tmbi-drop</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="temp-hot"><i class="tmbi-temp-hot" aria-hidden="true"></i><span>.tmbi-temp-hot</span></button>
+      </div>
+    </div>
+
+    <div data-filter-group>
+      <h2>Others</h2>
+      <p class="text-sm text-silver-600 dark:text-silver-400"><strong>icons-others.min.css</strong> (optional, after icons.min.css)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2">
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="heart"><i class="tmbi-heart" aria-hidden="true"></i><span>.tmbi-heart</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="graduation-cap"><i class="tmbi-graduation-cap" aria-hidden="true"></i><span>.tmbi-graduation-cap</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="medal"><i class="tmbi-medal" aria-hidden="true"></i><span>.tmbi-medal</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="puzzle"><i class="tmbi-puzzle" aria-hidden="true"></i><span>.tmbi-puzzle</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="game"><i class="tmbi-game" aria-hidden="true"></i><span>.tmbi-game</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="infinity"><i class="tmbi-infinity" aria-hidden="true"></i><span>.tmbi-infinity</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="plant"><i class="tmbi-plant" aria-hidden="true"></i><span>.tmbi-plant</span></button>
+      </div>
+    </div>
+
+  </div>
+
+  <dialog class="tmb-modal" id="icon-modal" aria-labelledby="icon-modal-title" x-ref="iconModal" data-component="code">
+    <div class="tmb-modal--header">
+      <h2 class="tmb-modal--title" id="icon-modal-title" x-text="'.tmbi-' + icon"></h2>
+      <button type="button" class="tmb-modal--close" data-modal-close aria-label="Close"></button>
+    </div>
+    <div class="tmb-modal--body">
+      <div class="flex items-center gap-6 mb-4">
+        <i class="text-5xl text-primary-700 dark:text-primary-400" :class="'tmbi-' + icon" aria-hidden="true"></i>
+        <span :class="'tmbi-' + icon">Icon before a text</span>
+      </div>
+      <div class="tmb-code mb-4">
+        <div class="tmb-header">
+          <span>Icon alone</span>
+          <button type="button" class="tmbi-copy" data-copy><span data-copy-label>Copy</span></button>
+        </div>
+        <div class="tmb-body">
+
+        </div>
+      </div>
+      <div class="tmb-code">
+        <div class="tmb-header">
+          <span>Before a text</span>
+          <button type="button" class="tmbi-copy" data-copy><span data-copy-label>Copy</span></button>
+        </div>
+        <div class="tmb-body">
+
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+</div>
+</section>
+</main>
+</body>
+</html>

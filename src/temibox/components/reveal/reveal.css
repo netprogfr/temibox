@@ -1,0 +1,46 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Reveal on scroll */
+/* ============================================================================== */
+
+/*
+ * The elements prepared by reveal.ts ([data-reveal-ready]) are hidden until
+ * they enter the window ([data-revealed]). See reveal.ts for the markup.
+ * Off with data-motion="off" and for the visitors who prefer reduced motion
+ * (not prepared by the script; core.css).
+ */
+
+[data-reveal-ready] {
+  --tmb-reveal-distance: 1.5rem;
+}
+
+/* Transition of the reveal only, until its end ([data-reveal-done]): then
+   the transitions of the element itself (hover of a card...). Specificity
+   0,3,0: beats them meanwhile. */
+[data-reveal-ready][data-revealed]:not([data-reveal-done]) {
+  transition: opacity 600ms ease-out, translate 600ms ease-out, scale 600ms ease-out;
+  transition-delay: var(--tmb-reveal-delay, 0ms);
+}
+
+[data-reveal-ready]:not([data-revealed]) {
+  opacity: 0;
+}
+
+[data-reveal-ready="up"]:not([data-revealed]) { translate: 0 var(--tmb-reveal-distance); }
+[data-reveal-ready="down"]:not([data-revealed]) { translate: 0 calc(-1 * var(--tmb-reveal-distance)); }
+[data-reveal-ready="left"]:not([data-revealed]) { translate: calc(-1 * var(--tmb-reveal-distance)) 0; }
+[data-reveal-ready="right"]:not([data-revealed]) { translate: var(--tmb-reveal-distance) 0; }
+[data-reveal-ready="zoom"]:not([data-revealed]) { scale: 0.92; }
+
+@media print {
+  [data-reveal-ready]:not([data-revealed]) { opacity: 1; translate: none; scale: none; }
+}
+
+}

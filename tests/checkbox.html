@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkbox and radio · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Checkbox and radio</h1>
+
+<div data-component="checkbox">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <label class="tmb-checkbox"><input type="checkbox"> Remember me</label>
+
+      <!-- Group: side by side (+ tmb-checkboxes--vertical: stacked) -->
+      <div class="tmb-checkboxes" role="group" aria-label="Components">
+        <label class="tmb-checkbox"><input type="checkbox" checked> Card</label>
+        <label class="tmb-checkbox"><input type="checkbox" disabled> Disabled</label>
+      </div>
+
+      <div class="tmb-radios" role="radiogroup" aria-label="Answer">
+        <label class="tmb-radio"><input type="radio" name="answer" checked> Yes</label>
+        <label class="tmb-radio"><input type="radio" name="answer"> No</label>
+      </div>
+    </section>
+
+    <p>In the manner of <a href="https://bulma.io/documentation/form/checkbox/" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Bulma</a>: the input inside its label, so that the whole label is clickable. Groups of options side by side (<strong>.tmb-checkboxes</strong>, <strong>.tmb-radios</strong>) or stacked (<strong>--vertical</strong>).</p>
+
+    <h2>Checkbox</h2>
+
+    <div class="grid gap-4">
+      <label class="tmb-checkbox"><input type="checkbox"> Remember me</label>
+
+      <div class="tmb-checkboxes" role="group" aria-label="Components">
+        <label class="tmb-checkbox"><input type="checkbox" checked> Card</label>
+        <label class="tmb-checkbox"><input type="checkbox"> Columns</label>
+        <label class="tmb-checkbox"><input type="checkbox" checked> Grid</label>
+        <label class="tmb-checkbox"><input type="checkbox" disabled> Disabled</label>
+        <label class="tmb-checkbox"><input type="checkbox" checked disabled> Checked and disabled</label>
+      </div>
+
+      <div class="tmb-checkboxes tmb-checkboxes--vertical" role="group" aria-label="Options">
+        <label class="tmb-checkbox"><input type="checkbox" id="checkbox-indeterminate"> Indeterminate (set by JavaScript)</label>
+        <label class="tmb-checkbox"><input type="checkbox"> Stacked (--vertical)</label>
+        <label class="tmb-checkbox"><input type="checkbox"> I agree to the <a href="#">terms and conditions</a></label>
+      </div>
+      <script>document.getElementById('checkbox-indeterminate').indeterminate = true;</script>
+    </div>
+
+    <h2>Radio</h2>
+
+    <div class="grid gap-4">
+      <div class="tmb-radios" role="radiogroup" aria-label="Answer">
+        <label class="tmb-radio"><input type="radio" name="radio-answer" checked> Yes</label>
+        <label class="tmb-radio"><input type="radio" name="radio-answer"> No</label>
+        <label class="tmb-radio"><input type="radio" name="radio-answer"> Maybe</label>
+        <label class="tmb-radio"><input type="radio" name="radio-answer" disabled> Disabled</label>
+      </div>
+
+      <div class="tmb-radios tmb-radios--vertical" role="radiogroup" aria-label="Size">
+        <label class="tmb-radio"><input type="radio" name="radio-size"> Small</label>
+        <label class="tmb-radio"><input type="radio" name="radio-size" checked> Medium</label>
+        <label class="tmb-radio"><input type="radio" name="radio-size"> Large</label>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<h2>Invalid</h2>
+<label class="tmb-checkbox"><input type="checkbox" aria-invalid="true" aria-describedby="terms-error"> I accept the terms</label>
+<p id="terms-error">Accept the terms to continue.</p>
+<div class="tmb-radios" role="radiogroup" aria-label="Invalid answer" aria-invalid="true" aria-describedby="answer-error">
+  <label class="tmb-radio"><input type="radio" name="radio-invalid"> Yes</label>
+  <label class="tmb-radio"><input type="radio" name="radio-invalid"> No</label>
+</div>
+<p id="answer-error">Choose an answer.</p>
+</main>
+</body>
+</html>

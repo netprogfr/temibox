@@ -1,0 +1,173 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Quiz */
+/* ============================================================================== */
+
+/*
+ * Questions written in the page (readable without JavaScript), the right
+ * answers marked with data-correct:
+ *
+ * <form class="tmb-quiz" data-quiz="capitals">
+ *   <fieldset class="tmb-quiz--question">
+ *     <legend>What is the capital of Australia?</legend>
+ *     <label><input type="radio" name="q1"> Sydney</label>
+ *     <label><input type="radio" name="q1" data-correct> Canberra</label>
+ *     <p class="tmb-quiz--explanation">A compromise between Sydney and Melbourne.</p>
+ *   </fieldset>
+ *   <fieldset class="tmb-quiz--question">
+ *     <legend>Which of these are planets?</legend>
+ *     <label><input type="checkbox" name="q2" data-correct> Mars</label>
+ *     <label><input type="checkbox" name="q2"> The Moon</label>
+ *     ...
+ *   </fieldset>
+ * </form>
+ *
+ * - Radio buttons: one answer (true / false: two radios); checkboxes:
+ *   several answers, all the right ones expected.
+ * - The script adds a "Check" button per question, shows the right answers
+ *   and the explanation (optional), then the score and a "Try again"
+ *   button. Labels in en, fr, de, es, it (lang of the page, or
+ *   data-quiz-lang).
+ * - .tmb-quiz--step: one question at a time, with a progress bar.
+ * - Event "tmb-quiz:done" on the form at the end, detail { id, score,
+ *   total, answers }: to save the result (a site, a LMS...).
+ * - The answers are in the page: for self-assessment, not for exams.
+ */
+
+.tmb-quiz {
+  @apply grid gap-6 m-0;
+
+  &[hidden] { display: none; }
+}
+
+.tmb-quiz--question {
+  @apply grid gap-2 m-0 p-4 min-w-0 rounded-lg border border-silver-200 dark:border-silver-700
+    bg-white dark:bg-silver-900;
+
+  & legend {
+    @apply float-left w-full mb-2 p-0 text-base font-semibold text-silver-900 dark:text-silver-100;
+  }
+
+  & label {
+    @apply flex items-start gap-3 m-0 py-2 px-3 rounded-md cursor-pointer
+      ring-1 ring-silver-200 dark:ring-silver-700
+      hover:bg-silver-50 dark:hover:bg-silver-800;
+
+    &:has(input:focus-visible) { @apply outline-2 outline-offset-2 outline-primary-500; }
+    &:has(input:checked) { @apply ring-2 ring-primary-600 dark:ring-primary-400; }
+  }
+
+  & input {
+    @apply shrink-0 size-4 mt-1 m-0 accent-primary-700 dark:accent-primary-400;
+  }
+
+  /* Checked: right and wrong answers. */
+  &.tmb-quiz--checked label {
+    @apply cursor-default hover:bg-transparent dark:hover:bg-transparent;
+  }
+
+  /* Right answers: chosen (solid), missed (dashed); wrong choices. */
+  &.tmb-quiz--checked label.tmb-quiz--right {
+    @apply ring-2 ring-green-600 bg-green-50 dark:ring-green-500 dark:bg-green-950/50;
+  }
+
+  &.tmb-quiz--checked label.tmb-quiz--right:not(:has(input:checked)) {
+    @apply ring-0 bg-transparent dark:bg-transparent outline-2 outline-dashed -outline-offset-2 outline-green-600 dark:outline-green-500;
+  }
+
+  &.tmb-quiz--checked label.tmb-quiz--wrong {
+    @apply ring-2 ring-red-600 bg-red-50 dark:ring-red-500 dark:bg-red-950/50;
+  }
+
+  & label.tmb-quiz--right::after,
+  & label.tmb-quiz--wrong::after {
+    content: "";
+    @apply shrink-0 size-5 ms-auto mt-0.5;
+    -webkit-mask: var(--tmb-quiz-icon) center / contain no-repeat;
+    mask: var(--tmb-quiz-icon) center / contain no-repeat;
+  }
+
+  & label.tmb-quiz--right::after {
+    --tmb-quiz-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 15.17L19.19 5.98L20.61 7.39L10 18L3.64 11.64L5.05 10.22L10 15.17Z'/%3E%3C/svg%3E");
+    @apply bg-green-700;
+  }
+  & label.tmb-quiz--right:where([data-theme=dark], [data-theme=dark] *)::after { @apply bg-green-400; }
+
+  & label.tmb-quiz--wrong::after {
+    --tmb-quiz-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 10.59L16.95 5.64L18.36 7.05L13.41 12L18.36 16.95L16.95 18.36L12 13.41L7.05 18.36L5.64 16.95L10.59 12L5.64 7.05L7.05 5.64L12 10.59Z'/%3E%3C/svg%3E");
+    @apply bg-red-700;
+  }
+  & label.tmb-quiz--wrong:where([data-theme=dark], [data-theme=dark] *)::after { @apply bg-red-400; }
+}
+
+/* The explanation: shown once the question is checked. */
+.tmb-quiz--explanation {
+  @apply m-0 mt-1 p-3 rounded-md text-sm bg-silver-100 dark:bg-silver-800 text-silver-800 dark:text-silver-200;
+
+  /* Formatted text (paragraphs, lists). */
+  & > * { @apply m-0; }
+  & > * + * { @apply mt-2; }
+
+  .tmb-quiz[data-quiz-ready] .tmb-quiz--question:not(.tmb-quiz--checked) & { display: none; }
+}
+
+/* Feedback of a question (right / wrong), read by the screen readers. */
+.tmb-quiz--feedback {
+  @apply m-0 text-sm font-semibold;
+
+  &:empty { display: none; }
+  &.tmb-quiz--right { @apply text-green-800 dark:text-green-300; }
+  &.tmb-quiz--wrong { @apply text-red-800 dark:text-red-300; }
+}
+
+.tmb-quiz--actions {
+  @apply flex flex-wrap items-center gap-3 mt-1;
+}
+
+.tmb-quiz--button {
+  @apply inline-flex items-center gap-2 m-0 py-2 px-4 rounded-md border-0 cursor-pointer
+    text-sm font-medium text-white bg-primary-800 hover:bg-primary-950
+    dark:bg-primary-600 dark:hover:bg-primary-700
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500
+    disabled:opacity-50 disabled:cursor-default;
+
+  &.tmb-quiz--secondary {
+    @apply bg-transparent text-primary-800 ring-1 ring-primary-300 hover:bg-primary-50
+      dark:bg-transparent dark:text-primary-200 dark:ring-primary-700 dark:hover:bg-primary-900/50;
+  }
+}
+
+/* Progress (step mode) and score. */
+.tmb-quiz--progress {
+  @apply grid gap-1 text-sm text-silver-700 dark:text-silver-300;
+
+  & progress {
+    @apply w-full h-2 appearance-none overflow-hidden rounded-full border-0 bg-silver-200 dark:bg-silver-700;
+
+    &::-webkit-progress-bar { @apply bg-silver-200 dark:bg-silver-700; }
+    &::-webkit-progress-value { @apply bg-primary-700 dark:bg-primary-400 transition-[width] duration-300 motion-reduce:transition-none; }
+    &::-moz-progress-bar { @apply bg-primary-700 dark:bg-primary-400; }
+  }
+}
+
+.tmb-quiz--result {
+  @apply grid gap-3 justify-items-start p-4 rounded-lg bg-primary-50 dark:bg-primary-950/50 text-primary-950 dark:text-primary-50;
+
+  &[hidden] { display: none; }
+  &:focus { @apply outline-none; }
+
+  & strong { @apply text-2xl tabular-nums; }
+  & p { @apply m-0; }
+}
+
+/* One question at a time. */
+.tmb-quiz--step[data-quiz-ready] .tmb-quiz--question:not(.tmb-quiz--current) { display: none; }
+
+}

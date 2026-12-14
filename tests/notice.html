@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notice · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Notice</h1>
+
+<div data-component="notice">
+
+    <section class="test-default">
+      <div class="tmb-notice" data-component="notice" data-notice-id="works-2027-preview" role="region" aria-label="Important information">
+        <div class="tmb-notice--body">
+          <p class="tmb-notice--text tmbi-info"><strong>Works:</strong> the library is closed from 2 to 6 March. <a href="/news/works">Read more</a></p>
+          <button type="button" class="tmb-notice--close" title="Hide the message">
+            <span class="sr-only">Hide the message</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  <h2 class="mt-0">Structure</h2>
+
+  <div class="space-y-3 mb-6">
+    <div class="tmb-notice" role="region" aria-label="Important information">
+      <div class="tmb-notice--body">
+        <p class="tmb-notice--text tmbi-info"><strong>Works:</strong> the library is closed from 2 to 6 March. <a href="#">Read more</a></p>
+        <button type="button" class="tmb-notice--close" title="Hide the message">
+          <span class="sr-only">Hide the message</span>
+        </button>
+      </div>
+    </div>
+    <div class="tmb-notice--warning" role="region" aria-label="Important information">
+      <div class="tmb-notice--body">
+        <p class="tmb-notice--text tmbi-warning"><strong>Strike:</strong> the canteen will be closed on Thursday. <a href="#">Read more</a></p>
+        <button type="button" class="tmb-notice--close" title="Hide the message">
+          <span class="sr-only">Hide the message</span>
+        </button>
+      </div>
+    </div>
+    <div class="tmb-notice--alert" role="region" aria-label="Important information">
+      <div class="tmb-notice--body">
+        <p class="tmb-notice--text tmbi-thunderstorms"><strong>Weather alert:</strong> the schools are closed tomorrow. <a href="#">Read more</a></p>
+        <button type="button" class="tmb-notice--close" title="Hide the message">
+          <span class="sr-only">Hide the message</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

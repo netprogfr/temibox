@@ -1,0 +1,98 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Quote */
+/* ============================================================================== */
+
+/*
+ * <figure class="tmb-quote">
+ *   <blockquote>
+ *     <p>Quoted text</p>
+ *   </blockquote>
+ *   <figcaption class="tmb-quote--caption">              (optional)
+ *     <span class="tmb-quote--author">Author</span>
+ *     <cite class="tmb-quote--source">Book, article...</cite>      (optional,
+ *     or <a class="tmb-quote--source" href="...">Source</a>        italic text or link)
+ *   </figcaption>
+ * </figure>
+ *
+ * The author and the source are smaller than the quoted text, on the right,
+ * the source below the author. Soft colors: .tmb-quote--<color> (primary,
+ * secondary, black, blue, fuchsia, gold, green, lime, orange, pink, red,
+ * silver, teal, violet, yellow): light background, colored quote marks. Former markup still supported:
+ * <div class="text-right"><p>Author</p></div> after the blockquote.
+ */
+
+figure.tmb-quote {
+
+  @apply text-lg italic font-semibold 
+  pt-2 pb-4 px-4 
+  text-silver-950 bg-silver-50 dark:bg-silver-900 dark:text-white;
+
+  blockquote {
+
+    &:before, &:after { 
+      @apply text-silver-400 text-4xl; 
+      font-size: 3rem !important;
+    }
+    &:after { @apply flex justify-end;}
+  }
+
+  /* Author (and former markup: div.text-right > p). */
+  & > figcaption,
+  & > div {
+    @apply text-base;
+  }
+
+  & > div p { @apply m-0; }
+}
+
+/* Caption: author, then source below; on the right. */
+.tmb-quote--caption {
+  @apply flex flex-col items-end gap-0.5 text-right not-italic;
+}
+
+.tmb-quote--author {
+  @apply font-semibold;
+}
+
+/* Source: italic text (<cite>) or link, smaller than the author. */
+.tmb-quote--source {
+  @apply text-sm font-normal text-silver-600 dark:text-silver-300;
+}
+
+cite.tmb-quote--source { @apply italic; }
+
+a.tmb-quote--source {
+  @apply not-italic underline underline-offset-2
+    text-primary-700 dark:text-primary-300 hover:text-primary-900 dark:hover:text-primary-100;
+}
+
+/* Soft colors: background and quote marks. */
+figure.tmb-quote:is(.tmb-quote--primary, .tmb-quote--secondary, .tmb-quote--black, .tmb-quote--silver, .tmb-quote--blue, .tmb-quote--fuchsia, .tmb-quote--gold, .tmb-quote--green, .tmb-quote--lime, .tmb-quote--orange, .tmb-quote--pink, .tmb-quote--red, .tmb-quote--teal, .tmb-quote--violet, .tmb-quote--yellow) {
+  @apply ring-1 ring-black/5 dark:ring-white/10;
+}
+
+figure.tmb-quote--primary { @apply bg-primary-50 dark:bg-primary-950/40; blockquote:before, blockquote:after { @apply text-primary-400; } }
+figure.tmb-quote--secondary { @apply bg-secondary-100 dark:bg-secondary-900/40; blockquote:before, blockquote:after { @apply text-secondary-400; } }
+figure.tmb-quote--black { @apply bg-black-100 dark:bg-black-900/40; blockquote:before, blockquote:after { @apply text-black-500; } }
+figure.tmb-quote--blue { @apply bg-blue-50 dark:bg-blue-950/40; blockquote:before, blockquote:after { @apply text-blue-400; } }
+figure.tmb-quote--fuchsia { @apply bg-fuchsia-50 dark:bg-fuchsia-950/40; blockquote:before, blockquote:after { @apply text-fuchsia-400; } }
+figure.tmb-quote--gold { @apply bg-gold-50 dark:bg-gold-950/40; blockquote:before, blockquote:after { @apply text-gold-400; } }
+figure.tmb-quote--green { @apply bg-green-50 dark:bg-green-950/40; blockquote:before, blockquote:after { @apply text-green-400; } }
+figure.tmb-quote--lime { @apply bg-lime-50 dark:bg-lime-950/40; blockquote:before, blockquote:after { @apply text-lime-400; } }
+figure.tmb-quote--orange { @apply bg-orange-50 dark:bg-orange-950/40; blockquote:before, blockquote:after { @apply text-orange-400; } }
+figure.tmb-quote--pink { @apply bg-pink-50 dark:bg-pink-950/40; blockquote:before, blockquote:after { @apply text-pink-400; } }
+figure.tmb-quote--red { @apply bg-red-50 dark:bg-red-950/40; blockquote:before, blockquote:after { @apply text-red-400; } }
+figure.tmb-quote--silver { @apply bg-silver-100 dark:bg-silver-800/40; blockquote:before, blockquote:after { @apply text-silver-400; } }
+figure.tmb-quote--teal { @apply bg-teal-50 dark:bg-teal-950/40; blockquote:before, blockquote:after { @apply text-teal-400; } }
+figure.tmb-quote--violet { @apply bg-violet-50 dark:bg-violet-950/40; blockquote:before, blockquote:after { @apply text-violet-400; } }
+figure.tmb-quote--yellow { @apply bg-yellow-50 dark:bg-yellow-950/40; blockquote:before, blockquote:after { @apply text-yellow-400; } }
+
+}

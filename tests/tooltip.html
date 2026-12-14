@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tooltip · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Tooltip</h1>
+
+<div data-component="tooltip">
+<div data-component="button" hidden></div>
+
+    <section class="test-default">
+      <!-- Position: tmb-tooltip--bottom, --left, --right (default: top) -->
+      <span class="tmb-tooltip" data-component="tooltip">
+        <button type="button" aria-describedby="tip-1-preview">Export</button>
+        <span class="tmb-tooltip--content" role="tooltip" id="tip-1-preview">CSV file of the results, 2 MB.</span>
+      </span>
+
+      <!-- Information button -->
+      <span class="tmb-tooltip" data-component="tooltip">
+        <button type="button" class="tmb-tooltip--icon tmbi-info" aria-describedby="tip-2-preview">
+          <span class="sr-only">Information</span>
+        </button>
+        <span class="tmb-tooltip--content" role="tooltip" id="tip-2-preview">It is written on your last invoice.</span>
+      </span>
+    </section>
+
+  <h2>On a button</h2>
+
+  <p class="flex flex-wrap gap-4 py-12">
+    <span class="tmb-tooltip">
+      <button type="button" aria-describedby="tip-ex-1">Export</button>
+      <span class="tmb-tooltip--content" role="tooltip" id="tip-ex-1">CSV file of the results, 2 MB.</span>
+    </span>
+    <span class="tmb-tooltip tmb-tooltip--bottom">
+      <a href="#" aria-describedby="tip-ex-2">Link with a tooltip</a>
+      <span class="tmb-tooltip--content" role="tooltip" id="tip-ex-2">Opens the archives of 2025.</span>
+    </span>
+  </p>
+
+  <h2>Information button</h2>
+
+  <p class="py-6">
+    Reference number
+    <span class="tmb-tooltip">
+      <button type="button" class="tmb-tooltip--icon tmbi-info" aria-describedby="tip-ex-3"><span class="sr-only">Information</span></button>
+      <span class="tmb-tooltip--content" role="tooltip" id="tip-ex-3">It is written at the top right of your last invoice.</span>
+    </span>
+  </p>
+
+  <h2>Positions</h2>
+
+  <p class="flex flex-wrap items-center justify-center gap-x-32 gap-y-16 py-16">
+    <span class="tmb-tooltip">
+      <button type="button" class="tmb-btn--ghost" aria-describedby="tip-top">Top</button>
+      <span class="tmb-tooltip--content" role="tooltip" id="tip-top">Top (default)</span>
+    </span>
+    <span class="tmb-tooltip tmb-tooltip--bottom">
+      <button type="button" class="tmb-btn--ghost" aria-describedby="tip-bottom">Bottom</button>
+      <span class="tmb-tooltip--content" role="tooltip" id="tip-bottom">tmb-tooltip--bottom</span>
+    </span>
+    <span class="tmb-tooltip tmb-tooltip--left">
+      <button type="button" class="tmb-btn--ghost" aria-describedby="tip-left">Left</button>
+      <span class="tmb-tooltip--content" role="tooltip" id="tip-left">tmb-tooltip--left</span>
+    </span>
+    <span class="tmb-tooltip tmb-tooltip--right">
+      <button type="button" class="tmb-btn--ghost" aria-describedby="tip-right">Right</button>
+      <span class="tmb-tooltip--content" role="tooltip" id="tip-right">tmb-tooltip--right</span>
+    </span>
+  </p>
+
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language switcher · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Language switcher</h1>
+
+<div data-component="lang">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <nav class="tmb-lang" aria-label="Language">
+        <ul>
+          <li><a href="#" hreflang="en" lang="en" aria-current="true">English</a></li>
+          <li><a href="#" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="#" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="#" hreflang="es" lang="es">Español</a></li>
+          <li><a href="#" hreflang="it" lang="it">Italiano</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <h2>One line</h2>
+
+    <div class="my-6">
+      <nav class="tmb-lang" aria-label="Language">
+        <ul>
+          <li><a href="#" hreflang="en" lang="en" aria-current="true">English</a></li>
+          <li><a href="#" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="#" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="#" hreflang="es" lang="es">Español</a></li>
+          <li><a href="#" hreflang="it" lang="it">Italiano</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <h2>Codes</h2>
+
+    <div class="my-6">
+      <nav class="tmb-lang tmb-lang--codes" aria-label="Language">
+        <ul>
+          <li><a href="#" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a></li>
+          <li><a href="#" hreflang="fr" lang="fr"><abbr title="Français">FR</abbr></a></li>
+          <li><a href="#" hreflang="de" lang="de"><abbr title="Deutsch">DE</abbr></a></li>
+          <li><a href="#" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a></li>
+          <li><a href="#" hreflang="it" lang="it"><abbr title="Italiano">IT</abbr></a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <h2>Dropdown</h2>
+
+    <div class="my-6 flex justify-end min-h-64">
+      <nav class="tmb-lang tmb-lang--dropdown" aria-label="Language">
+        <details>
+          <summary><span class="sr-only">Language: </span>English</summary>
+          <ul>
+            <li><a href="#" hreflang="en" lang="en" aria-current="true">English</a></li>
+            <li><a href="#" hreflang="fr" lang="fr">Français</a></li>
+            <li><a href="#" hreflang="de" lang="de">Deutsch</a></li>
+            <li><a href="#" hreflang="es" lang="es">Español</a></li>
+            <li><a href="#" hreflang="it" lang="it">Italiano</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+
+  </section>
+</div>
+
+<h2>At the start of a header: the list opens to the end</h2>
+<nav class="tmb-lang tmb-lang--dropdown tmb-lang--start" aria-label="Language, start side" data-component="lang">
+  <details>
+    <summary><span class="sr-only">Language: </span>English</summary>
+    <ul>
+      <li><a href="#" hreflang="en" lang="en" aria-current="true">English</a></li>
+      <li><a href="#" hreflang="fr" lang="fr">Français</a></li>
+    </ul>
+  </details>
+</nav>
+</main>
+</body>
+</html>

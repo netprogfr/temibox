@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avatar · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Avatar</h1>
+
+<div data-component="avatar">
+
+    <section class="test-default">
+      <div class="flex flex-wrap items-center gap-6">
+        <figure class="tmb-avatar w-16 my-0">
+          <img src="img/avatar.svg" alt="Jane Doe">
+        </figure>
+        <figure class="tmb-avatar my-0">
+          <img src="img/avatar.svg" alt="">
+          <figcaption class="tmb-avatar--name">Jane Doe</figcaption>
+        </figure>
+        <figure class="tmb-avatar w-16 my-0">
+          <span class="tmb-avatar--initials" role="img" aria-label="Jane Doe">JD</span>
+        </figure>
+        <div class="tmb-avatar-group my-0">
+          <figure class="tmb-avatar"><img src="img/avatar.svg" alt="Jane Doe"></figure>
+          <figure class="tmb-avatar"><span class="tmb-avatar--initials" role="img" aria-label="John Doe">JD</span></figure>
+          <figure class="tmb-avatar"><span class="tmb-avatar--initials" role="img" aria-label="3 more people">+3</span></figure>
+        </div>
+      </div>
+    </section>
+
+  <h2>Sizes</h2>
+
+  <div class="flex flex-wrap items-end gap-6">
+    <figure class="tmb-avatar w-12 my-0">
+      <img src="img/avatar.svg" alt="Jane Doe">
+    </figure>
+    <figure class="tmb-avatar w-16 my-0">
+      <img src="img/avatar.svg" alt="Jane Doe">
+    </figure>
+    <figure class="tmb-avatar my-0">
+      <img src="img/avatar.svg" alt="Jane Doe">
+    </figure>
+    <figure class="tmb-avatar w-48 my-0">
+      <img src="img/card.svg" alt="Mountain landscape (illustration)">
+    </figure>
+  </div>
+
+  <h2>With the name</h2>
+
+  <div class="flex flex-wrap items-start gap-6">
+    <figure class="tmb-avatar my-0">
+      <img src="img/avatar.svg" alt="">
+      <figcaption class="tmb-avatar--name">Jane Doe</figcaption>
+    </figure>
+    <figure class="tmb-avatar my-0">
+      <span class="tmb-avatar--initials" aria-hidden="true">JD</span>
+      <figcaption class="tmb-avatar--name">John Doe</figcaption>
+    </figure>
+  </div>
+
+  <h2>Initials</h2>
+
+  <div class="flex flex-wrap items-end gap-6">
+    <figure class="tmb-avatar w-12 my-0">
+      <span class="tmb-avatar--initials" role="img" aria-label="Jane Doe">JD</span>
+    </figure>
+    <figure class="tmb-avatar w-16 my-0">
+      <span class="tmb-avatar--initials" role="img" aria-label="Jane Doe">JD</span>
+    </figure>
+    <figure class="tmb-avatar my-0">
+      <span class="tmb-avatar--initials" role="img" aria-label="Jane Doe">JD</span>
+    </figure>
+  </div>
+
+  <h2>Group</h2>
+
+  <div class="tmb-avatar-group">
+    <figure class="tmb-avatar"><img src="img/avatar.svg" alt="Jane Doe"></figure>
+    <figure class="tmb-avatar"><span class="tmb-avatar--initials" role="img" aria-label="John Doe">JD</span></figure>
+    <figure class="tmb-avatar"><img src="img/avatar.svg" alt="Alex Martin"></figure>
+    <figure class="tmb-avatar"><span class="tmb-avatar--initials" role="img" aria-label="3 more people">+3</span></figure>
+  </div>
+
+  <div class="tmb-avatar-group">
+    <figure class="tmb-avatar w-16"><img src="img/avatar.svg" alt="Jane Doe"></figure>
+    <figure class="tmb-avatar w-16"><span class="tmb-avatar--initials" role="img" aria-label="John Doe">JD</span></figure>
+    <figure class="tmb-avatar w-16"><img src="img/avatar.svg" alt="Alex Martin"></figure>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

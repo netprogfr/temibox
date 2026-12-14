@@ -1,0 +1,110 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Weather */
+/* ============================================================================== */
+
+/*
+ * Current weather and forecast of a place, from the free API Open-Meteo
+ * (open-meteo.com: no key; free for non-commercial use; the browser of the
+ * visitor calls it). The script fills an empty element, in a box or a block:
+ *
+ * <div class="tmb-box">
+ *   <div class="tmb-weather" data-weather-city="Lyon"></div>
+ * </div>
+ *
+ * - The place: data-weather-city (a city, found by the geocoding API of
+ *   Open-Meteo; data-weather-country="FR" to choose between homonyms), or
+ *   data-weather-lat and data-weather-lon (GPS coordinates).
+ * - data-weather-place: name shown (default: the city found, or nothing).
+ * - data-weather-days: days of forecast, 0 to 7 (default 3).
+ * - data-weather-units="fahrenheit": °F and mph (default °C and km/h).
+ * - Labels in en, fr, de, es, it (lang of the page, or data-weather-lang).
+ * - Icons: icons.min.css and icons-weather.min.css.
+ * - The answers are kept 30 minutes in the browser (sessionStorage).
+ */
+
+.tmb-weather {
+  @apply grid gap-4;
+}
+
+.tmb-weather--head {
+  @apply flex flex-wrap items-baseline justify-between gap-x-4;
+}
+
+.tmb-weather--place {
+  @apply m-0 text-lg font-bold text-silver-950 dark:text-white;
+  font-family: inherit;
+}
+
+.tmb-weather--time {
+  @apply text-sm text-silver-600 dark:text-silver-400;
+}
+
+.tmb-weather--now {
+  @apply flex flex-wrap items-center gap-x-6 gap-y-3;
+}
+
+.tmb-weather--icon {
+  @apply text-6xl leading-none text-primary-600 dark:text-primary-300;
+
+  &::before { @apply m-0; }
+}
+
+.tmb-weather--temp {
+  @apply text-5xl font-bold leading-none tabular-nums text-silver-950 dark:text-white;
+}
+
+.tmb-weather--text {
+  @apply font-semibold text-silver-800 dark:text-silver-200;
+}
+
+.tmb-weather--details {
+  @apply grid gap-1 m-0 p-0 list-none text-sm text-silver-700 dark:text-silver-300;
+
+  & li { @apply flex items-center gap-1.5 m-0 p-0; }
+  & li::before { @apply m-0 text-base text-silver-500; }
+  & li:where([data-theme=dark], [data-theme=dark] *)::before { @apply text-silver-400; }
+}
+
+.tmb-weather--days {
+  @apply grid grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-2 m-0 p-0 list-none;
+
+  & li {
+    @apply flex flex-col items-center gap-1 m-0 p-2 rounded-lg text-center
+      bg-silver-50 dark:bg-silver-800/60;
+
+    &::before { content: none; }
+  }
+}
+
+.tmb-weather--day {
+  @apply text-sm font-semibold text-silver-800 dark:text-silver-200 first-letter:uppercase;
+}
+
+.tmb-weather--days .tmb-weather--icon { @apply text-3xl; }
+
+.tmb-weather--range {
+  @apply text-sm tabular-nums text-silver-700 dark:text-silver-300;
+
+  & strong { @apply text-silver-950 dark:text-white; }
+}
+
+.tmb-weather--note {
+  @apply m-0 text-xs text-silver-600 dark:text-silver-400;
+
+  & a { @apply text-inherit; }
+}
+
+.tmb-weather--loading,
+.tmb-weather--error {
+  @apply m-0 text-sm text-silver-600 dark:text-silver-400;
+}
+
+}

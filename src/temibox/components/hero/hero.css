@@ -1,0 +1,122 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Hero */
+/* ============================================================================== */
+
+/*
+ * A wide band (in the primary color) with a card in front: title, text and
+ * one or two buttons. No image. CSS only.
+ *
+ * <section class="tmb-hero" aria-labelledby="hero-title">
+ *   <div class="tmb-hero--card">
+ *     <p class="tmb-hero--kicker">New</p>                       (optional)
+ *     <h2 id="hero-title" class="tmb-hero--title">Title</h2>
+ *     <p class="tmb-hero--text">Text.</p>
+ *     <div class="tmb-hero--actions">
+ *       <a href="/start" class="tmb-hero--button">Get started</a>
+ *       <a href="/more" class="tmb-hero--button tmb-hero--secondary">Learn more</a>   (optional)
+ *     </div>
+ *   </div>
+ * </section>
+ *
+ * - Position of the card: start (default), .tmb-hero--center, .tmb-hero--end.
+ * - .tmb-hero--soft: light band (soft primary color) instead of the strong
+ *   one.
+ * - .tmb-hero--large: taller band, larger title.
+ * - The buttons are styled by the hero (no need of the button component);
+ *   an icon: any tmbi-* class on the link.
+ */
+
+.tmb-hero {
+  @apply relative isolate flex items-center overflow-hidden my-6 px-4 py-12 md:px-10 md:py-16
+    rounded-xl text-white;
+  background:
+    radial-gradient(circle at 85% 15%, rgb(255 255 255 / 0.18) 0 7rem, transparent 7rem),
+    radial-gradient(circle at 105% 95%, rgb(255 255 255 / 0.12) 0 12rem, transparent 12rem),
+    radial-gradient(circle at 60% 120%, rgb(255 255 255 / 0.08) 0 9rem, transparent 9rem),
+    linear-gradient(135deg, var(--color-primary-700), var(--color-primary-900));
+}
+
+.tmb-hero--card {
+  @apply relative w-full max-w-xl p-6 md:p-8 rounded-xl
+    bg-white text-silver-800 shadow-xl shadow-black/15 ring-1 ring-black/5
+    dark:bg-silver-900 dark:text-silver-200 dark:ring-white/10;
+}
+
+.tmb-hero--kicker {
+  @apply inline-block m-0 mb-3 px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wide
+    bg-primary-100 text-primary-800 dark:bg-primary-900/70 dark:text-primary-200;
+}
+
+.tmb-hero--title {
+  @apply m-0 mb-3 text-3xl md:text-4xl font-bold leading-tight text-silver-950 dark:text-white;
+}
+
+.tmb-hero--text {
+  @apply m-0 text-base md:text-lg text-silver-700 dark:text-silver-300;
+}
+
+.tmb-hero--actions {
+  @apply flex flex-wrap items-center gap-3 mt-6;
+}
+
+/* Buttons: primary filled; secondary outlined. */
+.tmb-hero--button {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg
+    text-base font-semibold no-underline
+    bg-primary-700 text-white hover:bg-primary-800
+    dark:bg-primary-500 dark:text-silver-950 dark:hover:bg-primary-400
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500
+    transition-colors motion-reduce:transition-none;
+
+  &::before { @apply m-0 text-lg leading-none; }
+}
+
+.tmb-hero--button.tmb-hero--secondary {
+  @apply bg-transparent text-primary-800 ring-1 ring-inset ring-primary-300 hover:bg-primary-50
+    dark:text-primary-200 dark:ring-primary-700 dark:hover:bg-primary-900/50;
+}
+
+/* Position of the card. */
+.tmb-hero--center { @apply justify-center text-center; }
+.tmb-hero--center .tmb-hero--actions { @apply justify-center; }
+.tmb-hero--end { @apply justify-end; }
+
+/* Soft band. */
+.tmb-hero--soft {
+  @apply text-silver-900 dark:text-white;
+  background:
+    radial-gradient(circle at 85% 15%, var(--color-primary-200) 0 7rem, transparent 7rem),
+    radial-gradient(circle at 105% 95%, var(--color-primary-100) 0 12rem, transparent 12rem),
+    linear-gradient(135deg, var(--color-primary-50), var(--color-primary-100));
+
+  & .tmb-hero--card { @apply shadow-lg shadow-primary-900/10; }
+}
+
+:where([data-theme="dark"]) .tmb-hero--soft {
+  background:
+    radial-gradient(circle at 85% 15%, rgb(255 255 255 / 0.06) 0 7rem, transparent 7rem),
+    linear-gradient(135deg, var(--color-primary-950), var(--color-silver-950));
+}
+
+/* Large. */
+.tmb-hero--large {
+  @apply py-16 md:py-28;
+
+  & .tmb-hero--card { @apply max-w-2xl md:p-10; }
+  & .tmb-hero--title { @apply text-4xl md:text-5xl; }
+}
+
+@media (forced-colors: active) {
+  .tmb-hero--card { border: 1px solid CanvasText; }
+  .tmb-hero--button { border: 1px solid ButtonText; }
+}
+
+}

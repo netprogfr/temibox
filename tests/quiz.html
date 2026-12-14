@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Quiz</h1>
+
+<div data-component="quiz">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <form class="tmb-quiz" data-quiz="capitals">
+        <fieldset class="tmb-quiz--question">
+          <legend>What is the capital of Australia?</legend>
+          <label><input type="radio" name="capitals-1"> Sydney</label>
+          <label><input type="radio" name="capitals-1" data-correct> Canberra</label>
+          <label><input type="radio" name="capitals-1"> Melbourne</label>
+          <p class="tmb-quiz--explanation">Canberra was built as a compromise between Sydney and Melbourne.</p>
+        </fieldset>
+        <fieldset class="tmb-quiz--question">
+          <legend>Which of these cities are capitals?</legend>
+          <label><input type="checkbox" name="capitals-2" data-correct> Ottawa</label>
+          <label><input type="checkbox" name="capitals-2"> Zurich</label>
+          <label><input type="checkbox" name="capitals-2" data-correct> Wellington</label>
+          <label><input type="checkbox" name="capitals-2"> Istanbul</label>
+        </fieldset>
+        <fieldset class="tmb-quiz--question">
+          <legend>Brasília has been the capital of Brazil since 1960.</legend>
+          <label><input type="radio" name="capitals-3" data-correct> True</label>
+          <label><input type="radio" name="capitals-3"> False</label>
+        </fieldset>
+      </form>
+    </section>
+
+    <div class="tmb-hl--warning">The answers are in the page: a quiz for self-assessment, not for exams.</div>
+
+    <h2>All the questions</h2>
+
+    <form class="tmb-quiz" data-quiz="capitals">
+      <fieldset class="tmb-quiz--question">
+        <legend>What is the capital of Australia?</legend>
+        <label><input type="radio" name="capitals-1"> Sydney</label>
+        <label><input type="radio" name="capitals-1" data-correct> Canberra</label>
+        <label><input type="radio" name="capitals-1"> Melbourne</label>
+        <p class="tmb-quiz--explanation">Canberra was built as a compromise between Sydney and Melbourne.</p>
+      </fieldset>
+      <fieldset class="tmb-quiz--question">
+        <legend>Which of these cities are capitals?</legend>
+        <label><input type="checkbox" name="capitals-2" data-correct> Ottawa</label>
+        <label><input type="checkbox" name="capitals-2"> Zurich</label>
+        <label><input type="checkbox" name="capitals-2" data-correct> Wellington</label>
+        <label><input type="checkbox" name="capitals-2"> Istanbul</label>
+      </fieldset>
+      <fieldset class="tmb-quiz--question">
+        <legend>Brasília has been the capital of Brazil since 1960.</legend>
+        <label><input type="radio" name="capitals-3" data-correct> True</label>
+        <label><input type="radio" name="capitals-3"> False</label>
+      </fieldset>
+    </form>
+
+    <h2>One question at a time</h2>
+
+    <form class="tmb-quiz tmb-quiz--step" data-quiz="web">
+      <fieldset class="tmb-quiz--question">
+        <legend>What does HTML stand for?</legend>
+        <label><input type="radio" name="web-1" data-correct> HyperText Markup Language</label>
+        <label><input type="radio" name="web-1"> High Tech Modern Language</label>
+        <label><input type="radio" name="web-1"> Hyperlink and Text Management Language</label>
+      </fieldset>
+      <fieldset class="tmb-quiz--question">
+        <legend>Which property changes the color of a text in CSS?</legend>
+        <label><input type="radio" name="web-2"> font-color</label>
+        <label><input type="radio" name="web-2" data-correct> color</label>
+        <label><input type="radio" name="web-2"> text-color</label>
+        <p class="tmb-quiz--explanation"><code>color</code> sets the color of the text; <code>background-color</code> the color behind it.</p>
+      </fieldset>
+      <fieldset class="tmb-quiz--question">
+        <legend>JavaScript and Java are the same language.</legend>
+        <label><input type="radio" name="web-3"> True</label>
+        <label><input type="radio" name="web-3" data-correct> False</label>
+      </fieldset>
+    </form>
+
+  </section>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horizontal Card · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Horizontal Card</h1>
+
+<div data-component="card">
+
+    <section class="test-default">
+      <!-- Media on the right: tmb-card--horizontal-reverse -->
+      <article class="tmb-card tmb-card--horizontal">
+        <div class="tmb-card--header">
+          <img src="img/card.svg" alt="">
+        </div>
+        <div class="tmb-card--body">
+          <div class="tmb-card--tags">
+            <span class="tmb-new">New</span>
+          </div>
+          <h3 class="tmb-card--title"><a href="...">Title</a></h3>
+          <div class="tmb-card--text">
+            <p>Text</p>
+          </div>
+        </div>
+        <div class="tmb-card--footer">
+          <a href="..." class="tmb-btn">Read more</a>
+        </div>
+      </article>
+    </section>
+
+  <h2>Examples</h2>
+
+  <div data-component="button"><div data-component="tag">
+  <div class="grid gap-6">
+
+    <!-- Media on the left -->
+    <article class="tmb-card tmb-card--horizontal">
+      <div class="tmb-card--header">
+        <img src="img/card.svg" alt="">
+      </div>
+      <div class="tmb-card--body">
+        <div class="tmb-card--tags">
+          <span class="tmb-new">New</span>
+          <span class="tmb-tag--blue">Drupal</span>
+        </div>
+        <h3 class="tmb-card--title"><a href="#">Media on the left</a></h3>
+        <div class="tmb-card--text">
+          <p>The image covers the full height of the card, whatever the length of the text. Below 768px, the card becomes vertical again.</p>
+        </div>
+      </div>
+      <div class="tmb-card--footer">
+        <a href="#" class="tmb-btn">Read more</a>
+      </div>
+    </article>
+
+    <!-- Media on the right -->
+    <article class="tmb-card tmb-card--horizontal-reverse">
+      <div class="tmb-card--header">
+        <img src="img/card.svg" alt="">
+      </div>
+      <div class="tmb-card--body">
+        <div class="tmb-card--tags">
+          <span class="tmb-tag--teal">Tailwind</span>
+        </div>
+        <h3 class="tmb-card--title"><a href="#">Media on the right</a></h3>
+        <div class="tmb-card--text">
+          <p>With <strong>.tmb-card--horizontal-reverse</strong>.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer facilisis libero id quam tincidunt lobortis. Suspendisse eu odio vel quam sodales lacinia a eu nulla. Phasellus imperdiet hendrerit ligula, ut maximus risus venenatis sit amet.</p>
+        </div>
+      </div>
+      <div class="tmb-card--footer">
+        <a href="#" class="tmb-btn--secondary">Action</a>
+        <a href="#" class="tmb-btn--ghost">Cancel</a>
+      </div>
+    </article>
+
+    <!-- Without footer -->
+    <article class="tmb-card tmb-card--horizontal">
+      <div class="tmb-card--header">
+        <img src="img/card.svg" alt="">
+      </div>
+      <div class="tmb-card--body">
+        <h3 class="tmb-card--title"><a href="#">Without footer</a></h3>
+        <div class="tmb-card--text">
+          <p>A short text: the media keeps a minimum height (12rem).</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+  </div></div>
+
+</div>
+</main>
+</body>
+</html>

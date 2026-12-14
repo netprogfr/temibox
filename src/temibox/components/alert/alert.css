@@ -1,0 +1,77 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Alert */
+/* ============================================================================== */
+
+[class^="tmb-alert"], .tmb-first-block { @apply flex; }
+[class^="tmb-alert"] {
+
+  .tmb-first-block {
+
+    & > .tmbi { 
+      @apply flex text-white bg-blue-600 rounded-tl-lg rounded-bl-lg p-2; 
+      font-size: 2em;
+      &:before { 
+        @apply mt-[.5rem]; 
+        margin-right: 0 !important;
+      }
+    }
+    .tmb-title { @apply text-blue-800 dark:text-blue-400; }
+    .tmb-content { @apply pl-5; }
+  }
+  button { @apply flex items-baseline p-3 text-inherit bg-transparent; }
+}
+.tmb-alert--success .tmb-first-block {
+  & > .tmbi { @apply bg-green-600; }
+  .tmb-title { @apply text-green-700 dark:text-green-400; }
+} 
+  
+/* Orange: warning, and the weather alerts of the orange level
+   (<alert>-warning). */
+.tmb-alert--warning .tmb-first-block,
+.tmb-alert--heatwave-warning .tmb-first-block,
+.tmb-alert--storm-warning .tmb-first-block,
+.tmb-alert--thunderstorm-warning .tmb-first-block,
+.tmb-alert--snow-warning .tmb-first-block {
+  & > .tmbi { @apply bg-orange-600; }
+  .tmb-title { @apply text-orange-700 dark:text-orange-400; }
+}
+/* Red: error, bug, cross, and the weather alerts (heatwave, storm,
+   thunderstorm, snow and ice). */
+.tmb-alert--bug .tmb-first-block,
+.tmb-alert--cross .tmb-first-block,
+.tmb-alert--error .tmb-first-block,
+.tmb-alert--heatwave .tmb-first-block,
+.tmb-alert--storm .tmb-first-block,
+.tmb-alert--thunderstorm .tmb-first-block,
+.tmb-alert--snow .tmb-first-block {
+  & > .tmbi { @apply bg-red-700; }
+  .tmb-title { @apply text-red-800 dark:text-red-400; }
+} 
+
+/* Motion: the alert slides in when it appears, and fades out when it is
+   dismissed (x-show: style="display: none"), where @starting-style and the
+   discrete transitions are supported. Off with data-motion="off" and for
+   the visitors who prefer reduced motion (core.css). */
+[class^="tmb-alert"] {
+  transition: opacity 250ms ease-out, translate 250ms ease-out,
+    display 250ms allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+[class^="tmb-alert"][style*="display: none"] {
+  opacity: 0;
+}
+
+}

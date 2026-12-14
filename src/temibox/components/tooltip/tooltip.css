@@ -1,0 +1,134 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Tooltip */
+/* ============================================================================== */
+
+/*
+ * Short text shown on hover and on keyboard focus of an element, in the
+ * manner of the DSFR. The text describes the element (aria-describedby):
+ * for a supplement of information, never for essential content.
+ *
+ * <span class="tmb-tooltip">
+ *   <button type="button" aria-describedby="tip-1">Export</button>
+ *   <span class="tmb-tooltip--content" role="tooltip" id="tip-1">CSV file, 2 MB</span>
+ * </span>
+ *
+ * Information button (icon): button.tmb-tooltip--icon.tmbi-info with its
+ * name in a span.sr-only. Position: top (default), .tmb-tooltip--bottom,
+ * --left, --right.
+ *
+ * WCAG 1.4.13: the tooltip stays shown while the pointer is over it
+ * (hoverable), until the pointer or the focus leaves (persistent), and Esc
+ * hides it (dismissible, tooltip.ts). Without JavaScript, all but Esc works.
+ */
+
+.tmb-tooltip {
+  @apply relative inline-flex align-middle;
+}
+
+.tmb-tooltip--content {
+  @apply absolute z-50 w-max max-w-xs px-3 py-2 rounded-md
+    bg-silver-900 text-white dark:bg-silver-100 dark:text-silver-900
+    text-sm font-normal leading-snug text-left normal-case not-italic
+    shadow-lg
+    hidden opacity-0 transition-[opacity,display] transition-discrete duration-150;
+
+  /* Bottom center of the tooltip above the element (default: top). */
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  translate: -50% 0;
+
+  /* Arrow. */
+  &::after {
+    content: "";
+    @apply absolute size-2 bg-inherit rotate-45;
+    top: 100%;
+    left: 50%;
+    translate: -50% -50%;
+  }
+
+  /* Bridge over the gap: the pointer can go from the element to the
+     tooltip without hiding it. */
+  &::before {
+    content: "";
+    @apply absolute;
+    inset: 100% 0 auto;
+    height: 0.5rem;
+  }
+}
+
+/* Shown (fade in). Hidden, it is not displayed at all: it does not widen
+   the page near an edge. */
+.tmb-tooltip:hover > .tmb-tooltip--content,
+.tmb-tooltip:focus-within > .tmb-tooltip--content {
+  @apply block opacity-100 starting:opacity-0;
+}
+
+/* Hidden with Esc (tooltip.ts), until the pointer or the focus leaves. */
+.tmb-tooltip[data-tooltip-dismissed] > .tmb-tooltip--content {
+  @apply hidden opacity-0;
+}
+
+/* Positions. */
+.tmb-tooltip--bottom > .tmb-tooltip--content {
+  bottom: auto;
+  top: calc(100% + 0.5rem);
+
+  &::after { top: auto; bottom: 100%; translate: -50% 50%; }
+  &::before { inset: auto 0 100%; }
+}
+
+.tmb-tooltip--left > .tmb-tooltip--content,
+.tmb-tooltip--right > .tmb-tooltip--content {
+  bottom: auto;
+  top: 50%;
+  translate: 0 -50%;
+
+  &::after { top: 50%; translate: -50% -50%; }
+  &::before { inset: 0 auto; width: 0.5rem; height: auto; }
+}
+
+.tmb-tooltip--left > .tmb-tooltip--content {
+  left: auto;
+  right: calc(100% + 0.5rem);
+
+  &::after { left: 100%; }
+  &::before { left: 100%; }
+}
+
+.tmb-tooltip--right > .tmb-tooltip--content {
+  left: calc(100% + 0.5rem);
+
+  &::after { left: 0; }
+  &::before { right: 100%; }
+}
+
+/* Information button: a round icon, in the primary color. "button."
+   (0,1,1 / 0,2,1) beats the global styles of the button component. */
+button.tmb-tooltip--icon,
+button.tmb-tooltip--icon:focus {
+  @apply inline-flex items-center justify-center size-6 p-0 m-0 rounded-full
+    border-0 bg-transparent text-primary-800 dark:text-primary-300 cursor-help;
+
+  &::before {
+    margin: 0 !important;
+    font-size: 1.25rem !important;
+    line-height: 1 !important;
+    vertical-align: 0 !important;
+  }
+}
+
+button.tmb-tooltip--icon:hover { @apply bg-primary-50 dark:bg-primary-950; }
+
+button.tmb-tooltip--icon:focus-visible {
+  @apply outline-solid outline-2 outline-offset-2 outline-primary-500;
+}
+
+}

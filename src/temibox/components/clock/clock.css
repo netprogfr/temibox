@@ -1,0 +1,88 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Clock */
+/* ============================================================================== */
+
+/*
+ * Time of a place, countdown or count up (clock.ts): figures in boxes, with
+ * their unit under them, then the name of the place. Variant
+ * .tmb-clock--inline: one line, no boxes.
+ */
+
+.tmb-clock {
+  @apply flex flex-col items-center gap-2 my-6 text-center;
+}
+
+/* The boxes follow the width of the clock (narrow columns): one line. */
+.tmb-clock:not(.tmb-clock--inline) {
+  container-type: inline-size;
+  @apply w-full;
+}
+
+.tmb-clock--title {
+  @apply m-0 text-sm font-semibold uppercase tracking-wide
+    text-silver-600 dark:text-silver-300;
+}
+
+.tmb-clock--body {
+  @apply flex justify-center w-full;
+  gap: clamp(0.25rem, 2cqi, 0.75rem);
+}
+
+.tmb-clock--unit {
+  @apply flex flex-col items-center min-w-0 rounded-md bg-silver-100 dark:bg-silver-800;
+  flex: 0 1 5.5rem;
+  padding: clamp(0.375rem, 2cqi, 0.75rem) 0.25rem;
+}
+
+.tmb-clock--value {
+  @apply font-bold leading-none tabular-nums text-primary-800 dark:text-primary-200;
+  font-size: clamp(1.25rem, 9cqi, 3rem);
+}
+
+.tmb-clock--label {
+  @apply mt-1.5 max-w-full truncate text-silver-600 dark:text-silver-300;
+  font-size: clamp(0.625rem, 3cqi, 0.75rem);
+}
+
+.tmb-clock--unit[data-unit="period"] {
+  @apply justify-center bg-transparent dark:bg-transparent;
+  flex: none;
+
+  & .tmb-clock--value { font-size: clamp(1rem, 5cqi, 1.5rem); }
+  & .tmb-clock--label { display: none; }
+}
+
+.tmb-clock--place {
+  @apply m-0 text-base font-semibold;
+}
+
+.tmb-clock--end {
+  @apply m-0 text-xl font-bold text-primary-800 dark:text-primary-200;
+}
+
+.tmb-clock--sr { @apply sr-only; }
+
+/* One line: 12 h 05 min 30 s. */
+.tmb-clock--inline {
+  @apply inline-flex flex-row flex-wrap items-baseline gap-x-2 my-0 text-left;
+
+  & .tmb-clock--body { @apply flex-wrap w-auto gap-x-2 gap-y-0; }
+  & .tmb-clock--unit {
+    @apply flex-row items-baseline gap-1 min-w-0 p-0 bg-transparent dark:bg-transparent;
+    flex: none;
+  }
+  & .tmb-clock--value { @apply text-xl; }
+  & .tmb-clock--label { @apply mt-0 text-sm overflow-visible; }
+  & .tmb-clock--title,
+  & .tmb-clock--place { @apply text-sm normal-case tracking-normal; }
+}
+
+}

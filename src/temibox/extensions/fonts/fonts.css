@@ -1,0 +1,46 @@
+/* Fonts */
+/* ============================================================================== */
+
+/*
+ * Self-hosted fonts (no request to a font CDN), one stylesheet per font:
+ * fonts-<font>.css, with its @font-face (woff2, latin and latin-ext) and the
+ * rules that apply it. Load this stylesheet and the stylesheet of each font
+ * used (a font file is downloaded only when the page uses it), then choose
+ * the fonts on <html>:
+ *
+ * <html data-font-text="roboto" data-font-headings="saira" data-font-logo="text">
+ *
+ * - data-font-text: text of the page (--font-sans). Default: the system font.
+ * - data-font-headings: headings, h1 to h6 (--font-heading). Default: the
+ *   font of the text.
+ * - data-font-logo: logo / site name of the header (.tmb-header--logo,
+ *   --font-logo); "text": the font of the text. Default: the font of the
+ *   headings.
+ *
+ * Fonts: roboto, open-sans, poppins, lato, noto-sans, ubuntu, montserrat,
+ * and, for the headings and the logo, amarante, playwrite-fr-trad (Playwrite
+ * France Traditionnelle, handwriting), saira. Variable fonts (all the
+ * weights): Roboto, Open Sans, Noto Sans, Montserrat, Saira, Playwrite (100
+ * to 400); Amarante: 400 only (the headings stay at this weight);
+ * static: Poppins (400, 500, 600, 700), Lato (400, 700), Ubuntu (400, 500,
+ * 700), with their italics (400, 700). Licences: files/LICENSE-<font>.txt
+ * (dist: extensions/fonts/LICENSE-<font>.txt)
+ * (SIL Open Font License 1.1; Ubuntu Font Licence 1.0).
+ */
+
+:root[data-font-logo="text"] { --font-logo: var(--font-sans); }
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer, like the components: the utilities of the core
+   (utilities layer) win over these styles, and between them and the
+   components the specificity decides. */
+@layer components {
+
+/* Also inside the header component (.tmb-header .tmb-header--block
+   .tmb-header--logo: the font of the headings). */
+:root[data-font-logo] .tmb-header--logo,
+:root[data-font-logo] .tmb-header .tmb-header--logo { font-family: var(--font-logo); }
+
+}

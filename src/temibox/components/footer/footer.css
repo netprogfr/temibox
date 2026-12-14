@@ -1,0 +1,175 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Footer */
+/* ============================================================================== */
+
+/*
+ * Site footer in three sections, each one optional:
+ *
+ * <footer class="tmb-footer">
+ *   <div class="tmb-footer--split">                  two halves
+ *     <div>newsletter (.tmb-footer--newsletter)</div>
+ *     <div>social menu on one line (.tmb-social)</div>
+ *   </div>
+ *   <div class="tmb-footer--columns">                up to 4 columns
+ *     <div>about the site</div> <div>address</div> <div>menu</div> ...
+ *   </div>
+ *   <div class="tmb-footer--bottom">                 a thin line
+ *     <p>&copy; 2026 Site</p>
+ *     <ul>about menu: legal notice, accessibility...</ul>
+ *     <p class="tmb-footer--a11y ...">accessibility compliance</p>
+ *   </div>
+ * </footer>
+ *
+ * - .tmb-footer--split: two halves from 768px, the second one on the end
+ *   side; one under the other below.
+ * - .tmb-footer--columns: 1 column, 2 from 640px, as many as its children
+ *   (4 at most) from 1024px; no extension needed.
+ * - .tmb-footer--newsletter: a form, an email field and its button on one
+ *   line (input and button components for their look).
+ *
+ * Other parts, with the grid extension (below):
+ * up to four parts, each one optional, separated by a thin
+ * line. The parts with several columns rely on the grid extension
+ * (extensions/grid/grid.min.css): .tmb-grid on the part, one .tmb-cell per
+ * column. Another grid system can be used instead.
+ *
+ * <footer class="tmb-footer">
+ *   <div class="tmb-footer--top tmb-grid tmb-grid--min-8">       columns of links
+ *     <div class="tmb-cell">...</div> ...
+ *   </div>
+ *   <div class="tmb-footer--body">...</div>                       logo, text
+ *   <div class="tmb-footer--links tmb-grid tmb-grid--min-8">     partners, menus
+ *     ...
+ *   </div>
+ *   <div class="tmb-footer--bottom">...</div>                     legal links, copyright
+ * </footer>
+ *
+ * Accessibility compliance (RGAA, France: required on every page of the
+ * sites concerned), in the bottom part, a link to the accessibility
+ * statement; a colored dot before the text (the text says the status):
+ * <p class="tmb-footer--a11y tmb-footer--a11y-partial">
+ *   <a href="/accessibility">Accessibility: partially compliant</a>
+ * </p>
+ * Status: -untested (gray), -none (red), -partial (orange), -full (green).
+ */
+
+.tmb-footer {
+  @apply mt-6 border-t-2 border-t-primary-800 dark:border-t-primary-400 text-sm;
+}
+
+.tmb-footer--split,
+.tmb-footer--columns,
+.tmb-footer--top,
+.tmb-footer--body,
+.tmb-footer--links,
+.tmb-footer--bottom {
+  @apply py-6;
+}
+
+/* A thin line between two parts. */
+:is(.tmb-footer--split, .tmb-footer--columns, .tmb-footer--top, .tmb-footer--body, .tmb-footer--links, .tmb-footer--bottom)
+  + :is(.tmb-footer--split, .tmb-footer--columns, .tmb-footer--top, .tmb-footer--body, .tmb-footer--links, .tmb-footer--bottom) {
+  @apply border-t border-t-silver-200 dark:border-t-silver-800;
+}
+
+/* Two halves: newsletter, social menu. */
+.tmb-footer--split {
+  @apply grid gap-6 md:grid-cols-2 md:items-center;
+
+  & > :last-child:not(:first-child) { @apply md:justify-self-end; }
+  & .tmb-social { @apply m-0; }
+}
+
+/* Up to 4 columns: about, address, menus... */
+.tmb-footer--columns {
+  @apply grid gap-6 sm:grid-cols-2;
+
+  &:has(> :nth-child(3)) { @apply lg:grid-cols-3; }
+  &:has(> :nth-child(4)) { @apply lg:grid-cols-4; }
+
+  & > * > :first-child { @apply mt-0; }
+  & > * > :last-child { @apply mb-0; }
+  & p { @apply m-0; }
+  & p + p { @apply mt-2; }
+  & address { @apply not-italic; }
+}
+
+/* Newsletter: title, text, email and button on one line. */
+.tmb-footer--newsletter {
+  @apply grid gap-2 m-0;
+
+  & :is(h2, h3, .tmb-footer--title) { @apply m-0 text-base font-bold; }
+  & p { @apply m-0; }
+
+  & .tmb-footer--field {
+    @apply flex flex-wrap gap-2;
+
+    & > input { @apply flex-1 min-w-48 w-auto; }
+    & > button { @apply shrink-0; }
+  }
+}
+
+/* Titles of the columns. */
+:is(.tmb-footer--top, .tmb-footer--columns) :is(h2, h3, .tmb-footer--title) {
+  @apply m-0 mb-3 text-base font-bold;
+}
+
+/* Lists of links: no bullets, one link per line. */
+.tmb-footer--top ul,
+.tmb-footer--columns ul,
+.tmb-footer--links ul {
+  @apply m-0 p-0 list-none;
+
+  & > li { @apply m-0 py-1; }
+  & > li::before, & > li::marker { content: none; }
+}
+
+/* Plain links (not the buttons, social links... of the components). */
+.tmb-footer a:not([class*="tmb-"]) {
+  @apply no-underline text-silver-800 dark:text-silver-200;
+
+  &:hover, &:focus-visible { @apply underline; }
+}
+
+/* Bottom, a thin line: copyright, about menu, accessibility compliance. */
+.tmb-footer--bottom {
+  @apply flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 text-xs
+    text-silver-600 dark:text-silver-400;
+
+  & ul {
+    @apply flex flex-wrap gap-x-4 gap-y-1 m-0 p-0 list-none;
+
+    & > li { @apply m-0; }
+    & > li::before, & > li::marker { content: none; }
+  }
+
+  & p { @apply m-0; }
+}
+
+/* Accessibility compliance: a dot of the color of the status. */
+.tmb-footer--a11y {
+  @apply inline-flex items-center gap-2 m-0;
+
+  &::before {
+    content: "";
+    @apply shrink-0 size-2.5 rounded-full bg-silver-400;
+  }
+  &:where([data-theme=dark], [data-theme=dark] *)::before { @apply bg-silver-500; }
+
+  &.tmb-footer--a11y-none::before { @apply bg-red-600; }
+  &.tmb-footer--a11y-none:where([data-theme=dark], [data-theme=dark] *)::before { @apply bg-red-500; }
+  &.tmb-footer--a11y-partial::before { @apply bg-orange-500; }
+  &.tmb-footer--a11y-partial:where([data-theme=dark], [data-theme=dark] *)::before { @apply bg-orange-400; }
+  &.tmb-footer--a11y-full::before { @apply bg-green-600; }
+  &.tmb-footer--a11y-full:where([data-theme=dark], [data-theme=dark] *)::before { @apply bg-green-500; }
+}
+
+}

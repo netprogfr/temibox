@@ -1,0 +1,128 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Modal */
+/* ============================================================================== */
+
+/*
+ * A modal window built on the native <dialog> element (opened with
+ * showModal()): the focus stays inside, Escape closes it, the rest of the
+ * page is inert. See modal.ts for the markup and the open / close buttons.
+ */
+
+.tmb-modal {
+  --tmb-modal-width: 36rem;
+  --tmb-modal-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z'/%3E%3C/svg%3E");
+
+  /* The children fill the dialog: a click on the dialog itself is a click
+     on the backdrop (see modal.ts). */
+  @apply m-auto p-0 border-0 rounded-md overflow-hidden
+    w-[min(var(--tmb-modal-width),calc(100vw-2rem))]
+    max-h-[calc(100dvh-2rem)]
+    bg-white text-silver-950 dark:bg-silver-900 dark:text-silver-100
+    ring-1 ring-silver-950/10 dark:ring-silver-50/10
+    shadow-xl shadow-black/20;
+
+  &[open] {
+    @apply flex flex-col;
+  }
+
+  &::backdrop {
+    @apply bg-silver-950/60 backdrop-blur-[2px];
+  }
+
+  /* Opening and closing: fade and slight zoom, the backdrop fades (where
+     @starting-style and the discrete transitions are supported; else at
+     once). Off with data-motion="off" and for the visitors who prefer
+     reduced motion (core.css). */
+  opacity: 0;
+  scale: 0.95;
+  transition: opacity 200ms ease-out, scale 200ms ease-out,
+    overlay 200ms allow-discrete, display 200ms allow-discrete;
+
+  &[open] {
+    opacity: 1;
+    scale: 1;
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  &::backdrop {
+    opacity: 0;
+    transition: opacity 200ms ease-out,
+      overlay 200ms allow-discrete, display 200ms allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+
+    @starting-style { opacity: 0; }
+  }
+}
+
+.tmb-modal--sm { --tmb-modal-width: 24rem; }
+.tmb-modal--lg { --tmb-modal-width: 52rem; }
+
+/* Header: title and close button. */
+.tmb-modal--header {
+  @apply flex items-center gap-4 shrink-0 py-3 pl-5 pr-3
+    border-b border-silver-200 dark:border-silver-700;
+}
+
+.tmb-modal--title {
+  @apply flex-1 m-0 text-lg font-bold leading-snug;
+}
+
+/* Close button: "button.tmb-modal--close" (0,2,1 with :hover/:focus) beats
+   the global styles of the button component. */
+button.tmb-modal--close,
+button.tmb-modal--close:focus {
+  @apply shrink-0 inline-flex items-center justify-center size-9 p-0
+    rounded-md border-0 bg-transparent text-silver-600 dark:text-silver-300
+    transition-colors duration-150;
+
+  &::before {
+    content: "";
+    @apply size-5 bg-current;
+    mask: var(--tmb-modal-close) center / contain no-repeat;
+  }
+}
+
+button.tmb-modal--close:hover {
+  @apply bg-silver-100 text-silver-950 dark:bg-silver-800 dark:text-silver-50;
+}
+
+button.tmb-modal--close:focus-visible {
+  @apply outline-2 -outline-offset-2 outline-primary-500;
+}
+
+/* Body: scrolls when the content is long. */
+.tmb-modal--body {
+  @apply flex-1 min-h-0 overflow-y-auto px-5 py-4;
+
+  & > :first-child { @apply mt-0; }
+  & > :last-child { @apply mb-0; }
+}
+
+/* Footer: actions, on the right. */
+.tmb-modal--footer {
+  @apply flex flex-wrap justify-end gap-2 shrink-0 px-5 py-3
+    border-t border-silver-200 dark:border-silver-700
+    bg-silver-50 dark:bg-silver-950/40;
+}
+
+/* No scroll of the page behind an open modal. */
+html:has(.tmb-modal[open]) {
+  overflow: hidden;
+}
+
+}

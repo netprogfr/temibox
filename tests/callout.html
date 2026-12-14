@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Callout · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Callout</h1>
+
+<div data-component="callout">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <!-- Variants: tmb-callout (primary), tmb-callout--question, --idea,
+           --success, --warning, --danger -->
+      <div class="tmb-callout--idea">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-title">Title</div>
+          <div class="tmb-content">
+            <p>Content</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Small, without title: add tmb-callout--sm -->
+      <div class="tmb-callout--idea tmb-callout--sm">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-content">
+            <p>Content</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="mt-0">Main Callout</h2>
+
+    <section>
+
+      <div class="grid grid-cols-2 gap-4 mb-3">
+        <div class="tmb-callout">
+          <div class="tmbi"></div>
+          <div class="tmb-body">
+            <div class="tmb-title">.tmb-callout (primary color)</div>
+            <div class="tmb-content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit dolore est dolorem magnam aut eligendi ut, asperiores rerum, labore laborum hic atque nesciunt. Similique suscipit voluptate perferendis, officiis cupiditate non.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="tmb-callout--sm mb-3">
+            <div class="tmbi"></div>
+            <div class="tmb-body">
+              <div class="tmb-content">
+                <p>.tmb-callout--sm (no title)</p>
+              </div>
+            </div>
+          </div>
+          <div class="tmb-callout--sm">
+            <div class="tmbi"></div>
+            <div class="tmb-body">
+              <div class="tmb-content">
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                  Lorem ipsum dolor sit amet consectetur adipisicing.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-3">
+        <div class="tmb-callout--question">
+          <div class="tmbi"></div>
+          <div class="tmb-body">
+            <div class="tmb-title">.tmb-callout--question</div>
+            <div class="tmb-content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Fugit dolore est dolorem magnam aut eligendi ut.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="tmb-callout--question tmb-callout--sm mb-3">
+            <div class="tmbi"></div>
+            <div class="tmb-body">
+              <div class="tmb-content">
+                <p>.tmb-callout--question + .tmb-callout--sm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-3">
+        <div class="tmb-callout--idea">
+          <div class="tmbi"></div>
+          <div class="tmb-body">
+            <div class="tmb-title">.tmb-callout--idea</div>
+            <div class="tmb-content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Fugit dolore est dolorem magnam aut eligendi ut.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="tmb-callout--idea tmb-callout--sm mb-3">
+            <div class="tmbi"></div>
+            <div class="tmb-body">
+              <div class="tmb-content">
+                <p>.tmb-callout--idea + .tmb-callout--sm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-3">
+        <div class="tmb-callout--success">
+          <div class="tmbi"></div>
+          <div class="tmb-body">
+            <div class="tmb-title">.tmb-callout--success</div>
+            <div class="tmb-content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Fugit dolore est dolorem magnam aut eligendi ut.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="tmb-callout--success tmb-callout--sm mb-3">
+            <div class="tmbi"></div>
+            <div class="tmb-body">
+              <div class="tmb-content">
+                <p>.tmb-callout--success + .tmb-callout--sm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-3">
+        <div class="tmb-callout--warning">
+          <div class="tmbi"></div>
+          <div class="tmb-body">
+            <div class="tmb-title">.tmb-callout--warning</div>
+            <div class="tmb-content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Fugit dolore est dolorem magnam aut eligendi ut.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="tmb-callout--warning tmb-callout--sm mb-3">
+            <div class="tmbi"></div>
+            <div class="tmb-body">
+              <div class="tmb-content">
+                <p>.tmb-callout--warning + .tmb-callout--sm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-3">
+        <div class="tmb-callout--danger">
+          <div class="tmbi"></div>
+          <div class="tmb-body">
+            <div class="tmb-title">.tmb-callout--danger</div>
+            <div class="tmb-content">
+              <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Fugit dolore est dolorem magnam aut eligendi ut.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="tmb-callout--danger tmb-callout--sm mb-3">
+            <div class="tmbi"></div>
+            <div class="tmb-body">
+              <div class="tmb-content">
+                <p>.tmb-callout--danger + .tmb-callout--sm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <h2>All colors</h2>
+    <div>
+      <div class="tmb-callout--red tmb-callout--sm my-3">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-content">
+            <p> .tmb-callout--red + .tmb-callout--sm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tmb-callout--orange tmb-callout--sm my-3">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-content">
+            <p> .tmb-callout--orange + .tmb-callout--sm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tmb-callout--gold tmb-callout--sm my-3">
+        <div class="tmbi"></div>
+          <div class="tmb-body">
+            <div class="tmb-content">
+            <p> .tmb-callout--gold + .tmb-callout--sm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tmb-callout--yellow tmb-callout--sm my-3">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-content">
+            <p> .tmb-callout--yellow + .tmb-callout--sm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tmb-callout--green tmb-callout--sm my-3">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-content">
+            <p> .tmb-callout--green + .tmb-callout--sm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tmb-callout--lime tmb-callout--sm my-3">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-content">
+            <p> .tmb-callout--lime + .tmb-callout--sm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tmb-callout--teal tmb-callout--sm my-3">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-content">
+            <p> .tmb-callout--teal + .tmb-callout--sm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tmb-callout--blue tmb-callout--sm my-3">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-content">
+            <p> .tmb-callout--blue + .tmb-callout--sm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tmb-callout--violet tmb-callout--sm my-3">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-content">
+            <p> .tmb-callout--violet + .tmb-callout--sm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tmb-callout--fuchsia tmb-callout--sm my-3">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-content">
+            <p>.tmb-callout--fuchsia + .tmb-callout--sm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tmb-callout--pink tmb-callout--sm my-3">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-content">
+            <p>.tmb-callout--pink + .tmb-callout--sm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tmb-callout--silver tmb-callout--sm my-3">
+        <div class="tmbi"></div>
+        <div class="tmb-body">
+          <div class="tmb-content">
+            <p>.tmb-callout--silver + .tmb-callout--sm</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <h2>Custom</h2>
+
+    <div class="tmb-callout--question tmb-callout--pink my-3">
+      <div class="tmbi"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">.tmb-callout--question + tmb-callout--pink</div>
+        <div class="tmb-content">
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga voluptate eius non blanditiis corrupti deserunt tempore, harum a magnam dicta commodi quisquam consequatur molestiae, porro hic aliquid explicabo tenetur debitis.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tmb-callout--green my-3">
+      <div class="tmbi-plant"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">.tmb-callout--green</div>
+        <div class="tmb-content">
+          <p>About the icon : .tmbi-plant (instead of .tmbi)</p>
+        </div>
+      </div>
+    </div>
+    <div class="tmb-callout--yellow tmb-border-left--violet my-3">
+      <div class="tmbi-book tmbi--gold"></div>
+      <div class="tmb-body">
+        <div class="tmb-title">.tmb-callout--yellow + .tmb-border-left--violet</div>
+        <div class="tmb-content">
+          <p>About the icon : .tmbi-book + .tmbi--gold</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+</main>
+</body>
+</html>

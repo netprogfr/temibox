@@ -1,0 +1,128 @@
+/* 1 - Layout */
+
+html {
+  @apply font-sans antialiased;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  @apply m-0 p-0 items-center justify-center min-w-[320px] min-h-screen 
+  font-sans text-[color:var(--color-text)] 
+  dark:text-white transition-colors duration-300;
+  background-color: var(--tmb-page-background, var(--color-white));
+}
+
+/* Dark mode: the dark background, whatever data-background. */
+[data-theme="dark"] body { background-color: var(--color-gray-900); }
+
+/*
+ * Background of the page: data-background="<color>" on <html> gives the page
+ * a pastel background, the lightest shade (50) of a palette; the blocks in
+ * white (header, cards, menus) stand out on it. Colors: the palettes of
+ * data-primary (blue, fuchsia, gold, green, lime, orange, pink, red, silver,
+ * teal, violet, yellow) and "primary", the 50 of the primary color. Light mode only: the dark mode keeps its dark background.
+ *
+ * <html data-background="rose">
+ */
+[data-background="primary"] { --tmb-page-background: var(--color-primary-50); }
+[data-background="blue"] { --tmb-page-background: var(--color-blue-50); }
+[data-background="fuchsia"] { --tmb-page-background: var(--color-fuchsia-50); }
+[data-background="gold"] { --tmb-page-background: var(--color-gold-50); }
+[data-background="green"] { --tmb-page-background: var(--color-green-50); }
+[data-background="lime"] { --tmb-page-background: var(--color-lime-50); }
+[data-background="orange"] { --tmb-page-background: var(--color-orange-50); }
+[data-background="pink"] { --tmb-page-background: var(--color-pink-50); }
+[data-background="red"] { --tmb-page-background: var(--color-red-50); }
+[data-background="silver"] { --tmb-page-background: var(--color-silver-50); }
+[data-background="teal"] { --tmb-page-background: var(--color-teal-50); }
+[data-background="violet"] { --tmb-page-background: var(--color-violet-50); }
+[data-background="yellow"] { --tmb-page-background: var(--color-yellow-50); }
+
+header,
+main,
+footer {
+  @apply mx-0;
+}
+
+.tmb-body { @apply p-4; }
+
+/* 2 - Text */
+
+h1, h2, h3, h4, h5, h6, 
+.tmb-h1, .tmb-h2, .tmb-h3,
+.tmb-h4, .tmb-h5, .tmb-h6  { 
+  @apply font-bold text-[1.1rem];
+  font-family: var(--font-heading); 
+}
+h1, h2, h3, h4, h5, h6 { 
+  @apply mt-9 mb-6;
+  font-family: var(--font-heading); 
+}
+
+h1, .tmb-h1 { @apply text-3xl; }
+h2, .tmb-h2 { @apply text-2xl; }
+h3, .tmb-h3 { @apply text-xl; }
+h4, .tmb-h4 { @apply text-lg; }
+
+.tmb-title { @apply font-bold text-xl pb-4; }
+.tmb-content > h2:first-child { @apply mt-0; }
+
+/* Thematic break: a thin line between the sections of a page. */
+hr { @apply my-10 h-0 border-0 border-t border-silver-200 dark:border-silver-700; }
+
+a { @apply underline; }  
+p { @apply my-4 mb-2; }
+
+mark { @apply bg-yellow-200 px-1; }
+/* 3 - Motion */
+
+/*
+ * Animations and transitions off:
+ * - data-motion="off" on <html>, <body> or any container: for the whole page
+ *   or a part of it (a site setting, a user choice...);
+ * - for the visitors who prefer reduced motion (operating system setting),
+ *   always.
+ * The animations and transitions still run, in 0.01ms: their end state and
+ * their events (animationend, transitionend) are kept. Scripts: smooth
+ * scroll off too (see gotop.ts).
+ * The :root rule duplicates the generic one: it stays global when a
+ * stylesheet is scoped to a part of the page (Drupal theme).
+ */
+:root[data-motion="off"],
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+[data-motion="off"],
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :root *,
+  :root *::before,
+  :root *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

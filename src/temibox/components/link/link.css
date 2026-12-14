@@ -1,0 +1,100 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* LINK */
+/* ============================================================================== */
+
+/*
+ * Every <a> is underlined (core); .tmb-link likewise.
+ *
+ * Two styles of underline, in a dark color in light mode (a light one in
+ * dark mode), the primary color by default:
+ * - .tmb-link--grow: no underline at rest, it grows from the start side on
+ *   hover and on focus. The link must be recognizable otherwise (a menu, a
+ *   list of links, a card): not in a paragraph, where a link without an
+ *   underline is only told apart by its color (WCAG 1.4.1).
+ * - .tmb-link--thick: a thick underline, a little lower than the text.
+ * - Color of the underline: .tmb-link--line-<color> (primary, silver, blue,
+ *   teal, green, orange, red, pink, fuchsia, violet), or the
+ *   --tmb-link-line variable.
+ *
+ * <a href="..." class="tmb-link--thick tmb-link--line-teal">Link</a>
+ *
+ * .tmb-link--grow on a part of a link (a <span> next to an image, a logo):
+ * the underline grows on hover and on focus of the link.
+ *
+ * <a href="/"><img src="logo.webp" alt=""><span class="tmb-link--grow">Site</span></a>
+ */
+
+.tmb-link { @apply underline; }
+
+.tmb-link--grow,
+.tmb-link--thick {
+  --tmb-link-line: var(--color-primary-800);
+
+  @variant dark {
+    --tmb-link-line: var(--color-primary-300);
+  }
+}
+
+/* Grows: a line drawn by the background, 0 then 100% wide. */
+.tmb-link--grow {
+  @apply no-underline pb-0.5;
+  background: linear-gradient(var(--tmb-link-line), var(--tmb-link-line)) no-repeat;
+  background-position: left bottom;
+  background-size: 0 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 250ms ease-out;
+
+  &:hover,
+  &:focus-visible,
+  a:hover > &,
+  a:focus-visible > & { background-size: 100% 2px; }
+
+  &:where([dir="rtl"], [dir="rtl"] *) { background-position: right bottom; }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+[data-motion="off"] .tmb-link--grow { transition: none; }
+
+/* Thick: 0.2em, thicker on hover. */
+.tmb-link--thick {
+  @apply underline;
+  text-decoration-color: var(--tmb-link-line);
+  text-decoration-thickness: 0.2em;
+  text-underline-offset: 0.25em;
+  text-decoration-skip-ink: none;
+  transition: text-decoration-thickness 150ms ease-out;
+
+  &:hover,
+  &:focus-visible { text-decoration-thickness: 0.3em; }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+/* Color of the underline (dark in light mode, light in dark mode). */
+.tmb-link--line-primary { --tmb-link-line: var(--color-primary-800); @variant dark { --tmb-link-line: var(--color-primary-300); } }
+.tmb-link--line-silver { --tmb-link-line: var(--color-silver-800); @variant dark { --tmb-link-line: var(--color-silver-300); } }
+.tmb-link--line-blue { --tmb-link-line: var(--color-blue-800); @variant dark { --tmb-link-line: var(--color-blue-300); } }
+.tmb-link--line-teal { --tmb-link-line: var(--color-teal-800); @variant dark { --tmb-link-line: var(--color-teal-300); } }
+.tmb-link--line-green { --tmb-link-line: var(--color-green-800); @variant dark { --tmb-link-line: var(--color-green-300); } }
+.tmb-link--line-orange { --tmb-link-line: var(--color-orange-800); @variant dark { --tmb-link-line: var(--color-orange-300); } }
+.tmb-link--line-red { --tmb-link-line: var(--color-red-800); @variant dark { --tmb-link-line: var(--color-red-300); } }
+.tmb-link--line-pink { --tmb-link-line: var(--color-pink-800); @variant dark { --tmb-link-line: var(--color-pink-300); } }
+.tmb-link--line-fuchsia { --tmb-link-line: var(--color-fuchsia-800); @variant dark { --tmb-link-line: var(--color-fuchsia-300); } }
+.tmb-link--line-violet { --tmb-link-line: var(--color-violet-800); @variant dark { --tmb-link-line: var(--color-violet-300); } }
+
+@media (forced-colors: active) {
+  .tmb-link--grow { @apply underline; background: none; }
+  .tmb-link--thick { text-decoration-color: LinkText; }
+}
+
+}

@@ -1,0 +1,109 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Callout */
+/* ============================================================================== */
+
+/*
+ * Left border: color of the variant, unless a tmb-border-left--{color} class
+ * is set. These classes (tmb-colors.css) are in the "utilities" layer and
+ * would always lose against the unlayered rules of this file, hence the
+ * :not([class*="tmb-border-left--"]) on the border colors.
+ */
+
+[class^="tmb-callout"] { 
+  @apply flex flex-row bg-primary-100 dark:bg-primary-950 border-l-5; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-primary-500; }
+  & > [class^="tmbi"], [class*="tmbi"] { @apply text-primary-600 dark:text-primary-400 pt-2 px-4 text-[2em]; } /* = tmbi-2x */
+  .tmb-body { 
+    @apply pl-0; 
+  
+    & > .tmb-content > p:first-child { @apply pt-0 mt-0; }
+  }
+}
+
+[class*="tmb-callout--sm"] { 
+  & > [class^="tmbi"], [class*="tmbi"] { @apply text-2xl; } /* = tmbi-2x */
+  .tmb-body { @apply pt-[.7rem] pb-[.4rem]; } 
+}
+
+/* Colors */
+
+.tmb-callout--blue, 
+.tmb-callout--info,
+.tmb-callout--question, 
+.tmb-callout--idea
+{
+  @apply bg-blue-100 dark:bg-blue-950; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-blue-500; }
+  & [class*="tmbi"] { @apply text-blue-600 dark:text-blue-400; }
+}
+.tmb-callout--green, .tmb-callout--success {
+  @apply bg-green-100 dark:bg-green-950; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-green-500; }
+  & [class*="tmbi"] { @apply text-green-600 dark:text-green-400; }
+}
+.tmb-callout--orange, .tmb-callout--warning {
+  @apply bg-orange-100 dark:bg-orange-800; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-orange-500; }
+  & [class*="tmbi"] { @apply text-orange-600 dark:text-orange-400; }
+}
+.tmb-callout--red, .tmb-callout--danger {
+  @apply bg-red-100 dark:bg-red-950; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-red-500; }
+  & [class*="tmbi"] { @apply text-red-600 dark:text-red-400; }
+}
+
+.tmb-callout--gold {
+  @apply bg-gold-100 dark:bg-gold-800; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-gold-500; }
+  & [class*="tmbi"] { @apply text-gold-600 dark:text-gold-400; }
+}
+
+.tmb-callout--pink {
+  @apply bg-pink-100 dark:bg-pink-800; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-pink-500; }
+  & [class*="tmbi"] { @apply text-pink-600 dark:text-pink-400; }
+}
+
+.tmb-callout--violet {
+  @apply bg-violet-100 dark:bg-violet-800; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-violet-500; }
+  & [class*="tmbi"] { @apply text-violet-600 dark:text-violet-400; }
+}
+.tmb-callout--silver {
+  @apply bg-silver-200 dark:bg-silver-800; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-silver-500; }
+  & [class*="tmbi"] { @apply text-silver-600 dark:text-silver-400; }
+}
+.tmb-callout--yellow {
+  @apply bg-yellow-100 dark:bg-yellow-800; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-yellow-500; }
+  & [class*="tmbi"] { @apply text-yellow-600 dark:text-yellow-400; }
+}
+
+.tmb-callout--teal {
+  @apply bg-teal-100 dark:bg-teal-800; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-teal-500; }
+  & [class*="tmbi"] { @apply text-teal-600 dark:text-teal-400; }
+}
+
+.tmb-callout--fuchsia {
+  @apply bg-fuchsia-100 dark:bg-fuchsia-800; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-fuchsia-500; }
+  & [class*="tmbi"] { @apply text-fuchsia-600 dark:text-fuchsia-400; }
+}
+
+.tmb-callout--lime {
+  @apply bg-lime-100 dark:bg-lime-950; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-lime-500; }
+  & [class*="tmbi"] { @apply text-lime-600 dark:text-lime-400; }
+}
+
+}

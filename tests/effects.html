@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Effects · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Effects</h1>
+
+<div data-component="effects">
+
+  <section class="content container">
+
+    <div class="tmb-hl--info mb-6">Style file: <strong>effects.min.css</strong> (extension, CSS only)</div>
+
+    <p>Animations on hover and keyboard focus for any element: box, block, card, image, tile... A class on the element; several effects can be combined. With reduced motion or <code>data-motion="off"</code>, nothing moves. To make the elements appear when they enter the window, see <a href="reveal.html" hx-get="/pages/contents/reveal.html" hx-push-url="/?page=reveal" hx-target="#main-content">Reveal on scroll</a>.</p>
+
+    <h2>Blocks</h2>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 my-6">
+      <div class="tmb-block tmb-effects--lift">
+        <strong>.tmb-effects--lift</strong>
+        <p class="mt-1 mb-0 text-sm">Rises slightly, larger shadow.</p>
+      </div>
+      <div class="tmb-block tmb-effects--grow">
+        <strong>.tmb-effects--grow</strong>
+        <p class="mt-1 mb-0 text-sm">Grows slightly.</p>
+      </div>
+      <div class="tmb-block tmb-effects--tilt">
+        <strong>.tmb-effects--tilt</strong>
+        <p class="mt-1 mb-0 text-sm">Tilts slightly.</p>
+      </div>
+      <div class="tmb-block tmb-effects--glow">
+        <strong>.tmb-effects--glow</strong>
+        <p class="mt-1 mb-0 text-sm">Halo in the primary color.</p>
+      </div>
+      <div class="tmb-block tmb-effects--shine">
+        <strong>.tmb-effects--shine</strong>
+        <p class="mt-1 mb-0 text-sm">A light sweeps across.</p>
+      </div>
+      <div class="tmb-block tmb-effects--float">
+        <strong>.tmb-effects--float</strong>
+        <p class="mt-1 mb-0 text-sm">Floats up and down, always.</p>
+      </div>
+    </div>
+
+    <h2>Images</h2>
+
+    <p><strong>.tmb-effects--zoom</strong>: the image zooms in, within its frame. <strong>.tmb-effects--color</strong>: from grey to color. On the container of the image (figure, card, link...).</p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 my-6">
+      <figure class="tmb-effects--zoom rounded-lg">
+        <img src="img/card.svg" alt="" class="block w-full">
+      </figure>
+      <figure class="tmb-effects--color rounded-lg overflow-hidden">
+        <img src="img/card.svg" alt="" class="block w-full">
+      </figure>
+      <figure class="tmb-effects--zoom tmb-effects--color tmb-effects--lift rounded-lg">
+        <img src="img/card.svg" alt="" class="block w-full">
+      </figure>
+    </div>
+
+    <h2>Tiles</h2>
+
+    <div data-component="tile">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 my-6">
+      <a href="#" class="tmb-tile tmb-effects--shine">
+        <span class="tmb-tile--title">Shine</span>
+        <span class="tmb-tile--text">A light sweeps across the tile on hover.</span>
+      </a>
+      <a href="#" class="tmb-tile tmb-effects--glow">
+        <span class="tmb-tile--title">Glow</span>
+        <span class="tmb-tile--text">A halo in the primary color.</span>
+      </a>
+      <a href="#" class="tmb-tile tmb-effects--tilt">
+        <span class="tmb-tile--title">Tilt</span>
+        <span class="tmb-tile--text">The tile tilts slightly.</span>
+      </a>
+    </div>
+    </div>
+
+    <h2>Box</h2>
+
+    <div class="grid gap-5 my-6">
+      <div class="tmb-box tmb-block--primary tmb-effects--lift tmb-effects--shine">
+        A soft primary box that rises, with a light sweeping across.
+      </div>
+    </div>
+
+  </section>
+</div>
+</main>
+</body>
+</html>

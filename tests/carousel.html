@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carousel · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Carousel</h1>
+
+<div data-component="carousel">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <section class="tmb-carousel" aria-label="Outings" data-component="carousel">
+        <div class="tmb-carousel--viewport">
+          <div class="tmb-carousel--track">
+            <div class="tmb-carousel--slide">
+              <img class="tmb-carousel--image" src="img/card.svg" alt="Mountain landscape (illustration)">
+              <div class="tmb-carousel--content">
+                <h3 class="tmb-carousel--title">Discover the mountains</h3>
+                <p>Hiking trails for every level, from the valley to the summits. Guided outings every weekend.</p>
+              </div>
+            </div>
+            <div class="tmb-carousel--slide">
+              <img class="tmb-carousel--image" src="img/carousel-2.svg" alt="Green hills (illustration)">
+              <div class="tmb-carousel--content">
+                <h3 class="tmb-carousel--title">Walks in the countryside</h3>
+                <p>Paths across the hills and the forests, with picnic areas and viewpoints.</p>
+              </div>
+            </div>
+            <div class="tmb-carousel--slide">
+              <img class="tmb-carousel--image" src="img/carousel-3.svg" alt="Hills at sunset (illustration)">
+              <div class="tmb-carousel--content">
+                <h3 class="tmb-carousel--title">Evening outings</h3>
+                <p>Watch the sun set from the ridges, with a guide and a snack at the arrival.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <h2>Text and image</h2>
+
+    <section class="tmb-carousel" aria-label="Outings">
+      <div class="tmb-carousel--viewport">
+        <div class="tmb-carousel--track">
+          <div class="tmb-carousel--slide">
+            <img class="tmb-carousel--image" src="img/card.svg" alt="Mountain landscape (illustration)">
+            <div class="tmb-carousel--content">
+              <h3 class="tmb-carousel--title">Discover the mountains</h3>
+              <p>Hiking trails for every level, from the valley to the summits. Guided outings every weekend.</p>
+            </div>
+          </div>
+          <div class="tmb-carousel--slide">
+            <img class="tmb-carousel--image" src="img/carousel-2.svg" alt="Green hills (illustration)">
+            <div class="tmb-carousel--content">
+              <h3 class="tmb-carousel--title">Walks in the countryside</h3>
+              <p>Paths across the hills and the forests, with picnic areas and viewpoints.</p>
+            </div>
+          </div>
+          <div class="tmb-carousel--slide">
+            <img class="tmb-carousel--image" src="img/carousel-3.svg" alt="Hills at sunset (illustration)">
+            <div class="tmb-carousel--content">
+              <h3 class="tmb-carousel--title">Evening outings</h3>
+              <p>Watch the sun set from the ridges, with a guide and a snack at the arrival.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2>Image on the end side, text only</h2>
+
+    <section class="tmb-carousel tmb-carousel--image-end" aria-label="Outings (image on the end side)">
+      <div class="tmb-carousel--viewport">
+        <div class="tmb-carousel--track">
+          <div class="tmb-carousel--slide">
+            <img class="tmb-carousel--image" src="img/card.svg" alt="Mountain landscape (illustration)">
+            <div class="tmb-carousel--content">
+              <h3 class="tmb-carousel--title">Discover the mountains</h3>
+              <p>Hiking trails for every level, from the valley to the summits. Guided outings every weekend.</p>
+            </div>
+          </div>
+          <div class="tmb-carousel--slide">
+            <img class="tmb-carousel--image" src="img/carousel-2.svg" alt="Green hills (illustration)">
+            <div class="tmb-carousel--content">
+              <h3 class="tmb-carousel--title">Walks in the countryside</h3>
+              <p>Paths across the hills and the forests, with picnic areas and viewpoints.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tmb-carousel" aria-label="Practical information">
+      <div class="tmb-carousel--viewport">
+        <div class="tmb-carousel--track">
+          <div class="tmb-carousel--slide">
+            <div class="tmb-carousel--content">
+              <h3 class="tmb-carousel--title">Opening hours</h3>
+              <p>Monday to Friday, from 9 am to 6 pm. Saturday, from 10 am to 1 pm.</p>
+            </div>
+          </div>
+          <div class="tmb-carousel--slide">
+            <div class="tmb-carousel--content">
+              <h3 class="tmb-carousel--title">Contact</h3>
+              <p>By phone or by email: we answer within two working days.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </section>
+</div>
+
+<h2>Slow, text in a wrapper</h2>
+<section class="tmb-carousel tmb-carousel--slow" aria-label="Slow carousel" data-component="carousel">
+  <div class="tmb-carousel--viewport">
+    <div class="tmb-carousel--track">
+      <div class="tmb-carousel--slide">
+        <img class="tmb-carousel--image" src="img/carousel-2.svg" alt="">
+        <div class="tmb-carousel--content"><h3 class="tmb-carousel--title">First slide</h3><div class="tmb-carousel--text"><p>Formatted text in a wrapper.</p></div></div>
+      </div>
+      <div class="tmb-carousel--slide">
+        <img class="tmb-carousel--image" src="img/carousel-3.svg" alt="">
+        <div class="tmb-carousel--content"><h3 class="tmb-carousel--title">Second slide</h3><div class="tmb-carousel--text"><p>1.2s instead of 0.5s.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* Fonts: self-hosted, see src/temibox/extensions/fonts (index.html). */
+
+:root {
+
+  /* Text */
+  --font: "Open Sans", "Segoe UI", Verdana, Helvetica, sans-serif, Arial;
+  --font-heading: Saira, var(--font);
+  --font-heading-weight: bold;
+  --font-heading-style: inherit;
+
+  /* Colors => https://tailwindcss.com/docs/colors */
+}

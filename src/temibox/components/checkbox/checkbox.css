@@ -1,0 +1,111 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Checkbox and radio */
+/* ============================================================================== */
+
+/*
+ * In the manner of Bulma: the input inside its label (the whole label is
+ * clickable), groups of options side by side or stacked.
+ *
+ * <label class="tmb-checkbox"><input type="checkbox"> Remember me</label>
+ *
+ * <div class="tmb-radios" role="radiogroup" aria-label="Answer">
+ *   <label class="tmb-radio"><input type="radio" name="answer"> Yes</label>
+ *   <label class="tmb-radio"><input type="radio" name="answer"> No</label>
+ * </div>
+ *
+ * Groups: .tmb-checkboxes, .tmb-radios (side by side, wrap);
+ *   + .tmb-checkboxes--vertical / .tmb-radios--vertical (stacked).
+ * Disabled input: the label is dimmed. Indeterminate checkbox (JS
+ * input.indeterminate = true): a dash.
+ *
+ * "label.tmb-checkbox > input[type=checkbox]" (0,2,2 with :focus) beats the
+ * global styles of the input component (full width, padding, ring...).
+ */
+
+/* Groups */
+.tmb-checkboxes, .tmb-radios {
+  @apply flex flex-wrap items-center gap-x-6 gap-y-2;
+}
+.tmb-checkboxes--vertical, .tmb-radios--vertical {
+  @apply flex-col items-start;
+}
+
+/* Label */
+.tmb-checkbox, .tmb-radio {
+  @apply inline-flex items-center gap-2 cursor-pointer leading-normal
+    text-silver-800 dark:text-silver-100;
+
+  &:has(input:disabled) { @apply opacity-50 cursor-not-allowed; }
+}
+
+/* Box (checkbox) and circle (radio) */
+.tmb-checkbox > input[type="checkbox"],
+.tmb-checkbox > input[type="checkbox"]:focus,
+.tmb-radio > input[type="radio"],
+.tmb-radio > input[type="radio"]:focus {
+  @apply appearance-none shrink-0 size-5 m-0 p-0 cursor-pointer
+    border border-silver-400 bg-white
+    dark:border-silver-500 dark:bg-silver-950
+    ring-0 outline-none
+    transition-colors duration-150;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.tmb-checkbox > input[type="checkbox"] { @apply rounded; }
+.tmb-radio > input[type="radio"] { @apply rounded-full; }
+
+/* Hover */
+.tmb-checkbox:hover > input:not(:disabled),
+.tmb-radio:hover > input:not(:disabled) {
+  @apply border-primary-500;
+}
+
+/* Keyboard focus */
+.tmb-checkbox > input:focus-visible,
+.tmb-radio > input:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-500;
+}
+
+/* Checked: primary background, white check mark / dot. */
+.tmb-checkbox > input[type="checkbox"]:checked,
+.tmb-checkbox > input[type="checkbox"]:indeterminate,
+.tmb-radio > input[type="radio"]:checked {
+  @apply border-primary-600 bg-primary-600
+    dark:border-primary-500 dark:bg-primary-500;
+}
+
+.tmb-checkbox > input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z'/%3E%3C/svg%3E");
+  background-size: 85%;
+}
+
+.tmb-checkbox > input[type="checkbox"]:indeterminate {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M5 11V13H19V11H5Z'/%3E%3C/svg%3E");
+  background-size: 85%;
+}
+
+.tmb-radio > input[type="radio"]:checked {
+  background-image: radial-gradient(circle, white 0 30%, transparent 32%);
+}
+
+/* Invalid: aria-invalid="true" on the checkbox; for radios, on the group
+   (.tmb-radios, role="radiogroup"). Thicker red border. */
+.tmb-checkbox > input[type="checkbox"][aria-invalid="true"],
+.tmb-radios[aria-invalid="true"] > .tmb-radio > input[type="radio"] {
+  @apply border-2 border-red-600 dark:border-red-400;
+}
+
+/* Disabled */
+.tmb-checkbox > input:disabled,
+.tmb-radio > input:disabled { @apply cursor-not-allowed; }
+
+}

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Header · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Header</h1>
+
+<div data-component="header">
+<div data-component="search" hidden></div>
+<div data-component="nav" hidden></div>
+<div data-component="button" hidden></div>
+<div data-component="hero" hidden></div>
+
+  <h2 class="mt-0">Structure</h2>
+
+  <div class="rounded-lg ring-1 ring-silver-950/10 dark:ring-silver-50/10" style="height: 22rem; overflow: auto" data-masthead-scroll>
+    <div class="tmb-masthead" data-component="header">
+      <header class="tmb-header">
+        <div class="tmb-container tmb-header--block">
+          <div class="tmb-header--left">
+            <a href="#" class="tmb-header--logo font-bold text-xl no-underline" rel="home">My site</a>
+          </div>
+          <div class="tmb-header--center">
+            <form class="tmb-search" role="search" action="#" data-component="search">
+              <label class="sr-only" for="search-default">Search the site</label>
+              <input type="search" id="search-default" name="q" placeholder="Search">
+              <button type="submit" class="tmb-search--button tmb-search--icon tmbi-search"><span class="sr-only">Search</span></button>
+            </form>
+          </div>
+          <div class="tmb-header--right">
+            <a href="#" class="tmb-btn--ghost tmbi-user-line">Log in</a>
+            <div data-component="display">
+              <button type="button" class="tmb-display" x-data="display" @click="toggle()" :class="icon" :aria-label="label" :title="label">
+                <span class="tmb-display--label" x-text="text"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <nav class="tmb-nav" x-data="nav" data-component="nav" aria-label="Main menu">
+        <div class="tmb-container tmb-nav--block">
+          <button type="button" class="tmb-nav--toggle" @click="toggle()" :class="icon" :aria-expanded="open" aria-controls="nav-default">Menu</button>
+          <ul class="tmb-nav--menu" id="nav-default" :class="{ 'is-open': open }">
+            <li><a href="#" aria-current="page">Home</a></li>
+            <li><a href="#">News</a></li>
+            <li><a href="#">Agenda</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="p-4">
+    <p>Content of the page, paragraph 1. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 2. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 3. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 4. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 5. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 6. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 7. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 8. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 9. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 10. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 11. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 12. Scroll down, then up a little, in this box.</p>
+    </div>
+  </div>
+
+  <h2>Fixed navigation</h2>
+
+  <div class="rounded-lg ring-1 ring-silver-950/10 dark:ring-silver-50/10" style="height: 22rem; overflow: auto" data-masthead-scroll>
+    <div class="tmb-masthead" data-component="header" data-masthead-sticky="nav">
+      <header class="tmb-header">
+        <div class="tmb-container tmb-header--block">
+          <div class="tmb-header--left">
+            <a href="#" class="tmb-header--logo font-bold text-xl no-underline" rel="home">My site</a>
+          </div>
+          <div class="tmb-header--center">
+            <form class="tmb-search" role="search" action="#" data-component="search">
+              <label class="sr-only" for="search-nav">Search the site</label>
+              <input type="search" id="search-nav" name="q" placeholder="Search">
+              <button type="submit" class="tmb-search--button tmb-search--icon tmbi-search"><span class="sr-only">Search</span></button>
+            </form>
+          </div>
+          <div class="tmb-header--right">
+            <a href="#" class="tmb-btn--ghost tmbi-user-line">Log in</a>
+            <div data-component="display">
+              <button type="button" class="tmb-display" x-data="display" @click="toggle()" :class="icon" :aria-label="label" :title="label">
+                <span class="tmb-display--label" x-text="text"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <nav class="tmb-nav" x-data="nav" data-component="nav" aria-label="Main menu">
+        <div class="tmb-container tmb-nav--block">
+          <button type="button" class="tmb-nav--toggle" @click="toggle()" :class="icon" :aria-expanded="open" aria-controls="nav-nav">Menu</button>
+          <ul class="tmb-nav--menu" id="nav-nav" :class="{ 'is-open': open }">
+            <li><a href="#" aria-current="page">Home</a></li>
+            <li><a href="#">News</a></li>
+            <li><a href="#">Agenda</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="p-4">
+    <p>Content of the page, paragraph 1. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 2. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 3. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 4. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 5. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 6. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 7. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 8. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 9. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 10. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 11. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 12. Scroll down, then up a little, in this box.</p>
+    </div>
+  </div>
+
+  <h2>Back when scrolling up</h2>
+
+  <div class="rounded-lg ring-1 ring-silver-950/10 dark:ring-silver-50/10" style="height: 22rem; overflow: auto" data-masthead-scroll>
+    <div class="tmb-masthead" data-component="header" data-masthead-sticky="nav" data-masthead-reveal>
+      <header class="tmb-header">
+        <div class="tmb-container tmb-header--block">
+          <div class="tmb-header--left">
+            <a href="#" class="tmb-header--logo font-bold text-xl no-underline" rel="home">My site</a>
+          </div>
+          <div class="tmb-header--center">
+            <form class="tmb-search" role="search" action="#" data-component="search">
+              <label class="sr-only" for="search-reveal">Search the site</label>
+              <input type="search" id="search-reveal" name="q" placeholder="Search">
+              <button type="submit" class="tmb-search--button tmb-search--icon tmbi-search"><span class="sr-only">Search</span></button>
+            </form>
+          </div>
+          <div class="tmb-header--right">
+            <a href="#" class="tmb-btn--ghost tmbi-user-line">Log in</a>
+            <div data-component="display">
+              <button type="button" class="tmb-display" x-data="display" @click="toggle()" :class="icon" :aria-label="label" :title="label">
+                <span class="tmb-display--label" x-text="text"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <nav class="tmb-nav" x-data="nav" data-component="nav" aria-label="Main menu">
+        <div class="tmb-container tmb-nav--block">
+          <button type="button" class="tmb-nav--toggle" @click="toggle()" :class="icon" :aria-expanded="open" aria-controls="nav-reveal">Menu</button>
+          <ul class="tmb-nav--menu" id="nav-reveal" :class="{ 'is-open': open }">
+            <li><a href="#" aria-current="page">Home</a></li>
+            <li><a href="#">News</a></li>
+            <li><a href="#">Agenda</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="p-4">
+    <p>Content of the page, paragraph 1. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 2. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 3. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 4. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 5. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 6. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 7. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 8. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 9. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 10. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 11. Scroll down, then up a little, in this box.</p>
+    <p>Content of the page, paragraph 12. Scroll down, then up a little, in this box.</p>
+    </div>
+  </div>
+
+  <h2>Menu always with its button</h2>
+
+  <div class="rounded-lg ring-1 ring-silver-950/10 dark:ring-silver-50/10">
+    <div class="tmb-masthead" data-component="header">
+      <header class="tmb-header">
+        <div class="tmb-container tmb-header--block">
+          <div class="tmb-header--left">
+            <a href="#" class="tmb-header--logo font-bold text-xl no-underline" rel="home">My site</a>
+          </div>
+          <div class="tmb-header--right">
+            <a href="#">Log in</a>
+          </div>
+        </div>
+      </header>
+      <nav class="tmb-nav tmb-nav--burger" x-data="nav" data-component="nav" aria-label="Main menu">
+        <div class="tmb-container tmb-nav--block">
+          <button type="button" class="tmb-nav--toggle" @click="toggle()" :class="icon" :aria-expanded="open" aria-controls="nav-burger">Menu</button>
+          <ul class="tmb-nav--menu" id="nav-burger" :class="{ 'is-open': open }">
+            <li><a href="#" aria-current="page">Home</a></li>
+            <li><a href="#">News</a></li>
+            <li><a href="#">Agenda</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="p-4"><p class="m-0">Content of the page.</p></div>
+  </div>
+
+  <h2>Short menu in the header</h2>
+
+  <div class="rounded-lg ring-1 ring-silver-950/10 dark:ring-silver-50/10 overflow-hidden mb-4">
+    <div class="tmb-masthead" data-component="header">
+      <header class="tmb-header">
+        <div class="tmb-container tmb-header--block">
+          <div class="tmb-header--left">
+            <a href="#" class="tmb-header--logo font-bold text-xl no-underline" rel="home">My site</a>
+          </div>
+          <div class="tmb-header--center">
+            <nav class="tmb-nav tmb-nav--short" aria-label="Main menu" data-component="nav">
+              <ul class="tmb-nav--menu">
+                <li><a href="#" aria-current="page">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contact</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="tmb-header--right">
+            <a href="#" class="tmb-btn--ghost tmbi-user-line">Log in</a>
+          </div>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <h2>Long site name</h2>
+
+  <div class="rounded-lg ring-1 ring-silver-950/10 dark:ring-silver-50/10 overflow-hidden mb-4">
+    <div class="tmb-masthead" data-component="header">
+      <header class="tmb-header tmb-header--long">
+        <div class="tmb-container tmb-header--block">
+          <div class="tmb-header--left">
+            <a href="#" class="tmb-header--logo" rel="home">
+              <img src="../src/public/img/webp/temibox-logo-96.webp" alt="" width="45" height="48">
+              <span class="tmb-header--name">Lycée polyvalent des Trois-Rivières de Saint-Jean-de-la-Vallée</span>
+              <span class="tmb-header--tagline">Académie de Grenoble</span>
+            </a>
+          </div>
+          <div class="tmb-header--center">
+            <form class="tmb-search" role="search" action="#" data-component="search">
+              <label class="sr-only" for="search-long">Search the site</label>
+              <input type="search" id="search-long" name="q" placeholder="Search">
+              <button type="submit" class="tmb-search--button tmb-search--icon tmbi-search"><span class="sr-only">Search</span></button>
+            </form>
+          </div>
+          <div class="tmb-header--right">
+            <a href="#" class="tmb-btn--ghost tmbi-user-line">Log in</a>
+          </div>
+        </div>
+      </header>
+      <nav class="tmb-nav" x-data="nav" data-component="nav" aria-label="Main menu">
+        <div class="tmb-container tmb-nav--block">
+          <button type="button" class="tmb-nav--toggle" @click="toggle()" :class="icon" :aria-expanded="open" aria-controls="nav-long">Menu</button>
+          <ul class="tmb-nav--menu" id="nav-long" :class="{ 'is-open': open }">
+            <li><a href="#" aria-current="page">Home</a></li>
+            <li><a href="#">News</a></li>
+            <li><a href="#">Agenda</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <h2>Header + hero</h2>
+
+  <div class="tmb-masthead tmb-masthead--cover" data-component="header" style="min-height: 34rem">
+    <img class="tmb-masthead--image" src="img/cover.svg" alt="">
+    <header class="tmb-header">
+      <div class="tmb-container tmb-header--block">
+        <div class="tmb-header--left">
+          <a href="#" class="tmb-header--logo font-bold text-xl no-underline" rel="home">My site</a>
+        </div>
+        <div class="tmb-header--right">
+          <a href="#">Log in</a>
+          <nav class="tmb-nav tmb-nav--burger" x-data="nav" data-component="nav" aria-label="Main menu">
+            <div class="tmb-nav--block">
+              <button type="button" class="tmb-nav--toggle" @click="toggle()" :class="icon" :aria-expanded="open" aria-controls="nav-cover">Menu</button>
+              <ul class="tmb-nav--menu" id="nav-cover" :class="{ 'is-open': open }">
+                <li><a href="#" aria-current="page">Home</a></li>
+                <li><a href="#">News</a></li>
+                <li><a href="#">Agenda</a></li>
+                <li><a href="#">Contact</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <section class="tmb-masthead--hero" data-component="hero" aria-labelledby="cover-title">
+      <div class="tmb-container">
+        <div class="tmb-hero--card">
+          <p class="tmb-hero--kicker">New</p>
+          <h2 id="cover-title" class="tmb-hero--title">Discover the mountains</h2>
+          <p class="tmb-hero--text">Hiking trails for every level, from the valley to the summits.</p>
+          <div class="tmb-hero--actions">
+            <a href="#" class="tmb-hero--button">Book an outing</a>
+            <a href="#" class="tmb-hero--button tmb-hero--secondary">The trails</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <h3>Title on the image</h3>
+
+  <div class="tmb-masthead tmb-masthead--cover" data-component="header" style="min-height: 34rem">
+    <img class="tmb-masthead--image" src="img/cover.svg" alt="">
+    <header class="tmb-header">
+      <div class="tmb-container tmb-header--block">
+        <div class="tmb-header--left">
+          <a href="#" class="tmb-header--logo font-bold text-xl no-underline" rel="home">My site</a>
+        </div>
+        <div class="tmb-header--right">
+          <a href="#">Log in</a>
+          <nav class="tmb-nav tmb-nav--burger" x-data="nav" data-component="nav" aria-label="Main menu">
+            <div class="tmb-nav--block">
+              <button type="button" class="tmb-nav--toggle" @click="toggle()" :class="icon" :aria-expanded="open" aria-controls="nav-bare">Menu</button>
+              <ul class="tmb-nav--menu" id="nav-bare" :class="{ 'is-open': open }">
+                <li><a href="#" aria-current="page">Home</a></li>
+                <li><a href="#">News</a></li>
+                <li><a href="#">Agenda</a></li>
+                <li><a href="#">Contact</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <section class="tmb-masthead--hero tmb-hero--center tmb-masthead--bottom tmb-masthead--bare" data-component="hero" aria-labelledby="bare-title">
+      <div class="tmb-container">
+        <div class="tmb-hero--card">
+          <h2 id="bare-title" class="tmb-hero--title">Discover the mountains</h2>
+          <p class="tmb-hero--text">Hiking trails for every level, from the valley to the summits.</p>
+          <div class="tmb-hero--actions">
+            <a href="#" class="tmb-hero--button">Book an outing</a>
+            <a href="#" class="tmb-hero--button tmb-hero--secondary">The trails</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<h2>Compact</h2>
+<div class="tmb-masthead" data-component="header">
+  <header class="tmb-header tmb-header--compact">
+    <div class="tmb-container tmb-header--block">
+      <div class="tmb-header--left">
+        <a href="#" class="tmb-header--logo" rel="home"><span class="tmb-header--name">Site</span></a>
+        <nav class="tmb-nav tmb-nav--short" aria-label="Menu, compact" data-component="nav">
+          <ul class="tmb-nav--menu"><li><a href="#" aria-current="page">Home</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul>
+        </nav>
+      </div>
+      <div class="tmb-header--center" data-component="input">
+        <form class="tmb-search" role="search" action="#" data-component="search">
+          <label for="q-0" class="sr-only">Search</label>
+          <input type="search" id="q-0" name="q" placeholder="Search">
+          <button type="submit" class="tmb-search--button tmb-search--icon tmbi-search"><span class="sr-only">Search</span></button>
+        </form>
+      </div>
+      <div class="tmb-header--right" data-component="button"><button type="button">Log in</button></div>
+    </div>
+  </header>
+</div>
+
+<h2>Compact, wide</h2>
+<div class="tmb-masthead" data-component="header">
+  <header class="tmb-header tmb-header--compact tmb-header--wide">
+    <div class="tmb-container tmb-header--block">
+      <div class="tmb-header--left">
+        <a href="#" class="tmb-header--logo" rel="home"><span class="tmb-header--name">Site</span></a>
+        <nav class="tmb-nav tmb-nav--short" aria-label="Menu, compact, wide" data-component="nav">
+          <ul class="tmb-nav--menu"><li><a href="#" aria-current="page">Home</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul>
+        </nav>
+      </div>
+      <div class="tmb-header--center" data-component="input">
+        <form class="tmb-search" role="search" action="#" data-component="search">
+          <label for="q-1" class="sr-only">Search</label>
+          <input type="search" id="q-1" name="q" placeholder="Search">
+          <button type="submit" class="tmb-search--button tmb-search--icon tmbi-search"><span class="sr-only">Search</span></button>
+        </form>
+      </div>
+      <div class="tmb-header--right" data-component="button"><button type="button">Log in</button></div>
+    </div>
+  </header>
+</div>
+
+<h2>Brand: an institutional logo before the site</h2>
+<header class="tmb-header" data-component="header">
+  <div class="tmb-container tmb-header--block">
+    <div class="tmb-header--left">
+      <div class="tmb-header--brand">
+        <img src="img/avatar.svg" alt="Institution" width="64" height="64">
+        <a href="#" class="tmb-header--logo" rel="home"><span class="tmb-header--name">Site</span><span class="tmb-header--tagline">Tagline of the site</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+</main>
+</body>
+</html>

@@ -1,0 +1,118 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Template */
+/* ============================================================================== */
+
+/*
+ * Layout of a whole page with an image and a text (maintenance page,
+ * contact page...), the height of the window. Three variants:
+ *
+ * - .tmb-template--cover: the image as a background, the text in a block
+ *   (white, rounded, shadow) in the middle;
+ * - .tmb-template--split: two columns, the image on the left, the text on
+ *   the right (one column on small screens: the image above, as a band);
+ * - .tmb-template--split.tmb-template--reverse: the text on the left, the
+ *   image on the right.
+ *
+ * <section class="tmb-template tmb-template--cover">
+ *   <img class="tmb-template--image" src="..." alt="">
+ *   <div class="tmb-template--content">
+ *     <h1>Title</h1>
+ *     <p>Text</p>
+ *   </div>
+ * </section>
+ *
+ * Login in a modal (modal, tabs, input, checkbox and button components):
+ * .tmb-template--login in the body of a .tmb-modal, with a tab to sign in
+ * and a tab to sign up. A button opens it (e.g. in the header, with the
+ * tmbi-user icon):
+ *
+ * <button type="button" class="tmb-btn--secondary tmbi-user" data-modal-open="login">Sign in</button>
+ * <dialog class="tmb-modal" id="login" aria-labelledby="login-title" data-component="modal">
+ *   <div class="tmb-modal--header">
+ *     <h2 class="tmb-modal--title" id="login-title">My account</h2>
+ *     <button type="button" class="tmb-modal--close" data-modal-close aria-label="Close"></button>
+ *   </div>
+ *   <div class="tmb-modal--body tmb-template--login" data-component="template">
+ *     <div class="tmb-tabs" data-component="tabs" x-data="tabs">
+ *       <div class="tmb-tabs--list" aria-label="My account">
+ *         <button type="button" class="tmb-tabs--tab" aria-controls="login-in">Sign in</button>
+ *         <button type="button" class="tmb-tabs--tab" aria-controls="login-up">Sign up</button>
+ *       </div>
+ *       <div class="tmb-tabs--panel" id="login-in"><form>...</form></div>
+ *       <div class="tmb-tabs--panel" id="login-up"><form>...</form></div>
+ *     </div>
+ *   </div>
+ * </dialog>
+ *
+ * Height: the window (100svh), or --tmb-template-height. The image fills its
+ * area, cropped (object-cover); decorative in general: alt="".
+ */
+
+.tmb-template {
+  @apply relative grid w-full overflow-hidden;
+  min-height: var(--tmb-template-height, 100svh);
+}
+
+.tmb-template--image {
+  @apply block w-full h-full object-cover;
+}
+
+.tmb-template--content {
+  @apply w-full max-w-xl;
+
+  & > :first-child { @apply mt-0; }
+  & > :last-child { @apply mb-0; }
+}
+
+/* ---------------------------------------------------------------------------- */
+/* Cover: image as a background, text in a block in the middle. */
+
+.tmb-template--cover {
+  @apply place-items-center p-4 sm:p-8;
+
+  & > .tmb-template--image { @apply absolute inset-0; }
+
+  & > .tmb-template--content {
+    @apply relative p-6 sm:p-10 rounded-2xl shadow-2xl shadow-black/30
+      bg-white dark:bg-silver-900;
+  }
+}
+
+/* ---------------------------------------------------------------------------- */
+/* Split: image | text, two columns from md. */
+
+.tmb-template--split {
+  @apply grid-rows-[14rem_1fr] md:grid-rows-1 md:grid-cols-2;
+
+  & > .tmb-template--content {
+    @apply self-center justify-self-center p-6 sm:p-10;
+  }
+}
+
+/* Reverse: text | image (on small screens, the image stays above). */
+.tmb-template--reverse > .tmb-template--image { @apply md:order-2; }
+
+/* ---------------------------------------------------------------------------- */
+/* Login in a modal (.tmb-template--login, in the body of a .tmb-modal): the
+   tabs "Sign in" / "Sign up" across the width, the panels without a frame,
+   the submit buttons across the width. */
+
+.tmb-template--login {
+  & button.tmb-tabs--tab { @apply flex-1 justify-center; }
+
+  & .tmb-tabs--panel { @apply px-0 pb-0 pt-5 border-0 bg-transparent; }
+
+  & form { @apply grid gap-4; }
+  & form > * { @apply m-0; }
+  & button[type="submit"] { @apply w-full justify-center; }
+}
+
+}

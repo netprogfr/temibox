@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Select · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Select</h1>
+
+<div data-component="select">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <!-- Every <select> is styled (or class tmb-select) -->
+      <label for="country-preview">Country</label>
+      <select id="country-preview" name="country-preview">
+        <option value="">Choose a country...</option>
+        <option>France</option>
+      </select>
+
+      <!-- With an icon on the left -->
+      <div class="tmb-field tmbi-global">
+        <select id="language-preview"></select>
+      </div>
+
+      <!-- List: multiple or size > 1, without chevron -->
+      <select id="components-preview" multiple size="4"></select>
+    </section>
+
+    <h2 class="mt-0">Select</h2>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      <div>
+        <label for="select-country">Country</label>
+        <select id="select-country" name="country">
+          <option value="">Choose a country...</option>
+          <option>France</option>
+          <option>Belgium</option>
+          <option>Switzerland</option>
+          <option>Canada</option>
+        </select>
+      </div>
+      <div>
+        <label for="select-disabled">Disabled</label>
+        <select id="select-disabled" disabled>
+          <option>Not available</option>
+        </select>
+      </div>
+      <div>
+        <label for="select-group">With groups</label>
+        <select id="select-group">
+          <optgroup label="Front-end">
+            <option>Tailwind CSS</option>
+            <option>Alpine.js</option>
+            <option>htmx</option>
+          </optgroup>
+          <optgroup label="Back-end">
+            <option>Drupal</option>
+            <option>Symfony</option>
+          </optgroup>
+        </select>
+      </div>
+      <div>
+        <label for="select-icon">With an icon</label>
+        <div class="tmb-field tmbi-global">
+          <select id="select-icon">
+            <option>English</option>
+            <option>Français</option>
+            <option>Deutsch</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <h2>Multiple</h2>
+
+    <div class="md:w-1/2">
+      <label for="select-multiple">Components</label>
+      <select id="select-multiple" multiple size="4">
+        <option>Accordion</option>
+        <option selected>Card</option>
+        <option>Columns</option>
+        <option selected>Grid</option>
+        <option>Tabs</option>
+      </select>
+    </div>
+
+  </section>
+
+</div>
+
+<h2>Invalid</h2>
+<div class="md:w-1/2">
+  <label for="select-invalid">Country</label>
+  <select id="select-invalid" aria-invalid="true" aria-describedby="select-error"><option value="">Choose...</option><option>France</option></select>
+  <p id="select-error">Choose a country.</p>
+</div>
+</main>
+</body>
+</html>

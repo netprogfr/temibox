@@ -1,0 +1,60 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/*
+ * Skip links: the first links of the page, to reach its main sections
+ * (content, menu, search, footer) without going through the others. Hidden
+ * until the keyboard focus reaches them, then shown as a band at the top of
+ * the page.
+ *
+ * <nav class="tmb-skiplinks" data-component="skiplinks" aria-label="Quick access">
+ *   <ul>
+ *     <li><a href="#content">Content</a></li>
+ *     <li><a href="#main-menu">Menu</a></li>
+ *     <li><a href="#search">Search</a></li>
+ *     <li><a href="#footer">Footer</a></li>
+ *   </ul>
+ * </nav>
+ *
+ * - First element of the <body>; each link goes to the id of a section.
+ * - The script gives the focus to the target (tabindex="-1" when it is not
+ *   focusable), so that the next Tab continues from there.
+ * - .tmb-skiplinks--visible: always visible.
+ */
+
+@layer components {
+
+.tmb-skiplinks {
+  @apply bg-silver-100 text-silver-950 dark:bg-silver-800 dark:text-silver-50;
+
+  ul {
+    @apply m-0 mx-auto flex max-w-7xl list-none flex-wrap gap-x-6 gap-y-1 px-4 py-3;
+  }
+  li { @apply m-0 p-0 before:content-none; }
+  a {
+    @apply text-sm font-medium text-inherit underline underline-offset-2;
+    &:focus-visible { @apply rounded-sm outline-2 outline-offset-2 outline-primary-600 dark:outline-primary-400; }
+  }
+}
+
+/* Hidden until a link has the focus (not with display: none: the links
+   must stay reachable with Tab). */
+.tmb-skiplinks:not(.tmb-skiplinks--visible):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Target of a skip link: no outline on the focused section itself. */
+[data-skiplinks-target]:focus { outline: none; }
+
+@media print {
+  .tmb-skiplinks { display: none; }
+}
+
+}

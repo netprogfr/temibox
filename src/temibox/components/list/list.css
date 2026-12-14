@@ -1,0 +1,98 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+ul li { @apply pb-[.15rem]; }
+
+.tmb-list-noicons, 
+.tmb-list-reset {
+
+  & li:before { 
+    
+    display: none !important;
+    /*@apply invisible mr-0; */
+  }  
+}
+
+.tmb-list--md, 
+[class*="tmb-list-group"] { 
+  
+  li { @apply py-1; }
+}
+
+[class*="tmb-list-group"] {
+
+  li { 
+    
+    @apply border-b-1 border-b-silver-300; 
+
+    &:last-child { @apply border-none; }
+
+    /* Last visible item (the next ones hidden, e.g. by a filter). */
+    &:not(:has(~ li:not([hidden]))) { @apply border-none; }
+
+    a { @apply no-underline; }
+  }
+}
+.tmb-list-group--sm li { @apply py-[.1rem]; }
+.tmb-list-group--lg li, 
+.tmb-list--lg { 
+  
+  @apply py-2; 
+}
+
+/* Links & hover */
+
+[class*="tmb-list-links"] {
+
+  li {
+
+    @apply p-0;
+
+    &:before { @apply hidden; }
+
+    a { @apply inline-block w-full p-1; }
+
+    /* Current page (e.g. a menu of links): as in the sidebar. */
+    a[aria-current="page"] {
+      @apply font-bold text-primary-800 bg-primary-50 dark:text-primary-200 dark:bg-primary-900/60;
+    }
+  }
+}
+.tmb-list-hover, 
+.tmb-list-links {
+
+  li { @apply hover:bg-yellow-100 dark:hover:bg-yellow-800; }
+}
+.tmb-list-hover--primary,
+.tmb-list-links--primary { 
+  
+  li { @apply hover:bg-primary-50 dark:hover:bg-primary-800; } 
+}
+
+/* Nav */
+nav {
+
+  ul { 
+    
+    @apply flex; 
+  
+    li { @apply pb-0; }
+  }
+
+  &.tmb-nav-vertical {
+
+    ul { @apply flex-col; }
+  }
+}
+
+}
+
+@media (forced-colors: active) {
+  [class*="tmb-list-links"] a[aria-current="page"] { border-inline-start: 3px solid Highlight; }
+}

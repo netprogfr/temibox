@@ -1,0 +1,399 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* NAV (main navigation, between the header and the banner) */
+/* ============================================================================== */
+
+/*
+ * <nav class="tmb-nav" x-data="nav">: horizontal from md, "Menu" button
+ * below (see nav.ts). The current page: aria-current="page" on its link;
+ * the section of the current page: aria-current="true" (same look).
+ *
+ * .tmb-nav--burger: the menu stays as on small screens at every width
+ * ("Menu" button, vertical list, nested submenus).
+ *
+ * .tmb-nav--short: a short main menu (2 to 6 links, no submenu) in the
+ * header, in place of the search (.tmb-header--center of the header
+ * component). No "Menu" button nor x-data: the links stay on one line, in
+ * a row that scrolls sideways on small screens.
+ *
+ * With a submenu, or too many links for a phone: add x-data="nav" and the
+ * .tmb-nav--toggle button. From md, the links stay on one row and a
+ * .tmb-nav--parent opens its .tmb-nav--sub as a dropdown; below md, the
+ * "Menu" button opens the list in a panel under it (submenus nested).
+ *
+ *   <nav class="tmb-nav tmb-nav--short" x-data="nav" aria-label="Main menu" data-component="nav">
+ *     <button type="button" class="tmb-nav--toggle" @click="toggle()" :class="icon"
+ *       :aria-expanded="open" aria-controls="main-menu">Menu</button>
+ *     <ul class="tmb-nav--menu" id="main-menu" :class="{ 'is-open': open }">
+ *       <li><a href="/">Home</a></li>
+ *       <li>
+ *         <button type="button" class="tmb-nav--parent" aria-controls="sub-docs">Docs</button>
+ *         <ul class="tmb-nav--sub" id="sub-docs">...</ul>
+ *       </li>
+ *     </ul>
+ *   </nav>
+ *
+ * <div class="tmb-header--center">
+ *   <nav class="tmb-nav tmb-nav--short" aria-label="Main menu" data-component="nav">
+ *     <ul class="tmb-nav--menu">
+ *       <li><a href="/" aria-current="page">Home</a></li>
+ *       <li><a href="/news">News</a></li>
+ *     </ul>
+ *   </nav>
+ * </div>
+ *
+ * .tmb-nav--short-xl (with .tmb-nav--short): the "Menu" button and its panel
+ * up to xl (1280px) instead of md, for a long short menu.
+ *
+ * .tmb-nav--search: the search in the bar, after the menu (from md, the bar
+ * in two halves; the search on its own row below md). The search moves
+ * from the header to the bar:
+ *
+ *   <div class="tmb-container tmb-nav--block">
+ *     <button class="tmb-nav--toggle">...</button>
+ *     <ul class="tmb-nav--menu">...</ul>
+ *     <div class="tmb-nav--search-zone" data-component="input"><form class="tmb-search">...</form></div>
+ *   </div>
+ */
+
+.tmb-nav {
+  @apply border-b border-b-silver-200 dark:border-b-silver-800;
+}
+
+.tmb-nav--block {
+  @apply md:flex md:items-center;
+}
+
+/* Menu button: small screens only, once the component is ready.
+   "button.tmb-nav--toggle" (0,2,1) beats the global button styles of the
+   button component. Transparent, light gray on hover/focus. */
+button.tmb-nav--toggle,
+button.tmb-nav--toggle:focus {
+  @apply hidden cursor-pointer items-center gap-x-2 my-2
+  py-2 px-3 rounded-md border border-transparent
+  bg-transparent text-sm font-medium
+  text-silver-950 dark:text-silver-50;
+}
+
+button.tmb-nav--toggle:hover,
+button.tmb-nav--toggle:focus-visible {
+  @apply bg-silver-200 text-silver-950;
+}
+
+button.tmb-nav--toggle:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-600 dark:outline-primary-400;
+}
+
+.tmb-nav[data-nav-ready] button.tmb-nav--toggle {
+  @apply inline-flex md:hidden;
+}
+
+/* Menu: vertical on small screens, horizontal from md. */
+.tmb-nav--menu {
+  @apply m-0 p-0 list-none flex flex-col md:flex-row md:flex-wrap;
+
+  & li { @apply m-0 p-0; }
+  & li::before { content: none; }
+}
+
+/* Small screens: hidden until opened (once the component is ready). */
+.tmb-nav[data-nav-ready] .tmb-nav--menu:not(.is-open) {
+  @apply max-md:hidden;
+}
+
+.tmb-nav--menu a {
+  @apply block py-3 px-3 no-underline font-medium
+  text-silver-900 dark:text-silver-100
+  border-l-3 border-l-transparent
+  md:border-l-0 md:border-b-3 md:border-b-transparent
+  hover:bg-silver-100 hover:text-silver-950
+  dark:hover:bg-silver-800 dark:hover:text-silver-50
+  focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-600;
+}
+
+/* Current page (link), or parent of the current page (submenu). */
+.tmb-nav--menu a:is([aria-current="page"], [aria-current="true"]),
+.tmb-nav--menu button.tmb-nav--parent.is-active {
+  @apply font-bold border-l-primary-600 md:border-b-primary-600
+  dark:border-l-primary-400 dark:md:border-b-primary-400;
+}
+
+/* ---- Submenus (dropdown) ---------------------------------------------- */
+
+.tmb-nav--menu > li { @apply md:relative; }
+
+/* Parent: same look as the links, with a chevron.
+   "button.tmb-nav--parent" beats the global button styles. */
+.tmb-nav--menu button.tmb-nav--parent,
+.tmb-nav--menu button.tmb-nav--parent:focus {
+  @apply flex w-full items-center justify-between gap-x-2 md:w-auto
+  cursor-pointer rounded-none bg-transparent
+  py-3 px-3 text-base font-medium
+  text-silver-900 dark:text-silver-100
+  border-0 border-l-3 border-l-transparent
+  md:border-l-0 md:border-b-3 md:border-b-transparent;
+}
+
+.tmb-nav--menu button.tmb-nav--parent:hover {
+  @apply bg-silver-100 text-silver-950 dark:bg-silver-800 dark:text-silver-50;
+}
+
+.tmb-nav--menu button.tmb-nav--parent:focus-visible {
+  @apply outline-2 -outline-offset-2 outline-primary-600;
+}
+
+/* Chevron, turned up when open. */
+.tmb-nav--parent::after {
+  content: "";
+  @apply inline-block size-2 shrink-0 border-r-2 border-b-2 border-current
+  rotate-45 -translate-y-0.5 transition-transform;
+}
+
+.tmb-nav--parent[aria-expanded="true"]::after {
+  @apply -rotate-135 translate-y-0.5;
+}
+
+/* Submenu: nested below md, dropdown from md. */
+/* flex-col: the list component sets "nav ul" in a row. */
+.tmb-nav--sub {
+  @apply m-0 p-0 list-none ps-4 flex flex-col
+  md:absolute md:top-full md:left-0 md:z-50 md:min-w-56 md:ps-0 md:py-1
+  md:rounded-md md:bg-white md:shadow-lg md:ring-1 md:ring-silver-950/10
+  dark:md:bg-silver-900 dark:md:ring-silver-50/10;
+
+  & li { @apply m-0 p-0; }
+  & li::before { content: none; }
+
+  & a { @apply md:border-b-0 md:border-l-3 md:border-l-transparent md:py-2; }
+}
+
+/* In a dropdown, the current page is marked on the left. */
+.tmb-nav--sub a[aria-current="page"] {
+  @apply md:border-l-primary-600 dark:md:border-l-primary-400;
+}
+
+/* Closed (once the component is ready). */
+.tmb-nav[data-nav-ready] .tmb-nav--parent[aria-expanded="false"] + :is(.tmb-nav--sub, .tmb-nav--mega) {
+  @apply hidden;
+}
+
+/* ---- Mega menu ------------------------------------------------------------ */
+
+/*
+ * A .tmb-nav--parent button followed by a .tmb-nav--mega panel: up to 4
+ * columns (the next ones are not shown), each with an optional title and up
+ * to 8 links (the next ones are not shown). From md, a panel on the whole
+ * width of the nav, below it; below md, nested in the list like a submenu.
+ *
+ * <li>
+ *   <button type="button" class="tmb-nav--parent" aria-controls="mega-services">Services</button>
+ *   <div class="tmb-nav--mega" id="mega-services">
+ *     <div class="tmb-nav--mega-col">
+ *       <p class="tmb-nav--mega-title">Title</p>        (optional; or a link:
+ *                                                        <a class="tmb-nav--mega-title">)
+ *       <ul>
+ *         <li><a href="...">Link</a></li>
+ *       </ul>
+ *     </div>
+ *   </div>
+ * </li>
+ */
+
+/* The panel is placed on the nav block, not on its item. */
+.tmb-nav--block { @apply md:relative; }
+.tmb-nav--menu > li:has(> .tmb-nav--mega) { @apply md:static; }
+
+.tmb-nav--mega {
+  @apply grid gap-x-6 gap-y-4 ps-4 py-2
+    md:absolute md:inset-x-0 md:top-full md:z-50 md:p-6
+    md:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none
+    md:rounded-b-md md:bg-white md:shadow-lg md:ring-1 md:ring-silver-950/10
+    dark:md:bg-silver-900 dark:md:ring-silver-50/10;
+}
+
+/* 4 columns max, 8 links max per column. */
+.tmb-nav--mega-col:nth-child(n + 5),
+.tmb-nav--mega-col li:nth-child(n + 9) { @apply hidden; }
+
+.tmb-nav--mega-col {
+  @apply min-w-0;
+
+  /* flex-col: the list component sets "nav ul" in a row. */
+  & ul { @apply m-0 p-0 list-none flex flex-col; }
+  & li { @apply m-0 p-0; }
+  & li::before { content: none; }
+}
+
+/* Column title: small capitals, a line below. */
+.tmb-nav--mega-title {
+  @apply block m-0 mb-2 px-3 pb-2 text-xs font-bold uppercase tracking-wide
+    text-primary-800 dark:text-primary-300
+    border-b border-silver-200 dark:border-silver-700;
+}
+
+/* Links: lighter than the bar, marked on the start side on hover and when
+   current. ".tmb-nav--menu .tmb-nav--mega a" beats ".tmb-nav--menu a". */
+.tmb-nav--menu .tmb-nav--mega a {
+  @apply py-2 md:py-1.5 rounded-sm font-normal
+    border-b-0 border-l-3 border-l-transparent md:border-b-0;
+}
+
+/* Title as a link: same look as the text title, underlined on hover. */
+.tmb-nav--menu .tmb-nav--mega a.tmb-nav--mega-title {
+  @apply pt-0 pb-2 md:pt-0 md:pb-2 font-bold rounded-none
+    border-l-0 border-b md:border-b
+    border-b-silver-200 md:border-b-silver-200 dark:border-b-silver-700 dark:md:border-b-silver-700
+    text-primary-800 dark:text-primary-300
+    hover:bg-transparent hover:underline dark:hover:bg-transparent;
+}
+
+.tmb-nav--menu .tmb-nav--mega a[aria-current="page"] {
+  @apply font-bold border-l-primary-600 dark:border-l-primary-400;
+}
+
+/* ---- Always as on small screens (.tmb-nav--burger) ------------------------ */
+
+/* The md rules above are undone: ".tmb-nav--burger" adds a class to each
+   selector, so these win at every width. */
+.tmb-nav--burger[data-nav-ready] button.tmb-nav--toggle { @apply inline-flex; }
+
+.tmb-nav--burger .tmb-nav--block { @apply block static; }
+
+.tmb-nav--burger .tmb-nav--menu { @apply flex-col flex-nowrap; }
+
+.tmb-nav--burger[data-nav-ready] .tmb-nav--menu:not(.is-open) { @apply hidden; }
+
+.tmb-nav--burger .tmb-nav--menu > li,
+.tmb-nav--burger .tmb-nav--menu > li:has(> .tmb-nav--mega) { @apply static; }
+
+.tmb-nav--burger .tmb-nav--menu a,
+.tmb-nav--burger .tmb-nav--menu button.tmb-nav--parent,
+.tmb-nav--burger .tmb-nav--menu button.tmb-nav--parent:focus {
+  @apply border-b-0 border-l-3 border-l-transparent;
+}
+
+.tmb-nav--burger .tmb-nav--menu button.tmb-nav--parent { @apply w-full; }
+
+.tmb-nav--burger .tmb-nav--menu a:is([aria-current="page"], [aria-current="true"]),
+.tmb-nav--burger .tmb-nav--menu button.tmb-nav--parent.is-active {
+  @apply border-l-primary-600 dark:border-l-primary-400;
+}
+
+.tmb-nav--burger .tmb-nav--sub,
+.tmb-nav--burger .tmb-nav--mega {
+  @apply static z-auto min-w-0 ps-4 py-0 rounded-none bg-transparent shadow-none ring-0
+    dark:bg-transparent;
+}
+
+.tmb-nav--burger .tmb-nav--mega { @apply grid-cols-1 lg:grid-cols-1 lg:grid-flow-row; }
+
+/* ---- Short menu in the header (.tmb-nav--short) ------------------------- */
+
+.tmb-nav--short { @apply border-b-0; }
+
+.tmb-nav--short button.tmb-nav--toggle,
+.tmb-nav--short[data-nav-ready] button.tmb-nav--toggle { @apply hidden; }
+
+/* One row at every width; it scrolls sideways when it is too long. */
+.tmb-nav--short .tmb-nav--menu,
+.tmb-nav--short[data-nav-ready] .tmb-nav--menu:not(.is-open) {
+  @apply flex flex-row flex-nowrap justify-start md:justify-center gap-1 overflow-x-auto;
+}
+
+/* The row (not the open panel, a column): items centered, a submenu
+   parent (button) on the same line as the links. */
+.tmb-nav--short .tmb-nav--menu:not(.is-open) { @apply items-center; }
+
+/* Links: rounded, no bar under them; the current one in the primary
+   color, on a light background. */
+.tmb-nav--short .tmb-nav--menu a {
+  @apply py-2 px-3 rounded-md whitespace-nowrap border-0 md:border-0;
+}
+
+.tmb-nav--short .tmb-nav--menu a:is([aria-current="page"], [aria-current="true"]) {
+  @apply bg-primary-50 text-primary-800 dark:bg-primary-950/50 dark:text-primary-200;
+}
+
+/* Submenu parent: the look of the links (rounded, no bar under it). */
+.tmb-nav--short .tmb-nav--menu button.tmb-nav--parent,
+.tmb-nav--short .tmb-nav--menu button.tmb-nav--parent:focus {
+  @apply py-2 px-3 rounded-md whitespace-nowrap border-0 md:border-0;
+}
+
+.tmb-nav--short .tmb-nav--menu button.tmb-nav--parent.is-active {
+  @apply bg-primary-50 text-primary-800 dark:bg-primary-950/50 dark:text-primary-200;
+}
+
+/* From md, a dropdown must not be cut by the sideways scroll. */
+.tmb-nav--short:has(.tmb-nav--parent) .tmb-nav--menu,
+.tmb-nav--short[data-nav-ready]:has(.tmb-nav--parent) .tmb-nav--menu:not(.is-open) {
+  @apply md:overflow-visible;
+}
+
+/* With the "Menu" button: shown below md; the list in a panel under it. */
+.tmb-nav--short:has(.tmb-nav--toggle) { @apply relative; }
+
+.tmb-nav--short[data-nav-ready]:has(.tmb-nav--toggle) button.tmb-nav--toggle {
+  @apply inline-flex md:hidden;
+}
+
+.tmb-nav--short[data-nav-ready]:has(.tmb-nav--toggle) .tmb-nav--menu {
+  @apply max-md:absolute max-md:start-0 max-md:top-full max-md:z-50 max-md:min-w-64
+    max-md:flex-col max-md:gap-0 max-md:p-2 max-md:rounded-md max-md:bg-white max-md:shadow-lg
+    max-md:ring-1 max-md:ring-silver-950/10 dark:max-md:bg-silver-900 dark:max-md:ring-silver-50/10;
+}
+
+.tmb-nav--short[data-nav-ready]:has(.tmb-nav--toggle) .tmb-nav--menu:not(.is-open) {
+  @apply max-md:hidden;
+}
+
+/* ---- Short menu, "Menu" button up to xl (.tmb-nav--short-xl) ---------- */
+/* For a long short menu (many links, a submenu): the "Menu" button and the
+   panel until xl (1280px) instead of md; in the panel, the submenus nested
+   as on small screens. With .tmb-nav--short and a .tmb-nav--toggle. */
+
+@variant max-xl {
+  .tmb-nav--short-xl[data-nav-ready]:has(.tmb-nav--toggle) button.tmb-nav--toggle { @apply inline-flex; }
+
+  .tmb-nav--short-xl[data-nav-ready]:has(.tmb-nav--toggle) .tmb-nav--menu {
+    @apply absolute start-0 top-full z-50 min-w-64 flex-col items-stretch gap-0 p-2 rounded-md
+      overflow-visible bg-white shadow-lg ring-1 ring-silver-950/10
+      dark:bg-silver-900 dark:ring-silver-50/10;
+  }
+
+  .tmb-nav--short-xl[data-nav-ready]:has(.tmb-nav--toggle) .tmb-nav--menu:not(.is-open) { @apply hidden; }
+
+  .tmb-nav--short-xl .tmb-nav--menu > li { @apply static; }
+
+  .tmb-nav--short-xl .tmb-nav--menu button.tmb-nav--parent { @apply w-full; }
+
+  .tmb-nav--short-xl .tmb-nav--sub {
+    @apply static z-auto min-w-0 ps-4 py-0 rounded-none bg-transparent shadow-none ring-0
+      dark:bg-transparent;
+  }
+
+  .tmb-nav--short-xl .tmb-nav--sub a { @apply border-l-0; }
+}
+
+/* ---- With the search (.tmb-nav--search) ---------------------------------- */
+/* From md, the bar in two halves: the menu, then the search
+   (.tmb-nav--search-zone, after the list) on the end side. */
+
+.tmb-nav--search { @apply border-b-transparent; }
+
+.tmb-nav--search-zone { @apply px-4 pt-2 pb-4 md:p-0 md:justify-self-end md:w-[min(100%,24rem)]; }
+
+@variant md {
+  .tmb-nav--search .tmb-nav--block { @apply grid grid-cols-2 items-center; }
+  .tmb-nav--search .tmb-nav--menu { @apply flex-nowrap; }
+  .tmb-nav--search .tmb-nav--menu > li { @apply whitespace-nowrap; }
+}
+
+}

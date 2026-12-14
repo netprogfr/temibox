@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social navigation · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Social navigation</h1>
+
+<div data-component="social">
+
+    <section class="test-default">
+      <!-- tmb-social--labels: visible names -->
+      <nav class="tmb-social" data-component="social" aria-labelledby="social-title-preview">
+        <p class="tmb-social--title" id="social-title-preview">Follow us</p>
+        <ul class="tmb-social--list">
+          <li><a class="tmb-social--link tmbi-facebook-circle" href="https://facebook.com/..." title="Facebook (new window)" target="_blank" rel="noopener">
+                <span class="tmb-social--name">Facebook</span></a></li>
+          <li><a class="tmb-social--link tmbi-linkedin-box" href="..." ...></a></li>
+        </ul>
+      </nav>
+    </section>
+
+  <h2>Icons only</h2>
+
+  <nav class="tmb-social" aria-labelledby="social-ex-1">
+    <p class="tmb-social--title" id="social-ex-1">Follow us</p>
+    <ul class="tmb-social--list">
+      <li><a class="tmb-social--link tmbi-facebook-circle" href="#" title="Facebook (new window)" target="_blank" rel="noopener"><span class="tmb-social--name">Facebook</span></a></li>
+      <li><a class="tmb-social--link tmbi-twitter-x" href="#" title="X (new window)" target="_blank" rel="noopener"><span class="tmb-social--name">X</span></a></li>
+      <li><a class="tmb-social--link tmbi-linkedin-box" href="#" title="LinkedIn (new window)" target="_blank" rel="noopener"><span class="tmb-social--name">LinkedIn</span></a></li>
+      <li><a class="tmb-social--link tmbi-instagram" href="#" title="Instagram (new window)" target="_blank" rel="noopener"><span class="tmb-social--name">Instagram</span></a></li>
+      <li><a class="tmb-social--link tmbi-youtube" href="#" title="YouTube (new window)" target="_blank" rel="noopener"><span class="tmb-social--name">YouTube</span></a></li>
+      <li><a class="tmb-social--link tmbi-gitlab" href="#" title="GitLab (new window)" target="_blank" rel="noopener"><span class="tmb-social--name">GitLab</span></a></li>
+    </ul>
+  </nav>
+
+  <h2>With the names</h2>
+
+  <nav class="tmb-social tmb-social--labels" aria-labelledby="social-ex-2">
+    <p class="tmb-social--title" id="social-ex-2">Follow us</p>
+    <ul class="tmb-social--list">
+      <li><a class="tmb-social--link tmbi-facebook-circle" href="#" title="Facebook (new window)" target="_blank" rel="noopener"><span class="tmb-social--name">Facebook</span></a></li>
+      <li><a class="tmb-social--link tmbi-linkedin-box" href="#" title="LinkedIn (new window)" target="_blank" rel="noopener"><span class="tmb-social--name">LinkedIn</span></a></li>
+      <li><a class="tmb-social--link tmbi-youtube" href="#" title="YouTube (new window)" target="_blank" rel="noopener"><span class="tmb-social--name">YouTube</span></a></li>
+    </ul>
+  </nav>
+
+</div>
+</main>
+</body>
+</html>

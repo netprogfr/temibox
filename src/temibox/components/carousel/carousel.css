@@ -1,0 +1,178 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Carousel */
+/* ============================================================================== */
+
+/*
+ * Up to 3 slides (text and image), one visible at a time, with a smooth
+ * slide; previous / next chevrons and numbered buttons below.
+ *
+ * <section class="tmb-carousel" aria-label="News" data-component="carousel">
+ *   <div class="tmb-carousel--viewport">
+ *     <div class="tmb-carousel--track">
+ *       <div class="tmb-carousel--slide">
+ *         <img class="tmb-carousel--image" src="..." alt="...">       (optional)
+ *         <div class="tmb-carousel--content">
+ *           <h3 class="tmb-carousel--title">Title</h3>
+ *           <p>Text...</p>                        (or a wrapper:
+ *                                         <div class="tmb-carousel--text">)
+ *         </div>
+ *       </div>
+ *       ... (3 slides max: the next ones are not shown)
+ *     </div>
+ *   </div>
+ * </section>
+ *
+ * - The controls (chevrons, numbers) are added by carousel.ts. Labels:
+ *   data-carousel-prev, data-carousel-next, data-carousel-slide
+ *   ("Slide %1 of %2"); in English by default.
+ * - Image on the start side, text on the end side (from md); stacked on
+ *   small screens. .tmb-carousel--image-end: image on the end side.
+ * - Without JavaScript: the slides scroll horizontally (scroll snap).
+ * - .tmb-carousel--slow: a longer, softer slide (1.2s instead of 0.5s).
+ * - Buttons with their text: data-buttons="text" on the carousel or an
+ *   ancestor (RGAA: no button reduced to an icon).
+ * - Smooth slide, off with data-motion="off" or prefers-reduced-motion.
+ */
+
+.tmb-carousel {
+  @apply relative my-6 overflow-hidden rounded-lg
+    bg-white dark:bg-silver-900 ring-1 ring-silver-950/10 shadow-md shadow-black/5;
+}
+
+/* Without JavaScript: horizontal scroll with snap points. */
+.tmb-carousel--viewport {
+  @apply overflow-x-auto;
+  scroll-snap-type: x mandatory;
+}
+
+.tmb-carousel--track {
+  @apply flex items-stretch;
+}
+
+/* With JavaScript: the track slides. */
+.tmb-carousel[data-carousel-ready] {
+  & .tmb-carousel--viewport { @apply overflow-hidden; }
+
+  & .tmb-carousel--track {
+    transform: translateX(calc(var(--tmb-carousel-index, 0) * -100%));
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &:dir(rtl) .tmb-carousel--track {
+    transform: translateX(calc(var(--tmb-carousel-index, 0) * 100%));
+  }
+}
+
+.tmb-carousel--slide {
+  @apply grid shrink-0 w-full m-0 md:grid-cols-2 md:min-h-72;
+  scroll-snap-align: start;
+
+  /* 3 slides max. */
+  &:nth-child(n + 4) { @apply hidden; }
+
+  /* Without image: the text on the whole width. */
+  &:not(:has(> .tmb-carousel--image)) { @apply md:grid-cols-1; }
+}
+
+.tmb-carousel--image {
+  @apply block w-full h-56 m-0 object-cover;
+  /* From md: the height of the slide (its text, 18rem min), whatever the
+     proportions of the image (cropped). */
+  @apply md:h-0 md:min-h-full;
+}
+
+.tmb-carousel--image-end .tmb-carousel--image { @apply md:order-last; }
+
+.tmb-carousel--content {
+  @apply flex flex-col justify-center gap-2 p-6 md:p-10;
+
+  & > :first-child { @apply mt-0; }
+  & > :last-child { @apply mb-0; }
+}
+
+/* Text in a wrapper (e.g. formatted text): without the outer margins. */
+.tmb-carousel--text {
+  & > :first-child { @apply mt-0; }
+  & > :last-child { @apply mb-0; }
+}
+
+.tmb-carousel--title {
+  @apply mt-0 mb-1 text-2xl text-primary-800 dark:text-primary-300;
+}
+
+/* Controls: previous, numbers, next. */
+.tmb-carousel--controls {
+  @apply flex items-center justify-center gap-2 px-4 py-3
+    border-t border-silver-950/10 dark:border-white/10;
+}
+
+.tmb-carousel .tmb-carousel--controls button {
+  @apply inline-flex items-center justify-center size-9 p-0 m-0 rounded-full
+    border-0 text-sm font-semibold tabular-nums cursor-pointer
+    bg-transparent text-primary-800 dark:text-primary-300
+    ring-1 ring-inset ring-silver-950/15 dark:ring-white/20
+    transition-colors duration-150;
+
+  &:hover { @apply bg-primary-50 dark:bg-primary-950; }
+
+  &:focus-visible { @apply outline-2 outline-offset-2 outline-primary-500; }
+
+  &[aria-current="true"] {
+    @apply bg-primary-700 text-white ring-primary-700
+      dark:bg-primary-400 dark:text-silver-950 dark:ring-primary-400;
+  }
+}
+
+/* Chevrons: SVG masks (Remix Icon 4.6.0, arrow-left-s-line,
+   arrow-right-s-line), without the icons extension. */
+.tmb-carousel .tmb-carousel--controls :is(.tmb-carousel--prev, .tmb-carousel--next)::before {
+  content: "";
+  @apply size-6 bg-current;
+  -webkit-mask: var(--tmb-carousel-chevron) center / contain no-repeat;
+  mask: var(--tmb-carousel-chevron) center / contain no-repeat;
+}
+
+.tmb-carousel--prev {
+  --tmb-carousel-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z'/%3E%3C/svg%3E");
+}
+
+.tmb-carousel--next {
+  --tmb-carousel-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z'/%3E%3C/svg%3E");
+}
+
+/* Right-to-left: the chevrons point the other way. */
+.tmb-carousel:dir(rtl) :is(.tmb-carousel--prev, .tmb-carousel--next)::before { transform: scaleX(-1); }
+
+.tmb-carousel--status { @apply sr-only; }
+
+@media (forced-colors: active) {
+  .tmb-carousel .tmb-carousel--controls button[aria-current="true"] { border: 2px solid Highlight; }
+}
+
+/* Buttons with their text (data-buttons="text" on an ancestor): the chevrons
+   show their aria-label. */
+:is([data-buttons="text"] .tmb-carousel, .tmb-carousel[data-buttons="text"]) .tmb-carousel--controls {
+  @apply flex-wrap;
+  button { @apply shrink-0; }
+  :is(.tmb-carousel--prev, .tmb-carousel--next) {
+    @apply w-auto gap-1 ps-1.5 pe-3 whitespace-nowrap;
+    &::after { content: attr(aria-label); }
+  }
+  .tmb-carousel--next { @apply flex-row-reverse ps-3 pe-1.5; }
+}
+
+/* Slow: a longer, softer slide (1.2s instead of 0.5s). */
+.tmb-carousel--slow[data-carousel-ready] .tmb-carousel--track {
+  transition-duration: 1.2s;
+  transition-timing-function: ease-in-out;
+}
+
+}

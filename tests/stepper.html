@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stepper · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Stepper</h1>
+
+<div data-component="stepper">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <ol class="tmb-stepper" aria-label="Order">
+        <li class="tmb-stepper--done">
+          <a class="tmb-stepper--label" href="#">Cart</a>
+          <span class="sr-only">(done)</span>
+        </li>
+        <li class="tmb-stepper--done">
+          <a class="tmb-stepper--label" href="#">Account</a>
+          <span class="sr-only">(done)</span>
+        </li>
+        <li aria-current="step">
+          <span class="tmb-stepper--label">Delivery</span>
+          <span class="tmb-stepper--text">Address and date</span>
+        </li>
+        <li><span class="tmb-stepper--label">Payment</span></li>
+        <li><span class="tmb-stepper--label">Confirmation</span></li>
+      </ol>
+    </section>
+
+    <h2>Horizontal</h2>
+
+    <ol class="tmb-stepper" aria-label="Order">
+      <li class="tmb-stepper--done">
+        <a class="tmb-stepper--label" href="#">Cart</a>
+        <span class="sr-only">(done)</span>
+      </li>
+      <li class="tmb-stepper--done">
+        <a class="tmb-stepper--label" href="#">Account</a>
+        <span class="sr-only">(done)</span>
+      </li>
+      <li aria-current="step">
+        <span class="tmb-stepper--label">Delivery</span>
+        <span class="tmb-stepper--text">Address and date</span>
+      </li>
+      <li><span class="tmb-stepper--label">Payment</span></li>
+      <li><span class="tmb-stepper--label">Confirmation</span></li>
+    </ol>
+
+    <h2>Vertical</h2>
+
+    <ol class="tmb-stepper tmb-stepper--vertical" aria-label="Registration">
+      <li class="tmb-stepper--done">
+        <span class="tmb-stepper--label">Your details</span>
+        <span class="tmb-stepper--text">Name, email and phone number.</span>
+        <span class="sr-only">(done)</span>
+      </li>
+      <li aria-current="step">
+        <span class="tmb-stepper--label">Documents</span>
+        <span class="tmb-stepper--text">Proof of address and identity.</span>
+      </li>
+      <li>
+        <span class="tmb-stepper--label">Validation</span>
+        <span class="tmb-stepper--text">Within two working days.</span>
+      </li>
+    </ol>
+
+  </section>
+</div>
+
+<h2>Vertical on small screens</h2>
+<ol class="tmb-stepper tmb-stepper--responsive" aria-label="Responsive order">
+  <li class="tmb-stepper--done"><a class="tmb-stepper--label" href="#">Cart</a><span class="sr-only">(done)</span></li>
+  <li aria-current="step"><span class="tmb-stepper--label">Delivery</span></li>
+  <li><span class="tmb-stepper--label">Payment</span></li>
+</ol>
+</main>
+</body>
+</html>

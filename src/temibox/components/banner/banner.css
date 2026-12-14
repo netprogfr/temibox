@@ -1,0 +1,161 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* ---------------------------------------------------------------------------- */
+/* Banner/Hero section */
+
+/*
+ * Formats: default; .tmb-banner--compact (thin band, smaller title: inner
+ * pages, notices); .tmb-banner--large (hero: tall band, larger title and
+ * text). The title is a h1 (or h2, h3) or a .tmb-h1.
+ *
+ * Breadcrumb (optional, breadcrumb component): above the title, in the
+ * band. On a dark background (.tmb-bg--<color>-dark), in the white text.
+ *
+ * <section class="tmb-banner tmb-banner--compact tmb-bg">
+ *   <div class="tmb-container">
+ *     <nav class="tmb-breadcrumb" aria-label="Breadcrumb">...</nav>
+ *     <h1>Title</h1>
+ *   </div>
+ * </section>
+ *
+ * Full screen hero with an image: .tmb-banner--screen (the height of the
+ * window under the header, the text at the bottom), .tmb-banner--image (the
+ * image, background-image on the section, under a dark veil),
+ * .tmb-banner--fade (the page
+ * background melts into the top of the image), and the text in an opaque
+ * .tmb-banner--box:
+ *
+ * <section class="tmb-banner tmb-banner--large tmb-banner--screen tmb-banner--image tmb-banner--fade"
+ *   style="background-image: url(school.jpg)">
+ *   <div class="tmb-container">
+ *     <div class="tmb-banner--box"><h1>Title</h1><p>Text</p></div>
+ *   </div>
+ * </section>
+ *
+ * Image on the end side, on half (.tmb-banner--half) or a third
+ * (.tmb-banner--third) of the band: the color of the band (.tmb-bg...) on
+ * the rest, the image melting into it. An <img class="tmb-banner--picture">
+ * first in the band (decorative: alt=""); below md, a band above the text:
+ *
+ * <section class="tmb-banner tmb-banner--half tmb-bg--lime">
+ *   <img class="tmb-banner--picture" src="banner.jpg" alt="">
+ *   <div class="tmb-container"><h1>Title</h1><p>Text</p></div>
+ * </section>
+ */
+
+.tmb-banner {
+  @apply py-8 mb-6;
+
+  h1, .tmb-h1 { @apply my-2; }
+}
+
+/* Breadcrumb above the title: close to it. */
+.tmb-banner .tmb-breadcrumb { @apply mt-1 mb-3; }
+
+/* Dark backgrounds: the breadcrumb in the text color (white), links
+   underlined. */
+.tmb-banner[class*="-dark"] .tmb-breadcrumb {
+  &, & a, & [aria-current="page"], & li + li::before { color: inherit; }
+  & a { @apply underline; }
+}
+
+/* Compact: thin band, smaller title and text. */
+.tmb-banner--compact {
+  @apply py-3 mb-4;
+
+  :is(h1, h2, h3, .tmb-h1) { @apply my-1 text-xl md:text-2xl; }
+  p { @apply my-1 text-sm; }
+  & .tmb-breadcrumb { @apply mt-1 mb-2; }
+}
+
+/* Large (hero): tall band, larger title, lead text. */
+.tmb-banner--large {
+  @apply py-14 md:py-24 mb-8;
+
+  :is(h1, h2, h3, .tmb-h1) { @apply mt-0 mb-4 text-4xl md:text-5xl leading-tight; }
+  p { @apply max-w-3xl text-lg md:text-xl; }
+  & > .tmb-container > :last-child { @apply mb-0; }
+}
+
+/* Full screen: the band fills the window under the header (minus
+   --tmb-banner-offset, 11rem: header and navigation), the text at the
+   bottom. */
+.tmb-banner--screen {
+  @apply flex items-end py-12;
+  min-height: max(28rem, calc(100svh - var(--tmb-banner-offset, 11rem)));
+
+  & > .tmb-container { @apply w-full; }
+}
+
+/* Image under a dark veil, white text. The image: background-image on the
+   section (style="background-image: url(...)", relative to the page); the
+   veil (and the fade) on a layer between the image and the text. */
+.tmb-banner--image {
+  @apply relative isolate text-white bg-cover bg-no-repeat;
+  background-position: center bottom;
+
+  &::before {
+    content: "";
+    @apply absolute inset-0 -z-10 pointer-events-none;
+    background: linear-gradient(to top, rgb(0 0 40 / .82) 0%, rgb(0 0 40 / .55) 45%, rgb(0 0 40 / .15) 100%);
+  }
+}
+
+/* Fade: the page background melts into the top of the band (header without
+   a line above an image). */
+.tmb-banner--fade {
+  --tmb-banner-fade: var(--color-white);
+  &:where([data-theme=dark], [data-theme=dark] *) { --tmb-banner-fade: var(--color-gray-900); }
+
+  &::before {
+    background:
+      linear-gradient(to bottom, var(--tmb-banner-fade) 0, transparent 10rem),
+      linear-gradient(to top, rgb(0 0 40 / .82) 0%, rgb(0 0 40 / .55) 45%, rgb(0 0 40 / .15) 100%);
+  }
+}
+
+/* Box: the text in an opaque box, readable on an image. */
+.tmb-banner--box {
+  @apply max-w-[40rem] px-5 py-6 md:px-9 md:py-8 rounded-xl
+    bg-white text-silver-950 dark:bg-gray-900 dark:text-silver-100
+    shadow-2xl shadow-black/45;
+
+  :is(h1, h2, h3, .tmb-h1, p) { color: inherit; }
+  :is(h1, .tmb-h1) { @apply mt-1 leading-[1.1]; font-size: clamp(2rem, 4.5vw, 3.25rem); }
+  & > :last-child { @apply mb-0; }
+}
+
+/* Image on the end side (.tmb-banner--half, .tmb-banner--third): the color
+   of the band on the rest, the image melting into it (mask from
+   transparent). Below md, the image is a band above the text, melting into
+   the color downwards. */
+.tmb-banner--half,
+.tmb-banner--third {
+  @apply relative isolate overflow-hidden pt-44 md:pt-8;
+
+  & > .tmb-banner--picture {
+    @apply absolute inset-x-0 top-0 -z-10 w-full h-48 max-w-none object-cover
+      md:inset-x-auto md:right-0 md:h-full;
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent);
+
+    @variant md {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 60%);
+      mask-image: linear-gradient(to right, transparent, #000 60%);
+    }
+  }
+}
+.tmb-banner--half > .tmb-banner--picture { @apply md:w-1/2; }
+.tmb-banner--third > .tmb-banner--picture { @apply md:w-1/3; }
+
+/* The text stays on the color (the start of the image is transparent). */
+.tmb-banner--half > .tmb-container > :not(.tmb-breadcrumb) { @apply md:max-w-[calc(50%+4rem)]; }
+.tmb-banner--third > .tmb-container > :not(.tmb-breadcrumb) { @apply md:max-w-[62%]; }
+}

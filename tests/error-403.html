@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access denied (403) · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Access denied (403)</h1>
+
+<div data-component="tag"></div>
+<div data-component="template">
+
+  <h2>1. Image as a background</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--cover">
+      <img class="tmb-template--image" src="img/cover.svg" alt="">
+      <div class="tmb-template--content">
+        <span class="tmb-tag--red">Error 403</span>
+        <h2 class="tmb-h1">Access denied</h2>
+        <p>You do not have the rights to see this page. Sign in with an account that has them, or search the site.</p>
+        <form class="tmb-search mb-4" role="search" action="#" onsubmit="return false" data-component="search">
+          <label class="sr-only" for="search-403-cover">Search the site</label>
+          <input type="search" id="search-403-cover" name="q" placeholder="Search">
+          <button type="submit" class="tmb-search--button tmbi-search">Search</button>
+        </form>
+        <div class="flex flex-wrap gap-2" data-component="button">
+          <a href="/user/login" class="tmb-btn tmbi-lock">Sign in</a>
+          <a href="/" class="tmb-btn--secondary">Back to the home page</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <h2>2. Two columns: image, text</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--split">
+      <img class="tmb-template--image" src="img/image-tall.svg" alt="">
+      <div class="tmb-template--content">
+        <span class="tmb-tag--red">Error 403</span>
+        <h2 class="tmb-h1">Access denied</h2>
+        <p>You do not have the rights to see this page. Sign in with an account that has them, or search the site.</p>
+        <form class="tmb-search mb-4" role="search" action="#" onsubmit="return false" data-component="search">
+          <label class="sr-only" for="search-403-split">Search the site</label>
+          <input type="search" id="search-403-split" name="q" placeholder="Search">
+          <button type="submit" class="tmb-search--button tmbi-search">Search</button>
+        </form>
+        <div class="flex flex-wrap gap-2" data-component="button">
+          <a href="/user/login" class="tmb-btn tmbi-lock">Sign in</a>
+          <a href="/" class="tmb-btn--secondary">Back to the home page</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <h2>3. Two columns: text, image</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--split tmb-template--reverse">
+      <img class="tmb-template--image" src="img/image-tall.svg" alt="">
+      <div class="tmb-template--content">
+        <span class="tmb-tag--red">Error 403</span>
+        <h2 class="tmb-h1">Access denied</h2>
+        <p>You do not have the rights to see this page. Sign in with an account that has them, or search the site.</p>
+        <form class="tmb-search mb-4" role="search" action="#" onsubmit="return false" data-component="search">
+          <label class="sr-only" for="search-403-reverse">Search the site</label>
+          <input type="search" id="search-403-reverse" name="q" placeholder="Search">
+          <button type="submit" class="tmb-search--button tmbi-search">Search</button>
+        </form>
+        <div class="flex flex-wrap gap-2" data-component="button">
+          <a href="/user/login" class="tmb-btn tmbi-lock">Sign in</a>
+          <a href="/" class="tmb-btn--secondary">Back to the home page</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <h2>4. Without the search bar</h2>
+
+  <div class="rounded-lg overflow-hidden ring-1 ring-silver-950/10 dark:ring-white/10">
+    <section style="--tmb-template-height: 36rem" class="tmb-template tmb-template--cover">
+      <img class="tmb-template--image" src="img/cover.svg" alt="">
+      <div class="tmb-template--content">
+        <span class="tmb-tag--red">Error 403</span>
+        <h2 class="tmb-h1">Access denied</h2>
+        <p>You do not have the rights to see this page. Sign in with an account that has them, or contact the administrator.</p>
+        <div class="flex flex-wrap gap-2" data-component="button">
+          <a href="/user/login" class="tmb-btn tmbi-lock">Sign in</a>
+          <a href="/" class="tmb-btn--secondary">Back to the home page</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Switch · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Switch</h1>
+
+<div data-component="switch">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <label class="tmb-switch"><input type="checkbox" role="switch"> Notifications</label>
+
+      <!-- Group (stacked) -->
+      <div class="tmb-switches">
+        <label class="tmb-switch"><input type="checkbox" role="switch" checked> Notifications</label>
+        <label class="tmb-switch"><input type="checkbox" role="switch" disabled> Disabled</label>
+      </div>
+    </section>
+
+    <h2>Switch</h2>
+
+    <div class="tmb-switches">
+      <label class="tmb-switch"><input type="checkbox" role="switch" checked> Notifications</label>
+      <label class="tmb-switch"><input type="checkbox" role="switch"> Dark mode</label>
+      <label class="tmb-switch"><input type="checkbox" role="switch" disabled> Disabled</label>
+      <label class="tmb-switch"><input type="checkbox" role="switch" checked disabled> On and disabled</label>
+    </div>
+
+    <h2>Sizes</h2>
+
+    <div class="tmb-switches">
+      <label class="tmb-switch tmb-switch--sm"><input type="checkbox" role="switch" checked> Small (--sm)</label>
+      <label class="tmb-switch"><input type="checkbox" role="switch" checked> Default</label>
+      <label class="tmb-switch tmb-switch--lg"><input type="checkbox" role="switch" checked> Large (--lg)</label>
+    </div>
+
+    <h2>Settings list</h2>
+
+    <div class="tmb-block max-w-md grid gap-4">
+      <label class="tmb-switch tmb-switch--end"><input type="checkbox" role="switch" checked> Email newsletter</label>
+      <label class="tmb-switch tmb-switch--end"><input type="checkbox" role="switch"> Text messages</label>
+      <label class="tmb-switch tmb-switch--end"><input type="checkbox" role="switch" checked> Show my profile</label>
+    </div>
+
+  </section>
+</div>
+</main>
+</body>
+</html>

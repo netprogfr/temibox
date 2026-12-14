@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Segmented control · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Segmented control</h1>
+
+<div data-component="segmented">
+
+    <section class="test-default">
+      <fieldset class="tmb-segmented" data-component="segmented">
+        <legend class="tmb-segmented--legend">Display</legend>
+        <div class="tmb-segmented--items">
+          <label><input type="radio" name="display" value="list" checked> <span class="tmbi-list-check">List</span></label>
+          <label><input type="radio" name="display" value="grid"> <span class="tmbi-grid">Grid</span></label>
+          <label><input type="radio" name="display" value="map"> <span class="tmbi-map-pin">Map</span></label>
+        </div>
+      </fieldset>
+    </section>
+
+  <h2 class="mt-0">Structure</h2>
+
+  <div class="grid gap-6 mb-6">
+    <fieldset class="tmb-segmented">
+      <legend class="tmb-segmented--legend">Display</legend>
+      <div class="tmb-segmented--items">
+        <label><input type="radio" name="demo-seg-display" value="list" checked> <span class="tmbi-list-check">List</span></label>
+        <label><input type="radio" name="demo-seg-display" value="grid"> <span class="tmbi-grid">Grid</span></label>
+        <label><input type="radio" name="demo-seg-display" value="map"> <span class="tmbi-map-pin">Map</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="tmb-segmented tmb-segmented--sm tmb-segmented--inline">
+      <legend class="tmb-segmented--legend">Period</legend>
+      <div class="tmb-segmented--items">
+        <label><input type="radio" name="demo-seg-period" value="day" checked> <span>Day</span></label>
+        <label><input type="radio" name="demo-seg-period" value="week"> <span>Week</span></label>
+        <label><input type="radio" name="demo-seg-period" value="month"> <span>Month</span></label>
+        <label><input type="radio" name="demo-seg-period" value="year" disabled> <span>Year</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="tmb-segmented tmb-segmented--icons">
+      <legend class="tmb-segmented--legend sr-only">Display</legend>
+      <div class="tmb-segmented--items">
+        <label><input type="radio" name="demo-seg-icons" value="list" checked> <span class="tmbi-list-check">List</span></label>
+        <label><input type="radio" name="demo-seg-icons" value="grid"> <span class="tmbi-grid">Grid</span></label>
+        <label><input type="radio" name="demo-seg-icons" value="map"> <span class="tmbi-map-pin">Map</span></label>
+      </div>
+    </fieldset>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

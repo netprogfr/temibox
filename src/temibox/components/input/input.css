@@ -1,0 +1,63 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* INPUT */
+/* ============================================================================== */
+
+/* In the manner of the DSFR inputs: light grey background, square corners,
+   no border except a 2px line at the bottom, in the primary color
+   (same as the buttons); offset outline on focus. Checkboxes, radios and
+   buttons override these styles (higher specificity). Textareas get the
+   same style (grey background, colored line at the bottom). */
+input, textarea, [class*="tmb-input"] {
+  @apply w-full rounded-none
+  bg-silver-100 dark:bg-silver-800
+  border-0 border-b-2 border-b-primary-800 dark:border-b-primary-400
+  outline-none focus:outline-solid focus:outline-2 focus:outline-offset-2 focus:outline-primary-500
+  text-base text-silver-800 dark:text-silver-100
+  placeholder:text-silver-500 dark:placeholder:text-silver-400
+  py-1 px-3 leading-8
+  transition-colors duration-200 ease-in-out
+  disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* Textarea: resizable in height only, line height of a text. */
+textarea { @apply block resize-y leading-6 py-2 min-h-24; }
+
+/* Invalid (aria-invalid="true", set by the server or by a script): red line
+   and red outline inside the field, so that the shape changes too, not only
+   the color. The message: text linked to the field with aria-describedby.
+   <input aria-invalid="true" aria-describedby="email-error">
+   <p id="email-error">Enter an email address.</p> */
+input[aria-invalid="true"]:where(:not([type="checkbox"], [type="radio"], [type="range"])),
+textarea[aria-invalid="true"] {
+  @apply border-b-red-600 dark:border-b-red-400;
+  box-shadow: inset 0 0 0 1px var(--color-red-600);
+
+  &:where([data-theme=dark], [data-theme=dark] *) { box-shadow: inset 0 0 0 1px var(--color-red-400); }
+}
+
+/* Field with an icon: <div class="tmb-field tmbi-mail"><input ...></div>.
+   Any tmbi-* icon (+ icons.min.css), placed in the input on the left;
+   in the primary color while the input has the focus. */
+.tmb-field {
+  @apply relative block;
+
+  &::before {
+    @apply pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 m-0 text-silver-500;
+  }
+  &:where([data-theme=dark], [data-theme=dark] *)::before { @apply text-silver-400; }
+
+  &:focus-within::before { @apply text-primary-600; }
+  &:focus-within:where([data-theme=dark], [data-theme=dark] *)::before { @apply text-primary-400; }
+
+  & > input { @apply ps-10; }
+}
+
+}

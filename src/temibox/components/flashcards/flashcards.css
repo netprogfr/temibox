@@ -1,0 +1,219 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Flashcards */
+/* ============================================================================== */
+
+/*
+ * Cards written in the page (a list of questions and answers without
+ * JavaScript):
+ *
+ * <div class="tmb-flashcards" data-flashcards="capitals">
+ *   <ul>
+ *     <li class="tmb-flashcards--card">
+ *       <div class="tmb-flashcards--front">Australia</div>
+ *       <div class="tmb-flashcards--back">Canberra</div>
+ *     </li>
+ *     ...
+ *   </ul>
+ * </div>
+ *
+ * - The script shows one card at a time: a click on the card, Space or
+ *   "Turn over" turns it over; previous / next (arrow keys), shuffle.
+ * - "I know it" puts the card aside, "Review" keeps it: the cards to
+ *   review stay until all are known. Progress kept in the browser
+ *   (localStorage) when the element has an id in data-flashcards.
+ * - Labels in en, fr, de, es, it (lang of the page, or
+ *   data-flashcards-lang).
+ * - Event "tmb-flashcards:done" when all the cards are known, detail
+ *   { id, total }.
+ *
+ * Write mode: data-flashcards-mode="write" on .tmb-flashcards. A field under
+ * the card: the answer is written, then checked ("Check" or Enter); the card
+ * turns over with "Right answer." or "Wrong answer.". Not case sensitive,
+ * accents ignored, spaces trimmed, ’ and ' alike. Accepted answers: the text of the back, or data-answer on
+ * the card ("|" between several answers):
+ *
+ *   <li class="tmb-flashcards--card" data-answer="Canberra">
+ *     <div class="tmb-flashcards--front">Australia</div>
+ *     <div class="tmb-flashcards--back">Canberra, since 1913</div>
+ *   </li>
+ *
+ * No "I know it" / "Review" in this mode: a single "Next card" button after
+ * the check; a right answer puts the card aside, a wrong one keeps it.
+ *
+ * Event "tmb-flashcards:check" after each check, detail { id, card (index),
+ * right, answer }.
+ *
+ * Buttons with their text: data-buttons="text" on the component or on any
+ * ancestor (<html> for the whole site): the icon buttons show their text
+ * next to the icon (RGAA: no button reduced to an icon).
+ */
+
+.tmb-flashcards {
+  @apply grid gap-4 m-0;
+
+  /* Without JavaScript: the questions and their answers. */
+  & > ul {
+    @apply grid gap-3 m-0 p-0 list-none sm:grid-cols-2;
+  }
+
+  & > ul .tmb-flashcards--card {
+    @apply grid m-0 rounded-lg border border-silver-200 dark:border-silver-700 overflow-hidden;
+
+    &::before { content: none; }
+  }
+
+  & > ul .tmb-flashcards--front { @apply p-3 font-semibold bg-silver-50 dark:bg-silver-800; }
+  & > ul .tmb-flashcards--back { @apply p-3; }
+}
+
+/* With JavaScript: the stage (one card, turned over in 3D). */
+.tmb-flashcards--stage {
+  @apply relative min-h-56 cursor-pointer;
+  perspective: 1200px;
+
+  &:focus-visible { @apply outline-2 outline-offset-4 outline-primary-500 rounded-xl; }
+}
+
+.tmb-flashcards--inner {
+  @apply relative grid min-h-56 transition-transform duration-500 motion-reduce:transition-none;
+  transform-style: preserve-3d;
+
+  .tmb-flashcards--flipped & { transform: rotateY(180deg); }
+}
+
+.tmb-flashcards--face {
+  @apply grid place-items-center content-center gap-2 p-6 rounded-xl text-center text-xl
+    border border-silver-200 dark:border-silver-700 shadow-sm
+    bg-white text-silver-900 dark:bg-silver-900 dark:text-silver-100;
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+
+  & > * { @apply m-0; }
+  /* Formatted text (paragraphs, lists). */
+  & > div > * { @apply m-0; }
+  & > div > * + * { @apply mt-2; }
+  & img { @apply max-h-40 w-auto mx-auto; }
+
+  &.tmb-flashcards--answer {
+    @apply bg-primary-50 text-primary-950 border-primary-200
+      dark:bg-primary-950 dark:text-primary-50 dark:border-primary-800;
+    transform: rotateY(180deg);
+  }
+}
+
+/* Small label of each face (Question / Answer). */
+.tmb-flashcards--side {
+  @apply text-xs font-semibold uppercase tracking-wider text-silver-600 dark:text-silver-400;
+
+  .tmb-flashcards--answer & { @apply text-primary-800 dark:text-primary-300; }
+}
+
+.tmb-flashcards--bar {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.tmb-flashcards--group {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.tmb-flashcards--count {
+  @apply text-sm tabular-nums text-silver-700 dark:text-silver-300;
+}
+
+/* ".tmb-flashcards .tmb-flashcards--button" (0,2,0) beats the global
+   "button:focus" of the button component (0,1,1): a clicked button keeps
+   the focus, and kept its dark background. */
+.tmb-flashcards .tmb-flashcards--button {
+  @apply inline-flex items-center justify-center gap-2 m-0 min-h-10 py-2 px-4 rounded-md border-0 cursor-pointer
+    text-sm font-medium text-primary-800 bg-transparent ring-1 ring-primary-300 hover:bg-primary-50
+    dark:text-primary-200 dark:ring-primary-700 dark:hover:bg-primary-900/50
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500
+    disabled:opacity-40 disabled:cursor-default;
+
+  &.tmb-flashcards--icon { @apply size-10 p-0 rounded-full; }
+
+  &.tmb-flashcards--icon::before {
+    content: "";
+    @apply size-5 bg-current;
+    -webkit-mask: var(--tmb-flashcards-icon) center / contain no-repeat;
+    mask: var(--tmb-flashcards-icon) center / contain no-repeat;
+  }
+
+  &.tmb-flashcards--known {
+    @apply text-white bg-green-700 ring-0 hover:bg-green-800 dark:bg-green-600 dark:text-white dark:hover:bg-green-700;
+  }
+
+  /* Write mode: "Next card", after the check. */
+  &.tmb-flashcards--continue {
+    @apply text-white bg-primary-700 ring-0 hover:bg-primary-800 dark:bg-primary-600 dark:text-white dark:hover:bg-primary-700;
+  }
+
+  &.tmb-flashcards--review {
+    @apply text-white bg-orange-700 ring-0 hover:bg-orange-800 dark:bg-orange-600 dark:text-white dark:hover:bg-orange-700;
+  }
+}
+
+.tmb-flashcards--prev { --tmb-flashcards-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z'/%3E%3C/svg%3E"); }
+.tmb-flashcards--next { --tmb-flashcards-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z'/%3E%3C/svg%3E"); }
+.tmb-flashcards--shuffle { --tmb-flashcards-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 17.8832V16L23 19L18 22V19.9095C14.9224 19.6037 12.2513 17.8822 10.7022 15.4119L10.7022 15.412L11.8697 13.6609C13.0156 15.9133 15.3017 17.5222 18 17.8832ZM18 6.11683C14.4979 6.58541 11.7808 9.13924 10.9727 12.4152L10.3456 15.0284C9.30049 19.1854 5.53466 22 1 22V20C4.6052 20 7.66049 17.758 8.52737 14.4117L9.0272 12.3289C10.0436 8.04935 13.6328 4.92116 18 4.49048V2L23 5L18 8V6.11683ZM1 4C4.06548 4 6.84028 5.29076 8.73264 7.48022L7.56562 9.23062C6.08604 7.20555 3.68953 6 1 6V4Z'/%3E%3C/svg%3E"); }
+.tmb-flashcards--restart { --tmb-flashcards-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.46257 4.43262C7.21556 2.91688 9.5007 2 12 2C17.5228 2 22 6.47715 22 12C22 14.1361 21.3302 16.1158 20.1892 17.7406L17 12H20C20 7.58172 16.4183 4 12 4C9.84982 4 7.89777 4.84827 6.46023 6.22842L5.46257 4.43262ZM18.5374 19.5674C16.7844 21.0831 14.4993 22 12 22C6.47715 22 2 17.5228 2 12C2 9.86386 2.66979 7.88416 3.8108 6.25944L7 12H4C4 16.4183 7.58172 20 12 20C14.1502 20 16.1022 19.1517 17.5398 17.7716L18.5374 19.5674Z'/%3E%3C/svg%3E"); }
+
+/* All the cards known. */
+.tmb-flashcards--end {
+  @apply grid gap-3 justify-items-center min-h-56 content-center p-6 rounded-xl text-center
+    bg-green-50 text-green-950 dark:bg-green-950/50 dark:text-green-50;
+
+  &[hidden] { display: none; }
+  &:focus { @apply outline-none; }
+  & p { @apply m-0 text-lg font-semibold; }
+}
+
+.tmb-flashcards[data-flashcards-ready] > ul { display: none; }
+
+/* Write mode: the field of the answer under the card. */
+.tmb-flashcards--write {
+  @apply grid gap-2 m-0;
+
+  &[hidden] { display: none; }
+  & > label { @apply font-semibold; }
+}
+
+.tmb-flashcards--field {
+  @apply flex flex-wrap gap-2;
+
+  & > input {
+    @apply flex-1 min-w-48 px-3 py-2 rounded-md border border-silver-300 bg-white text-base
+      dark:border-silver-600 dark:bg-silver-900;
+
+    &:focus-visible { @apply outline-2 outline-offset-2 outline-primary-500; }
+    &[aria-invalid=true] { @apply border-red-600 dark:border-red-400; }
+    &[aria-invalid=false] { @apply border-green-700 dark:border-green-400; }
+  }
+}
+
+.tmb-flashcards--feedback {
+  @apply m-0 min-h-6 font-semibold;
+
+  &[data-result=right] { @apply text-green-800 dark:text-green-300; }
+  &[data-result=wrong] { @apply text-red-700 dark:text-red-300; }
+  &[data-result=empty] { @apply text-silver-700 dark:text-silver-300; }
+}
+
+/* Buttons with their text (data-buttons="text" on an ancestor): the icon
+   buttons show their aria-label. */
+[data-buttons="text"] .tmb-flashcards .tmb-flashcards--button.tmb-flashcards--icon,
+.tmb-flashcards[data-buttons="text"] .tmb-flashcards--button.tmb-flashcards--icon {
+  @apply w-auto gap-1.5 ps-2.5 pe-3.5 rounded-md;
+  &::after { content: attr(aria-label); }
+  &.tmb-flashcards--next { @apply flex-row-reverse ps-3.5 pe-2.5; }
+}
+
+}

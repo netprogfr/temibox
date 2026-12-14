@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filter · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Filter</h1>
+
+<div data-component="filter">
+
+    <section class="test-default">
+      <div class="tmb-filter" data-component="filter" x-data="filter">
+
+        <div class="tmb-filter--bar" data-component="input">
+          <div class="tmb-field tmbi-search">
+            <input type="search" data-filter-input placeholder="Search..." aria-label="Search">
+          </div>
+          <p class="tmb-filter--count" data-filter-count data-filter-none="No result" data-filter-one="1 result" data-filter-many="{n} results"></p>
+        </div>
+
+        <div data-filter-group>
+          <h3>Group</h3>
+          <ul>
+            <li data-filter-item>Item</li>
+            <li data-filter-item="extra keywords">Item</li>
+          </ul>
+        </div>
+
+        <p class="tmb-filter--empty" data-filter-empty>No result.</p>
+
+      </div>
+    </section>
+
+  <h2>Example</h2>
+
+  <div class="tmb-filter" x-data="filter">
+
+    <div class="tmb-filter--bar" data-component="input">
+      <div class="tmb-field tmbi-search">
+        <input type="search" data-filter-input placeholder="Search a fruit or a vegetable..." aria-label="Search a fruit or a vegetable">
+      </div>
+      <p class="tmb-filter--count" data-filter-count data-filter-always></p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      <div data-filter-group>
+        <h3 class="mt-0">Fruits</h3>
+        <ul>
+          <li data-filter-item="red summer">Strawberry</li>
+          <li data-filter-item="yellow">Banana</li>
+          <li data-filter-item="orange citrus">Orange</li>
+          <li data-filter-item="yellow citrus">Lemon</li>
+          <li data-filter-item="red green autumn">Apple</li>
+          <li data-filter-item="red summer">Cherry (été)</li>
+        </ul>
+      </div>
+      <div data-filter-group>
+        <h3 class="mt-0">Vegetables</h3>
+        <ul>
+          <li data-filter-item="orange root">Carrot</li>
+          <li data-filter-item="red summer">Tomato (été)</li>
+          <li data-filter-item="green">Spinach</li>
+          <li data-filter-item="green summer">Courgette</li>
+          <li data-filter-item="root">Potato</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="tmb-filter--empty" data-filter-empty>No fruit or vegetable found.</p>
+
+  </div>
+
+</div>
+</main>
+</body>
+</html>

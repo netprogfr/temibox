@@ -1,0 +1,27 @@
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer, like the components: the utilities of the core
+   (utilities layer) win over these styles, and between them and the
+   components the specificity decides. */
+@layer components {
+
+/*
+* https://remixicon.com
+* https://github.com/Remix-Design/RemixIcon
+* Copyright RemixIcon.com
+* Released under the Apache License Version 2.0
+*/
+
+/* Optional icons: others. Requires icons.css (font and base
+   styles), loaded before this file. */
+
+.tmbi-game:before { content: "\eda9"; }
+.tmbi-graduation-cap:before { content: "\f333"; }
+.tmbi-heart:before { content: "\ee0e"; }
+.tmbi-infinity:before { content: "\f3b9"; }
+.tmbi-medal:before { content: "\ef28"; }
+.tmbi-plant:before { content: "\f007"; }
+.tmbi-puzzle:before { content: "\f452"; }
+
+}

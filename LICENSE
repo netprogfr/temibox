@@ -19,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-party components included in the built files, under their own licenses:
+
+- Alpine.js (core/alpine.min.js): MIT, https://github.com/alpinejs/alpine
+- htmx (core/htmx.min.js): Zero-Clause BSD, https://github.com/bigskysoftware/htmx
+- Tailwind CSS (generated styles): MIT, https://github.com/tailwindlabs/tailwindcss
+- Prism (components/code): MIT, https://github.com/PrismJS/prism
+- Remix Icon (assets/remixicon.*, icon masks): Apache License 2.0,
+  https://github.com/Remix-Design/RemixIcon

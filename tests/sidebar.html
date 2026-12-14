@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sidebar · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Sidebar</h1>
+
+<div data-component="sidebar">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <nav class="tmb-sidebar" aria-label="Documentation">
+        <div class="tmb-sidebar--group">
+          <h2 class="tmb-sidebar--title">Getting started</h2>
+          <ul>
+            <li><a href="#" class="tmbi-download" aria-current="page">Installation</a></li>
+            <li><a href="#" class="tmbi-settings">Configuration</a></li>
+            <li><a href="#" class="tmbi-book">First page</a></li>
+          </ul>
+        </div>
+        <div class="tmb-sidebar--group">
+          <h2 class="tmb-sidebar--title">Components</h2>
+          <ul>
+            <li><a href="#" class="tmbi-palette">Colors</a></li>
+            <li><a href="#" class="tmbi-code-s-slash">Code</a></li>
+          </ul>
+        </div>
+        <div class="tmb-sidebar--group">
+          <h2 class="tmb-sidebar--title">Help</h2>
+          <ul>
+            <li><a href="#" class="tmbi-question">FAQ</a></li>
+          </ul>
+        </div>
+      </nav>
+    </section>
+
+    <h2>Default</h2>
+
+    <div class="max-w-xs my-6">
+      <nav class="tmb-sidebar" aria-label="Documentation">
+        <div class="tmb-sidebar--group">
+          <h2 class="tmb-sidebar--title">Getting started</h2>
+          <ul>
+            <li><a href="#" class="tmbi-download" aria-current="page">Installation</a></li>
+            <li><a href="#" class="tmbi-settings">Configuration</a></li>
+            <li><a href="#" class="tmbi-book">First page</a></li>
+          </ul>
+        </div>
+        <div class="tmb-sidebar--group">
+          <h2 class="tmb-sidebar--title">Components</h2>
+          <ul>
+            <li><a href="#" class="tmbi-palette">Colors</a></li>
+            <li><a href="#" class="tmbi-code-s-slash">Code</a></li>
+          </ul>
+        </div>
+        <div class="tmb-sidebar--group">
+          <h2 class="tmb-sidebar--title">Help</h2>
+          <ul>
+            <li><a href="#" class="tmbi-question">FAQ</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <h2>Accordion</h2>
+
+    <div class="max-w-xs my-6">
+      <nav class="tmb-sidebar" aria-label="Documentation">
+        <details class="tmb-sidebar--group" open>
+          <summary class="tmb-sidebar--title">Getting started</summary>
+          <ul>
+            <li><a href="#" class="tmbi-download" aria-current="page">Installation</a></li>
+            <li><a href="#" class="tmbi-settings">Configuration</a></li>
+            <li><a href="#" class="tmbi-book">First page</a></li>
+          </ul>
+        </details>
+        <details class="tmb-sidebar--group" open>
+          <summary class="tmb-sidebar--title">Components</summary>
+          <ul>
+            <li><a href="#" class="tmbi-palette">Colors</a></li>
+            <li><a href="#" class="tmbi-code-s-slash">Code</a></li>
+          </ul>
+        </details>
+        <details class="tmb-sidebar--group" open>
+          <summary class="tmb-sidebar--title">Help</summary>
+          <ul>
+            <li><a href="#" class="tmbi-question">FAQ</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+
+    <h2>Compact</h2>
+
+    <div class="max-w-xs my-6">
+      <nav class="tmb-sidebar tmb-sidebar--compact" aria-label="Documentation">
+        <details class="tmb-sidebar--group" open>
+          <summary class="tmb-sidebar--title">Getting started</summary>
+          <ul>
+            <li><a href="#" class="tmbi-download" aria-current="page">Installation</a></li>
+            <li><a href="#" class="tmbi-settings">Configuration</a></li>
+            <li><a href="#" class="tmbi-book">First page</a></li>
+          </ul>
+        </details>
+        <details class="tmb-sidebar--group" open>
+          <summary class="tmb-sidebar--title">Components</summary>
+          <ul>
+            <li><a href="#" class="tmbi-palette">Colors</a></li>
+            <li><a href="#" class="tmbi-code-s-slash">Code</a></li>
+          </ul>
+        </details>
+        <details class="tmb-sidebar--group" open>
+          <summary class="tmb-sidebar--title">Help</summary>
+          <ul>
+            <li><a href="#" class="tmbi-question">FAQ</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+
+  </section>
+</div>
+
+<h2>Label, item without link, sticky</h2>
+<nav class="tmb-sidebar tmb-sidebar--sticky md:w-1/2" aria-label="Section" data-component="sidebar">
+  <h2 class="tmb-sidebar--label">Label of the menu</h2>
+  <div class="tmb-sidebar--group">
+    <h3 class="tmb-sidebar--title">Group</h3>
+    <ul>
+      <li><a href="#" aria-current="page">Current page</a></li>
+      <li><span class="tmb-sidebar--text">Without link</span><ul><li><a href="#">Child</a></li></ul></li>
+    </ul>
+  </div>
+</nav>
+</main>
+</body>
+</html>

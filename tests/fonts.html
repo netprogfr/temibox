@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fonts · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Fonts</h1>
+
+<div>
+
+  <div class="tmb-hl--info mb-6">Optional extension of the core: <strong>extensions/fonts/fonts.min.css</strong> + <strong>extensions/fonts/fonts-&lt;font&gt;.min.css</strong> for each font used. The font files are in the library: no request to a font CDN.</div>
+
+  <h2 class="mt-0">Structure</h2>
+
+  <p>Load <strong>fonts.min.css</strong> and the stylesheet of each font used (at most three: text, headings, logo), then choose the fonts with attributes on <code>&lt;html&gt;</code>:</p>
+
+  <ul>
+    <li><strong>data-font-text</strong>: text of the page. Default: the system font.</li>
+    <li><strong>data-font-headings</strong>: headings (h1 to h6). Default: the font of the text.</li>
+    <li><strong>data-font-logo</strong>: logo / site name of the header (<code>.tmb-header--logo</code>); <code>text</code>: the font of the text. Default: the font of the headings.</li>
+  </ul>
+
+  <p>Fonts for the text and fonts for the headings (and the logo): see <a href="#fonts-available">Available fonts</a>. Latin and latin-ext characters, woff2; a file is downloaded only when the page uses it.</p>
+
+  <h2 id="fonts-available">Available fonts</h2>
+
+  <p>Each name is shown in its font; the link opens the font on Google Fonts, for a full preview. The files are those of the library (no request to Google Fonts from the pages).</p>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    <div>
+      <h3 class="mt-0">Text</h3>
+      <p>For <strong>data-font-text</strong> (headings and logo follow the text by default).</p>
+      <ul>
+      <li><span class="text-xl" style="font-family: 'Roboto', sans-serif">Roboto</span> <code>roboto</code> — <a href="https://fonts.google.com/specimen/Roboto" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Google Fonts</a></li>
+      <li><span class="text-xl" style="font-family: 'Open Sans', sans-serif">Open Sans</span> <code>open-sans</code> — <a href="https://fonts.google.com/specimen/Open+Sans" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Google Fonts</a></li>
+      <li><span class="text-xl" style="font-family: 'Poppins', sans-serif">Poppins</span> <code>poppins</code> — <a href="https://fonts.google.com/specimen/Poppins" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Google Fonts</a></li>
+      <li><span class="text-xl" style="font-family: 'Lato', sans-serif">Lato</span> <code>lato</code> — <a href="https://fonts.google.com/specimen/Lato" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Google Fonts</a></li>
+      <li><span class="text-xl" style="font-family: 'Noto Sans', sans-serif">Noto Sans</span> <code>noto-sans</code> — <a href="https://fonts.google.com/specimen/Noto+Sans" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Google Fonts</a></li>
+      <li><span class="text-xl" style="font-family: 'Ubuntu', sans-serif">Ubuntu</span> <code>ubuntu</code> — <a href="https://fonts.google.com/specimen/Ubuntu" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Google Fonts</a></li>
+      <li><span class="text-xl" style="font-family: 'Montserrat', sans-serif">Montserrat</span> <code>montserrat</code> — <a href="https://fonts.google.com/specimen/Montserrat" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Google Fonts</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="mt-0">Headings</h3>
+      <p>Display fonts, for <strong>data-font-headings</strong> and <strong>data-font-logo</strong>.</p>
+      <ul>
+      <li><span class="text-xl" style="font-family: 'Amarante', sans-serif">Amarante</span> <code>amarante</code> — <a href="https://fonts.google.com/specimen/Amarante" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Google Fonts</a></li>
+      <li><span class="text-xl" style="font-family: 'Playwrite FR Trad', sans-serif">Playwrite France Traditionnelle</span> <code>playwrite-fr-trad</code> — <a href="https://fonts.google.com/specimen/Playwrite+FR+Trad" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Google Fonts</a></li>
+      <li><span class="text-xl" style="font-family: 'Saira', sans-serif">Saira</span> <code>saira</code> — <a href="https://fonts.google.com/specimen/Saira" target="_blank" rel="noopener noreferrer" class="tmbi-share-box">Google Fonts</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Try them</h2>
+
+  <p>The fonts apply to the whole page (attributes of <code>&lt;html&gt;</code>), until the reset (the fonts of the page) or a reload.</p>
+
+  <form class="grid gap-4 sm:grid-cols-3 items-end" id="fonts-demo" onsubmit="return false">
+    <label class="grid gap-1">Text
+      <select class="tmb-select" data-font="text">
+        <option value="">System font</option>
+      </select>
+    </label>
+    <label class="grid gap-1">Headings
+      <select class="tmb-select" data-font="headings">
+        <option value="">Default (text)</option>
+      </select>
+    </label>
+    <label class="grid gap-1">Logo
+      <select class="tmb-select" data-font="logo">
+        <option value="">Default (headings)</option>
+        <option value="text">Text</option>
+      </select>
+    </label>
+    <div><button type="reset" class="tmb-button tmb-button--secondary">Reset</button></div>
+  </form>
+
+  <script>
+    (function () {
+      var textFonts = { roboto: 'Roboto', 'open-sans': 'Open Sans', poppins: 'Poppins', lato: 'Lato', 'noto-sans': 'Noto Sans', ubuntu: 'Ubuntu', montserrat: 'Montserrat' };
+      var headingFonts = { amarante: 'Amarante', 'playwrite-fr-trad': 'Playwrite France Traditionnelle', saira: 'Saira' };
+      var form = document.getElementById('fonts-demo');
+      var root = document.documentElement;
+      var parts = ['text', 'headings', 'logo'];
+      // Fonts of the page before the demo: restored by the reset.
+      var initial = {};
+      parts.forEach(function (part) { initial[part] = root.getAttribute('data-font-' + part); });
+      form.querySelectorAll('select').forEach(function (select) {
+        var fonts = select.dataset.font === 'text' ? textFonts : headingFonts;
+        Object.keys(fonts).forEach(function (id) {
+          select.add(new Option(fonts[id], id));
+        });
+        select.value = root.getAttribute('data-font-' + select.dataset.font) || '';
+        select.addEventListener('change', function () {
+          var name = 'data-font-' + select.dataset.font;
+          select.value ? root.setAttribute(name, select.value) : root.removeAttribute(name);
+        });
+      });
+      form.addEventListener('reset', function (event) {
+        event.preventDefault();
+        parts.forEach(function (part) {
+          var name = 'data-font-' + part;
+          initial[part] === null ? root.removeAttribute(name) : root.setAttribute(name, initial[part]);
+          form.querySelector('[data-font="' + part + '"]').value = initial[part] || '';
+        });
+      });
+    })();
+  </script>
+
+  <h2>Sample</h2>
+
+  <h3>The quick brown fox jumps over the lazy dog</h3>
+
+  <p>Portez ce vieux whisky au juge blond qui fume : <em>œuvre, ça, déjà, Ærø, naïve</em>. <strong>Bold text</strong>, <strong><em>bold italic</em></strong>, <span class="font-medium">medium</span>, <span class="font-semibold">semibold</span>. 0123456789 — « guillemets » € £ ¥.</p>
+
+</div>
+</main>
+</body>
+</html>

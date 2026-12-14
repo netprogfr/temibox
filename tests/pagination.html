@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagination · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Pagination</h1>
+
+<div data-component="pagination">
+
+    <section class="test-default">
+      <!-- + tmb-pagination--center / --right, --sm -->
+      <nav class="tmb-pagination" aria-label="Pagination">
+        <ul>
+          <li><a href="?p=4" class="tmb-pagination--prev" aria-label="Previous page"></a></li>
+          <li><a href="?p=1">1</a></li>
+          <li><span class="tmb-pagination--ellipsis">…</span></li>
+          <li><a href="?p=5" aria-current="page">5</a></li>
+          <li><a href="?p=6" class="tmb-pagination--next" aria-label="Next page"></a></li>
+        </ul>
+      </nav>
+
+      <!-- Not available: a span instead of the link -->
+      <span class="tmb-pagination--prev" aria-disabled="true" aria-label="Previous page"></span>
+    </section>
+
+  <h2>Default</h2>
+
+  <nav class="tmb-pagination" aria-label="Pagination">
+    <ul>
+      <li><a href="#" class="tmb-pagination--prev" aria-label="Previous page"></a></li>
+      <li><a href="#">1</a></li>
+      <li><span class="tmb-pagination--ellipsis">…</span></li>
+      <li><a href="#">4</a></li>
+      <li><a href="#" aria-current="page">5</a></li>
+      <li><a href="#">6</a></li>
+      <li><span class="tmb-pagination--ellipsis">…</span></li>
+      <li><a href="#">20</a></li>
+      <li><a href="#" class="tmb-pagination--next" aria-label="Next page"></a></li>
+    </ul>
+  </nav>
+
+  <h2>First page (previous not available)</h2>
+
+  <nav class="tmb-pagination" aria-label="Pagination">
+    <ul>
+      <li><span class="tmb-pagination--prev" aria-disabled="true" aria-label="Previous page"></span></li>
+      <li><a href="#" aria-current="page">1</a></li>
+      <li><a href="#">2</a></li>
+      <li><a href="#">3</a></li>
+      <li><span class="tmb-pagination--ellipsis">…</span></li>
+      <li><a href="#">20</a></li>
+      <li><a href="#" class="tmb-pagination--next" aria-label="Next page"></a></li>
+    </ul>
+  </nav>
+
+  <h2>Centered, right</h2>
+
+  <nav class="tmb-pagination tmb-pagination--center" aria-label="Pagination">
+    <ul>
+      <li><a href="#" class="tmb-pagination--prev" aria-label="Previous page"></a></li>
+      <li><a href="#">1</a></li>
+      <li><a href="#">2</a></li>
+      <li><a href="#" aria-current="page">3</a></li>
+      <li><a href="#">4</a></li>
+      <li><a href="#">5</a></li>
+      <li><a href="#" class="tmb-pagination--next" aria-label="Next page"></a></li>
+    </ul>
+  </nav>
+
+  <div class="mt-4"></div>
+
+  <nav class="tmb-pagination tmb-pagination--right" aria-label="Pagination">
+    <ul>
+      <li><a href="#" class="tmb-pagination--prev" aria-label="Previous page"></a></li>
+      <li><a href="#">1</a></li>
+      <li><a href="#">2</a></li>
+      <li><a href="#" aria-current="page">3</a></li>
+      <li><a href="#">4</a></li>
+      <li><a href="#">5</a></li>
+      <li><a href="#" class="tmb-pagination--next" aria-label="Next page"></a></li>
+    </ul>
+  </nav>
+
+  <h2>Small</h2>
+
+  <nav class="tmb-pagination tmb-pagination--sm" aria-label="Pagination">
+    <ul>
+      <li><a href="#" class="tmb-pagination--prev" aria-label="Previous page"></a></li>
+      <li><a href="#">1</a></li>
+      <li><span class="tmb-pagination--ellipsis">…</span></li>
+      <li><a href="#">4</a></li>
+      <li><a href="#" aria-current="page">5</a></li>
+      <li><a href="#">6</a></li>
+      <li><span class="tmb-pagination--ellipsis">…</span></li>
+      <li><a href="#">20</a></li>
+      <li><a href="#" class="tmb-pagination--next" aria-label="Next page"></a></li>
+    </ul>
+  </nav>
+
+  <h2>With text</h2>
+
+  <nav class="tmb-pagination" aria-label="Pagination">
+    <ul>
+      <li><a href="#" class="tmb-pagination--prev">Previous</a></li>
+      <li><a href="#">1</a></li>
+      <li><a href="#" aria-current="page">2</a></li>
+      <li><a href="#">3</a></li>
+      <li><a href="#" class="tmb-pagination--next">Next</a></li>
+    </ul>
+  </nav>
+
+</div>
+</main>
+</body>
+</html>

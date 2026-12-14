@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Headings · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Headings</h1>
+
+<div data-component="headings">
+
+  <div class="tmb-hl--info mb-6">Optional extension of the core: <strong>extensions/headings/headings.min.css</strong>. Dark tones in light mode, light tones in dark mode; primary color by default, or <strong>.tmb-heading--&lt;color&gt;</strong>.</div>
+
+  <h2 class="mt-0">Bar below</h2>
+
+  <h3 class="tmb-heading--bar-bottom">Our services</h3>
+  <h3 class="tmb-heading--bar-bottom tmb-heading--teal">In teal (.tmb-heading--teal)</h3>
+  <div class="text-center"><h3 class="tmb-heading--bar-bottom">Centered title (text-center)</h3></div>
+
+  <h2>Bar above</h2>
+
+  <h3 class="tmb-heading--bar-top">Latest news</h3>
+  <h3 class="tmb-heading--bar-top tmb-heading--red">In red (.tmb-heading--red)</h3>
+
+  <h2>Vertical bar on the left</h2>
+
+  <h3 class="tmb-heading--bar-left">Practical information</h3>
+  <h3 class="tmb-heading--bar-left tmb-heading--orange">In orange (.tmb-heading--orange)</h3>
+
+  <h2>Box</h2>
+
+  <p>The title in a soft colored box, as the colored blocks: light background and ring.</p>
+
+  <h3 class="tmb-heading--box">Opening hours</h3>
+  <h3 class="tmb-heading--box tmb-heading--green">In green (.tmb-heading--green)</h3>
+
+  <h2>Highlight</h2>
+
+  <p>A soft color on the lower half of the text, like a highlighter. On several lines, put the text in a <code>&lt;span&gt;</code>: the highlight follows each line.</p>
+
+  <h3 class="tmb-heading--highlight">Insure your home</h3>
+  <h3 class="tmb-heading--highlight tmb-heading--yellow">In yellow (.tmb-heading--yellow)</h3>
+  <h3 class="tmb-heading--highlight tmb-heading--green max-w-md"><span>A longer title, which goes on several lines, highlighted line by line</span></h3>
+
+  <h2>Every heading of a container</h2>
+
+  <p><strong>.tmb-headings--&lt;style&gt;</strong> (bar-top, bar-bottom, bar-left, box, highlight) on a container gives the style to its h2, h3 and h4.</p>
+
+  <div class="tmb-block tmb-headings--bar-left tmb-heading--violet">
+    <h3 class="mt-0">First section</h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <h4>Sub-section</h4>
+    <p class="mb-0">Sed do eiusmod tempor incididunt ut labore.</p>
+  </div>
+
+  <h2>Colors</h2>
+
+  <div class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+    <h4 class="tmb-heading--bar-left tmb-heading--primary">primary</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--secondary">secondary</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--black">black</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--blue">blue</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--fuchsia">fuchsia</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--gold">gold</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--green">green</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--lime">lime</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--orange">orange</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--pink">pink</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--red">red</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--silver">silver</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--teal">teal</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--violet">violet</h4>
+    <h4 class="tmb-heading--bar-left tmb-heading--yellow">yellow</h4>
+  </div>
+
+  <div class="grid gap-4 mt-6 sm:grid-cols-2 lg:grid-cols-3">
+    <h4 class="tmb-heading--box tmb-heading--primary my-0">primary</h4>
+    <h4 class="tmb-heading--box tmb-heading--secondary my-0">secondary</h4>
+    <h4 class="tmb-heading--box tmb-heading--black my-0">black</h4>
+    <h4 class="tmb-heading--box tmb-heading--blue my-0">blue</h4>
+    <h4 class="tmb-heading--box tmb-heading--fuchsia my-0">fuchsia</h4>
+    <h4 class="tmb-heading--box tmb-heading--gold my-0">gold</h4>
+    <h4 class="tmb-heading--box tmb-heading--green my-0">green</h4>
+    <h4 class="tmb-heading--box tmb-heading--lime my-0">lime</h4>
+    <h4 class="tmb-heading--box tmb-heading--orange my-0">orange</h4>
+    <h4 class="tmb-heading--box tmb-heading--pink my-0">pink</h4>
+    <h4 class="tmb-heading--box tmb-heading--red my-0">red</h4>
+    <h4 class="tmb-heading--box tmb-heading--silver my-0">silver</h4>
+    <h4 class="tmb-heading--box tmb-heading--teal my-0">teal</h4>
+    <h4 class="tmb-heading--box tmb-heading--violet my-0">violet</h4>
+    <h4 class="tmb-heading--box tmb-heading--yellow my-0">yellow</h4>
+  </div>
+</div>
+</main>
+</body>
+</html>

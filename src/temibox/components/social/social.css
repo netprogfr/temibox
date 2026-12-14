@@ -1,0 +1,82 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Social navigation */
+/* ============================================================================== */
+
+/*
+ * Links to the accounts of the site on the social networks ("Follow us"),
+ * in the manner of the DSFR, for example in the footer. Square buttons with
+ * an icon (icons.min.css + icons-social.min.css), or icon + name (.tmb-social--labels).
+ *
+ * <nav class="tmb-social" aria-labelledby="social-title">
+ *   <p class="tmb-social--title" id="social-title">Follow us</p>
+ *   <ul class="tmb-social--list">
+ *     <li><a class="tmb-social--link tmbi-facebook-circle" href="https://facebook.com/..."
+ *            title="Facebook (new window)" target="_blank" rel="noopener">
+ *           <span class="tmb-social--name">Facebook</span></a></li>
+ *     ...
+ *   </ul>
+ * </nav>
+ *
+ * The names are visually hidden, except with .tmb-social--labels.
+ */
+
+.tmb-social {
+  @apply my-6;
+}
+
+.tmb-social--title {
+  @apply m-0 mb-2 text-base font-bold text-silver-900 dark:text-silver-100;
+}
+
+/* "nav ul" is a flex row in the list component: same here, explicitly. */
+.tmb-social--list {
+  @apply flex flex-wrap items-center gap-2 m-0 p-0 list-none;
+
+  & > li { @apply m-0 p-0; }
+  & > li::before, & > li::marker { content: none; }
+}
+
+/* Square button with an icon. */
+.tmb-social--link {
+  @apply inline-flex items-center justify-center gap-2 min-w-10 h-10 px-0 rounded-md
+    border border-silver-300 dark:border-silver-600
+    bg-white dark:bg-silver-900
+    text-primary-800 dark:text-primary-300 no-underline
+    transition-colors duration-150;
+
+  &::before {
+    margin: 0 !important;
+    font-size: 1.25rem !important;
+    line-height: 1 !important;
+    vertical-align: 0 !important;
+  }
+
+  &:hover {
+    @apply border-primary-800 bg-primary-50 dark:border-primary-300 dark:bg-primary-950;
+  }
+
+  &:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-500;
+  }
+}
+
+/* Name of the network: for screen readers only, by default. */
+.tmb-social--name {
+  @apply sr-only;
+}
+
+/* Icon + name. */
+.tmb-social--labels {
+  & .tmb-social--link { @apply px-3; }
+  & .tmb-social--name { @apply not-sr-only text-sm font-medium; }
+}
+
+}

@@ -1,0 +1,94 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/* In the components layer: the utilities of the core (utilities layer) win
+   over the styles of the component, whatever their specificity. */
+@layer components {
+
+/* Avatar */
+/* ============================================================================== */
+
+/*
+ * A round picture of a person, cropped to a square, with their name
+ * (optional). The same look as .tmb-image--round of the image component,
+ * which stays available.
+ *
+ * <figure class="tmb-avatar">
+ *   <img src="..." alt="Jane Doe">
+ *   <figcaption class="tmb-avatar--name">Jane Doe</figcaption>   (optional)
+ * </figure>
+ *
+ * Size: 8rem, or any width class (w-12, w-16, w-48...).
+ *
+ * Without a picture, initials in the primary color; their size follows the
+ * size of the avatar. role="img" and aria-label name the person:
+ *
+ * <figure class="tmb-avatar w-16">
+ *   <span class="tmb-avatar--initials" role="img" aria-label="Jane Doe">JD</span>
+ * </figure>
+ *
+ * Group: avatars side by side, overlapping, 3rem each by default (a width
+ * class on an avatar wins over it). Without names.
+ *
+ * <div class="tmb-avatar-group">
+ *   <figure class="tmb-avatar"><img src="..." alt="Jane Doe"></figure>
+ *   <figure class="tmb-avatar"><img src="..." alt="John Doe"></figure>
+ *   <figure class="tmb-avatar">
+ *     <span class="tmb-avatar--initials" role="img" aria-label="3 more people">+3</span>
+ *   </figure>
+ * </div>
+ */
+
+/* Default size: a width class (w-16...) of the core wins over it. */
+.tmb-avatar { @apply w-32; }
+
+.tmb-avatar {
+  @apply block my-6 max-w-full;
+  /* The initials are sized on the width of the avatar (cqi). */
+  container-type: inline-size;
+
+  & img,
+  & .tmb-avatar--initials {
+    @apply w-full aspect-square rounded-full;
+  }
+
+  & img { @apply block h-auto object-cover; }
+}
+
+/* Initials: centered, 40% of the width of the avatar. */
+.tmb-avatar--initials {
+  @apply flex items-center justify-center font-bold leading-none select-none
+    bg-primary-100 text-primary-800 dark:bg-primary-800/30 dark:text-primary-300;
+  font-size: 40cqi;
+  font-family: var(--font-heading);
+}
+
+/* Name: short text below the picture, centered. */
+.tmb-avatar--name {
+  @apply mt-2 text-sm text-center text-silver-600 dark:text-silver-400;
+
+  & a { @apply text-inherit; }
+}
+
+/* ---------------------------------------------------------------------------- */
+/* Group */
+
+.tmb-avatar-group {
+  @apply flex flex-wrap items-center my-6;
+
+  & > .tmb-avatar { @apply w-12 my-0; }
+
+  /* Overlap: a quarter of the avatar, measured on the default size. */
+  & > .tmb-avatar + .tmb-avatar { @apply -ms-3; }
+
+  /* A ring in the color of the page separates the avatars. */
+  & > .tmb-avatar :is(img, .tmb-avatar--initials) {
+    @apply ring-2 ring-white dark:ring-gray-900;
+  }
+
+  & .tmb-avatar--name { @apply sr-only; }
+}
+
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utilities · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Utilities</h1>
+
+<section data-component="code">
+
+  <div class="tmb-hl--info mb-6">Style file: <strong>core.min.css</strong></div>
+
+  <p>Temibox utility classes for text alignment, padding and margin. Unlike the Tailwind classes, they are always in the built CSS (useful in Drupal or in a WYSIWYG editor). They are <code>!important</code>: they win over the styles of the components (e.g. <code>tmb-p--lg</code> on a <code>tmb-box</code>).</p>
+
+  <h2>Text alignment</h2>
+
+  <div class="grid gap-3">
+    <p class="tmb-box tmb-text--left m-0">.tmb-text--left</p>
+    <p class="tmb-box tmb-text--center m-0">.tmb-text--center</p>
+    <p class="tmb-box tmb-text--right m-0">.tmb-text--right</p>
+    <p class="tmb-box tmb-text--justify m-0">.tmb-text--justify: Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit dolore est dolorem magnam aut eligendi ut, asperiores rerum, labore laborum hic atque nesciunt. Similique suscipit voluptate perferendis, officiis cupiditate non.</p>
+  </div>
+
+  <h2>Spacing scale</h2>
+
+  <table class="w-full text-left">
+    <thead><tr><th class="py-1">Size</th><th>Value</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td class="py-1"><code>0</code></td><td>0</td><td>No spacing</td></tr>
+      <tr><td class="py-1"><code>xs</code></td><td>0.5rem</td><td>Small</td></tr>
+      <tr><td class="py-1"><code>sm</code></td><td>1rem</td><td>A little larger</td></tr>
+      <tr><td class="py-1"><code>md</code></td><td>2rem</td><td>Medium</td></tr>
+      <tr><td class="py-1"><code>lg</code></td><td>3rem</td><td>Large</td></tr>
+    </tbody>
+  </table>
+
+  <p>Directions: none (all sides), <code>x</code> (left and right), <code>y</code> (top and bottom), <code>t</code> (top), <code>r</code> (right), <code>b</code> (bottom), <code>l</code> (left).</p>
+
+  <h2>Padding</h2>
+
+  <p><code>tmb-p--{size}</code>, <code>tmb-p{direction}--{size}</code>: <code>tmb-p--md</code>, <code>tmb-px--sm</code>, <code>tmb-pt--lg</code>...</p>
+
+  <div class="flex flex-wrap items-start gap-3">
+    <div class="tmb-box tmb-p--0 bg-primary-100 dark:bg-primary-950">.tmb-p--0</div>
+    <div class="tmb-box tmb-p--xs bg-primary-100 dark:bg-primary-950">.tmb-p--xs</div>
+    <div class="tmb-box tmb-p--sm bg-primary-100 dark:bg-primary-950">.tmb-p--sm</div>
+    <div class="tmb-box tmb-p--md bg-primary-100 dark:bg-primary-950">.tmb-p--md</div>
+    <div class="tmb-box tmb-p--lg bg-primary-100 dark:bg-primary-950">.tmb-p--lg</div>
+  </div>
+
+  <h2>Margin</h2>
+
+  <p><code>tmb-m--{size}</code>, <code>tmb-m{direction}--{size}</code>: <code>tmb-mt--md</code>, <code>tmb-my--sm</code>... and <code>tmb-mx--auto</code> to center a block horizontally.</p>
+
+  <div class="tmb-box bg-silver-100 dark:bg-silver-800">
+    <div class="tmb-box tmb-mb--xs">.tmb-mb--xs</div>
+    <div class="tmb-box tmb-mb--sm">.tmb-mb--sm</div>
+    <div class="tmb-box tmb-mb--md">.tmb-mb--md</div>
+    <div class="tmb-box tmb-mb--lg">.tmb-mb--lg</div>
+    <div class="tmb-box tmb-mx--auto w-1/2 tmb-text--center">.tmb-mx--auto</div>
+  </div>
+
+  <h2>Code</h2>
+
+  <div class="tmb-code">
+    <div class="tmb-header">
+      <span>HTML</span>
+      <button type="button" class="tmbi-copy" data-copy>
+        <span data-copy-label>Copy</span>
+      </button>
+    </div>
+    <div class="tmb-body">
+
+    </div>
+  </div>
+
+</section>
+</main>
+</body>
+</html>

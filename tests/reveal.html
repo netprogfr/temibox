@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reveal on scroll · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Reveal on scroll</h1>
+
+<div data-component="reveal">
+  <span data-component="card" hidden></span>
+  <span data-component="grid" hidden></span>
+
+    <section class="test-default">
+      <div class="tmb-grid" data-component="reveal">
+        <div class="tmb-cell tmb-card p-4" data-reveal>up (default)</div>
+        <div class="tmb-cell tmb-card p-4" data-reveal="down">down</div>
+        <div class="tmb-cell tmb-card p-4" data-reveal="left">left</div>
+        <div class="tmb-cell tmb-card p-4" data-reveal="right">right</div>
+        <div class="tmb-cell tmb-card p-4" data-reveal="zoom">zoom</div>
+        <div class="tmb-cell tmb-card p-4" data-reveal="fade">fade</div>
+      </div>
+
+      <p class="mt-6 mb-0 font-bold">Children, one after the other</p>
+
+      <div class="tmb-grid mt-4" data-component="reveal" data-reveal-children>
+        <article class="tmb-card"><div class="tmb-card--body"><h3 class="tmb-card--title"><a href="#">First card</a></h3><div class="tmb-card--text"><p>Revealed first.</p></div></div></article>
+        <article class="tmb-card"><div class="tmb-card--body"><h3 class="tmb-card--title"><a href="#">Second card</a></h3><div class="tmb-card--text"><p>80ms later.</p></div></div></article>
+        <article class="tmb-card"><div class="tmb-card--body"><h3 class="tmb-card--title"><a href="#">Third card</a></h3><div class="tmb-card--text"><p>160ms later.</p></div></div></article>
+        <article class="tmb-card"><div class="tmb-card--body"><h3 class="tmb-card--title"><a href="#">Fourth card</a></h3><div class="tmb-card--text"><p>240ms later.</p></div></div></article>
+      </div>
+    </section>
+
+  <h2 class="mt-0">Structure</h2>
+
+  <div style="height: 60vh" aria-hidden="true"></div>
+
+  <h2>Effects</h2>
+
+  <div class="tmb-grid">
+    <div class="tmb-cell tmb-card p-4" data-reveal>up (default)</div>
+    <div class="tmb-cell tmb-card p-4" data-reveal="down">down</div>
+    <div class="tmb-cell tmb-card p-4" data-reveal="left">left</div>
+    <div class="tmb-cell tmb-card p-4" data-reveal="right">right</div>
+    <div class="tmb-cell tmb-card p-4" data-reveal="zoom">zoom</div>
+    <div class="tmb-cell tmb-card p-4" data-reveal="fade">fade</div>
+  </div>
+
+  <h2>Children, one after the other</h2>
+
+  <div class="tmb-grid" data-reveal-children>
+    <article class="tmb-card"><div class="tmb-card--body"><h3 class="tmb-card--title"><a href="#">First card</a></h3><div class="tmb-card--text"><p>Revealed first.</p></div></div></article>
+    <article class="tmb-card"><div class="tmb-card--body"><h3 class="tmb-card--title"><a href="#">Second card</a></h3><div class="tmb-card--text"><p>80ms later.</p></div></div></article>
+    <article class="tmb-card"><div class="tmb-card--body"><h3 class="tmb-card--title"><a href="#">Third card</a></h3><div class="tmb-card--text"><p>160ms later.</p></div></div></article>
+    <article class="tmb-card"><div class="tmb-card--body"><h3 class="tmb-card--title"><a href="#">Fourth card</a></h3><div class="tmb-card--text"><p>240ms later.</p></div></div></article>
+  </div>
+
+</div>
+</main>
+</body>
+</html>

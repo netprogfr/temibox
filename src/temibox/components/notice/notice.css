@@ -1,0 +1,87 @@
+@reference "../../core/style/core.css";
+
+/* Order of the layers, as in the core, whichever stylesheet is loaded first. */
+@layer theme, base, components, utilities;
+
+/*
+ * Notice: a band of important information at the very top of the page,
+ * above the header (works, closing, event...), that the visitor may close.
+ *
+ * <div class="tmb-notice" data-component="notice" data-notice-id="works-2027"
+ *      role="region" aria-label="Important information">
+ *   <div class="tmb-notice--body">
+ *     <p class="tmb-notice--text tmbi-info"><strong>Title:</strong> text, <a href="...">link</a>.</p>
+ *     <button type="button" class="tmb-notice--close" title="Hide the message">
+ *       <span class="sr-only">Hide the message</span>
+ *     </button>
+ *   </div>
+ * </div>
+ *
+ * - Variants: .tmb-notice (information, primary color), .tmb-notice--warning
+ *   (orange), .tmb-notice--alert (red).
+ * - The close button is shown with JavaScript only; without
+ *   .tmb-notice--close, the notice cannot be closed.
+ * - data-notice-id: the notice stays closed on the other pages and visits
+ *   (localStorage); change the id to show a new message.
+ */
+
+@layer components {
+
+.tmb-notice,
+.tmb-notice--warning,
+.tmb-notice--alert {
+  @apply relative bg-primary-100 text-primary-950 text-sm;
+  @apply dark:bg-primary-900 dark:text-primary-50;
+
+  &[hidden] { display: none; }
+}
+.tmb-notice--warning {
+  @apply bg-orange-100 text-orange-950 dark:bg-orange-900 dark:text-orange-50;
+}
+.tmb-notice--alert {
+  @apply bg-red-700 text-white dark:bg-red-800;
+}
+
+.tmb-notice--body {
+  @apply mx-auto flex max-w-7xl items-start gap-3 px-4 py-2;
+}
+
+.tmb-notice--text {
+  @apply m-0 flex-1 leading-normal;
+
+  /* Icon class (tmbi-...): in front of the text, on the first line. */
+  &[class*="tmbi-"]::before { @apply mr-2 align-[-0.15em] text-base; }
+
+  a { @apply text-inherit underline underline-offset-2; }
+  a:hover { @apply decoration-2; }
+}
+
+/* Close button: a cross drawn by the component (no icon font). */
+.tmb-notice--close {
+  @apply relative -my-1 -mr-2 grid size-8 shrink-0 cursor-pointer place-items-center rounded-md border-0 bg-transparent p-0 text-inherit;
+
+  &::before {
+    content: "";
+    @apply size-4 bg-current;
+    mask: var(--tmb-notice-cross) center / contain no-repeat;
+  }
+  &:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  &:focus-visible { @apply outline-2 outline-offset-0 outline-current; }
+}
+
+/* Without JavaScript, the button does nothing: hidden. */
+.tmb-notice:not([data-notice-ready]) .tmb-notice--close,
+.tmb-notice--warning:not([data-notice-ready]) .tmb-notice--close,
+.tmb-notice--alert:not([data-notice-ready]) .tmb-notice--close {
+  display: none;
+}
+
+:root {
+  --tmb-notice-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z'/%3E%3C/svg%3E");
+}
+
+@media print {
+  .tmb-notice--close { display: none; }
+}
+
+}

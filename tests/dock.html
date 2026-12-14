@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dock · Temibox tests</title>
+  <link rel="icon" href="../src/public/img/ico/favicon.ico">
+  <script src="test.js"></script>
+</head>
+<body>
+<main class="test-page">
+<h1>Dock</h1>
+
+<div data-component="dock">
+
+  <section class="content container">
+
+    <section class="test-default">
+      <nav class="tmb-dock tmb-dock--static" aria-label="Quick access">
+        <ul>
+          <li><a href="#" class="tmbi-home" aria-current="page">Home</a></li>
+          <li><a href="#" class="tmbi-search">Search</a></li>
+          <li><a href="#" class="tmbi-heart">Favorites</a></li>
+          <li><a href="#" class="tmbi-shopping-cart">Cart</a></li>
+          <li><a href="#" class="tmbi-user">Account</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <h2>Preview</h2>
+
+    <div class="max-w-sm mx-auto rounded-2xl border border-silver-300 dark:border-silver-700 overflow-hidden">
+      <div class="h-40 p-4 text-sm text-silver-600 dark:text-silver-400 bg-silver-50 dark:bg-silver-900">Page content</div>
+      <nav class="tmb-dock tmb-dock--static" aria-label="Quick access">
+        <ul>
+          <li><a href="#" class="tmbi-home" aria-current="page">Home</a></li>
+          <li><a href="#" class="tmbi-search">Search</a></li>
+          <li><a href="#" class="tmbi-heart">Favorites</a></li>
+          <li><a href="#" class="tmbi-shopping-cart">Cart</a></li>
+          <li><a href="#" class="tmbi-user">Account</a></li>
+        </ul>
+      </nav>
+    </div>
+
+  </section>
+</div>
+
+<h2>Also on large screens</h2>
+<p>Fixed at the bottom of the window, at every width.</p>
+<nav class="tmb-dock tmb-dock--always" aria-label="Quick access, always visible">
+  <ul>
+    <li><a href="#" class="tmbi-home" aria-current="page">Home</a></li>
+    <li><a href="#" class="tmbi-search">Search</a></li>
+    <li><a href="#" class="tmbi-user">Account</a></li>
+  </ul>
+</nav>
+</main>
+</body>
+</html>
