@@ -32,6 +32,26 @@
       <a href="..." class="tmb-tag--blue">Drupal</a>
     </section>
 
+      <h2>Checkable tags</h2>
+      <!-- A label holding a check box (or a radio button); checked: the
+           color of the tag and a check mark. -->
+      <form>
+        <fieldset class="tmb-checktags">
+          <legend>Themes</legend>
+          <label class="tmb-tag--check tmb-tag--orange"><input type="checkbox" name="theme[]" value="1" checked> Workshop</label>
+          <label class="tmb-tag--check tmb-tag--blue"><input type="checkbox" name="theme[]" value="2"> Outing</label>
+          <label class="tmb-tag--check tmb-tag--lime"><input type="checkbox" name="theme[]" value="3" checked> General meeting</label>
+          <label class="tmb-tag--check tmb-tag--gold"><input type="checkbox" name="theme[]" value="4"> Science festival</label>
+          <label class="tmb-tag--check"><input type="checkbox" name="theme[]" value="5"> Primary</label>
+          <label class="tmb-tag--check tmb-tag--silver"><input type="checkbox" name="theme[]" value="6" disabled> Disabled</label>
+        </fieldset>
+        <fieldset class="tmb-checktags mt-4">
+          <legend>One only (radio buttons)</legend>
+          <label class="tmb-tag--check tmb-tag--violet"><input type="radio" name="period" value="next" checked> Next dates</label>
+          <label class="tmb-tag--check tmb-tag--violet"><input type="radio" name="period" value="past"> Archives</label>
+        </fieldset>
+      </form>
+
       <h2>Main colors</h2>
 
       <span class="tmb-tag">.tmb-tag</span>

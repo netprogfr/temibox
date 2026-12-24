@@ -33,4 +33,55 @@ a[class*="tmb-tag"] { @apply no-underline hover:underline focus-visible:underlin
 
 .tmb-new { @apply bg-yellow-200 text-yellow-900 dark:bg-yellow-800/30 dark:text-yellow-300; } 
 
+/* Checkable tag
+   ============================================================================
+   A tag holding a check box (or a radio button), e.g. the themes of a filter:
+   the label is the tag, the box is hidden but keeps the keyboard and the
+   screen readers. Any color of the tags; checked: the color of the tag and a
+   check mark, unchecked: outlined only.
+
+   <fieldset class="tmb-checktags">
+     <legend>Themes</legend>
+     <label class="tmb-tag--check tmb-tag--blue">
+       <input type="checkbox" name="theme[]" value="1"> Workshop
+     </label>
+     ...
+   </fieldset>
+*/
+.tmb-tag--check {
+  @apply relative cursor-pointer select-none text-sm ring-1 ring-inset ring-current/40 transition-[background-color,box-shadow];
+
+  /* The box: hidden, but focusable and read. */
+  & > input { @apply sr-only; }
+
+  /* The check mark, drawn with the color of the text. */
+  &::before {
+    content: "";
+    @apply hidden size-3.5 shrink-0 bg-current;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  &:hover { @apply ring-current; }
+  &:has(> input:focus-visible) { @apply outline-2 outline-offset-2 outline-primary-500; }
+  &:has(> input:disabled) { @apply cursor-not-allowed opacity-50; }
+}
+/* Unchecked: no background (the color of the tag is the text and the ring). */
+.tmb-tag--check:not(:has(> input:checked)) { @apply bg-transparent dark:bg-transparent; }
+/* Checked: the background of the tag, a stronger ring and the check mark. */
+.tmb-tag--check:has(> input:checked) {
+  @apply ring-2 ring-current/60;
+  &::before { @apply block; }
+}
+@media (forced-colors: active) {
+  .tmb-tag--check { border: 1px solid ButtonText; }
+  .tmb-tag--check:has(> input:checked) { border-width: 3px; }
+}
+
+/* Group of checkable tags: a fieldset without its frame, the tags on lines. */
+.tmb-checktags {
+  @apply m-0 flex min-w-0 flex-wrap items-center gap-2 border-0 p-0;
+
+  & > legend { @apply float-left mb-1 me-2 w-auto p-0 text-sm font-medium; }
+}
+
 }
