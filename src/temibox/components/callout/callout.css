@@ -94,6 +94,12 @@
   & [class*="tmbi"] { @apply text-teal-600 dark:text-teal-400; }
 }
 
+.tmb-callout--sky {
+  @apply bg-sky-100 dark:bg-sky-800; 
+  &:not([class*="tmb-border-left--"]) { @apply border-l-sky-500; }
+  & [class*="tmbi"] { @apply text-sky-600 dark:text-sky-400; }
+}
+
 .tmb-callout--fuchsia {
   @apply bg-fuchsia-100 dark:bg-fuchsia-800; 
   &:not([class*="tmb-border-left--"]) { @apply border-l-fuchsia-500; }

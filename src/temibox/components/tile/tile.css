@@ -55,7 +55,7 @@
  * </a>
  *
  * Colors: .tmb-tile--<color> (secondary, black, blue, fuchsia, gold, green,
- * lime, orange, pink, red, silver, teal, violet, yellow): bottom line, arrow,
+ * lime, orange, pink, red, silver, sky, teal, violet, yellow): bottom line, arrow,
  * title, icon and hover background in that color, instead of the primary
  * color. The texts keep a sufficient contrast (shades 800 / 400, as the
  * primary color).
@@ -197,6 +197,7 @@
 .tmb-tile--red { --color-primary-50: var(--color-red-50); --color-primary-400: var(--color-red-400); --color-primary-500: var(--color-red-500); --color-primary-800: var(--color-red-800); --color-primary-950: var(--color-red-950); }
 .tmb-tile--silver { --color-primary-50: var(--color-silver-50); --color-primary-400: var(--color-silver-400); --color-primary-500: var(--color-silver-500); --color-primary-800: var(--color-silver-800); --color-primary-950: var(--color-silver-950); }
 .tmb-tile--teal { --color-primary-50: var(--color-teal-50); --color-primary-400: var(--color-teal-400); --color-primary-500: var(--color-teal-500); --color-primary-800: var(--color-teal-800); --color-primary-950: var(--color-teal-950); }
+.tmb-tile--sky { --color-primary-50: var(--color-sky-50); --color-primary-400: var(--color-sky-400); --color-primary-500: var(--color-sky-500); --color-primary-800: var(--color-sky-800); --color-primary-950: var(--color-sky-950); }
 .tmb-tile--violet { --color-primary-50: var(--color-violet-50); --color-primary-400: var(--color-violet-400); --color-primary-500: var(--color-violet-500); --color-primary-800: var(--color-violet-800); --color-primary-950: var(--color-violet-950); }
 .tmb-tile--yellow { --color-primary-50: var(--color-yellow-50); --color-primary-400: var(--color-yellow-400); --color-primary-500: var(--color-yellow-500); --color-primary-800: var(--color-yellow-800); --color-primary-950: var(--color-yellow-950); }
 

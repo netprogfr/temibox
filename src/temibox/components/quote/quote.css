@@ -25,7 +25,7 @@
  * The author and the source are smaller than the quoted text, on the right,
  * the source below the author. Soft colors: .tmb-quote--<color> (primary,
  * secondary, black, blue, fuchsia, gold, green, lime, orange, pink, red,
- * silver, teal, violet, yellow): light background, colored quote marks. Former markup still supported:
+ * silver, sky, teal, violet, yellow): light background, colored quote marks. Former markup still supported:
  * <div class="text-right"><p>Author</p></div> after the blockquote.
  */
 
@@ -75,7 +75,7 @@ a.tmb-quote--source {
 }
 
 /* Soft colors: background and quote marks. */
-figure.tmb-quote:is(.tmb-quote--primary, .tmb-quote--secondary, .tmb-quote--black, .tmb-quote--silver, .tmb-quote--blue, .tmb-quote--fuchsia, .tmb-quote--gold, .tmb-quote--green, .tmb-quote--lime, .tmb-quote--orange, .tmb-quote--pink, .tmb-quote--red, .tmb-quote--teal, .tmb-quote--violet, .tmb-quote--yellow) {
+figure.tmb-quote:is(.tmb-quote--primary, .tmb-quote--secondary, .tmb-quote--black, .tmb-quote--silver, .tmb-quote--blue, .tmb-quote--fuchsia, .tmb-quote--gold, .tmb-quote--green, .tmb-quote--lime, .tmb-quote--orange, .tmb-quote--pink, .tmb-quote--red, .tmb-quote--teal, .tmb-quote--sky, .tmb-quote--violet, .tmb-quote--yellow) {
   @apply ring-1 ring-black/5 dark:ring-white/10;
 }
 
@@ -92,6 +92,7 @@ figure.tmb-quote--pink { @apply bg-pink-50 dark:bg-pink-950/40; blockquote:befor
 figure.tmb-quote--red { @apply bg-red-50 dark:bg-red-950/40; blockquote:before, blockquote:after { @apply text-red-400; } }
 figure.tmb-quote--silver { @apply bg-silver-100 dark:bg-silver-800/40; blockquote:before, blockquote:after { @apply text-silver-400; } }
 figure.tmb-quote--teal { @apply bg-teal-50 dark:bg-teal-950/40; blockquote:before, blockquote:after { @apply text-teal-400; } }
+figure.tmb-quote--sky { @apply bg-sky-50 dark:bg-sky-950/40; blockquote:before, blockquote:after { @apply text-sky-400; } }
 figure.tmb-quote--violet { @apply bg-violet-50 dark:bg-violet-950/40; blockquote:before, blockquote:after { @apply text-violet-400; } }
 figure.tmb-quote--yellow { @apply bg-yellow-50 dark:bg-yellow-950/40; blockquote:before, blockquote:after { @apply text-yellow-400; } }
 

@@ -21,7 +21,7 @@ body {
  * a pastel background, the lightest shade (50) of a palette; the blocks in
  * white (header, cards, menus) stand out on it. Colors: the palettes of
  * data-primary (blue, fuchsia, gold, green, lime, orange, pink, red, silver,
- * teal, violet, yellow) and "primary", the 50 of the primary color. Light mode only: the dark mode keeps its dark background.
+ * sky, teal, violet, yellow) and "primary", the 50 of the primary color. Light mode only: the dark mode keeps its dark background.
  *
  * <html data-background="rose">
  */
@@ -36,6 +36,7 @@ body {
 [data-background="red"] { --tmb-page-background: var(--color-red-50); }
 [data-background="silver"] { --tmb-page-background: var(--color-silver-50); }
 [data-background="teal"] { --tmb-page-background: var(--color-teal-50); }
+[data-background="sky"] { --tmb-page-background: var(--color-sky-50); }
 [data-background="violet"] { --tmb-page-background: var(--color-violet-50); }
 [data-background="yellow"] { --tmb-page-background: var(--color-yellow-50); }
 

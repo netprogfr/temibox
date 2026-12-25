@@ -5,7 +5,7 @@ Everything is chosen with attributes on `<html>`.
 | Attribute | Values | Default |
 | --- | --- | --- |
 | `data-theme` | `light`, `dark` | light |
-| `data-primary` | `black`, `blue`, `fuchsia`, `gold`, `green`, `lime`, `orange`, `pink`, `red`, `silver`, `teal`, `violet`, `yellow` | blue |
+| `data-primary` | `black`, `blue`, `fuchsia`, `gold`, `green`, `lime`, `orange`, `pink`, `red`, `silver`, `sky`, `teal`, `violet`, `yellow` | blue |
 | `data-background` | a color: light shade behind the page, in light mode | white |
 | `data-motion` | `off`: no animation | on, except for visitors who prefer reduced motion |
 | `data-font-text`, `data-font-headings`, `data-font-logo` | a font of the fonts extension | system font |

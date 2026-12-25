@@ -19,7 +19,43 @@
 
   <p>The components use the <strong>primary</strong> palette (<code>--color-primary-50</code> to <code>--color-primary-950</code>): default banner, buttons, current page of the navigation, highlights, callouts, tags... The attribute <strong>data-primary</strong> maps this palette to another color, on <code>&lt;html&gt;</code> for the whole page, or on a container for a part of it.</p>
 
-  <p>Colors: black, fuchsia, gold, green, lime, orange, pink, red, silver, teal, violet, yellow. Without the attribute, the theme uses the default palette, <strong>blue</strong> (<code>data-primary="blue"</code> gives the same result).</p>
+  <p>Colors: black, fuchsia, gold, green, lime, orange, pink, red, silver, sky, teal, violet, yellow. Without the attribute, the theme uses the default palette, <strong>blue</strong> (<code>data-primary="blue"</code> gives the same result).</p>
+
+  <h2>Default palettes</h2>
+
+  <p>Without <strong>data-primary</strong>: primary blue, secondary silver.</p>
+
+  <h3>Primary</h3>
+
+  <div class="grid grid-cols-11 gap-1.5">
+    <div class="text-center dark:text-black bg-primary-50">50</div>
+    <div class="text-center dark:text-black bg-primary-100">100</div>
+    <div class="text-center dark:text-black bg-primary-200">200</div>
+    <div class="text-center dark:text-black bg-primary-300">300</div>
+    <div class="text-center dark:text-black bg-primary-400">400</div>
+    <div class="text-center dark:text-black bg-primary-500">500</div>
+    <div class="text-center text-white bg-primary-600">600</div>
+    <div class="text-center text-white bg-primary-700">700</div>
+    <div class="text-center text-white bg-primary-800">800</div>
+    <div class="text-center text-white bg-primary-900">900</div>
+    <div class="text-center text-white bg-primary-950">950</div>
+  </div>
+
+  <h3>Secondary</h3>
+
+  <div class="grid grid-cols-11 gap-1.5">
+    <div class="text-center dark:text-black bg-secondary-50">50</div>
+    <div class="text-center dark:text-black bg-secondary-100">100</div>
+    <div class="text-center dark:text-black bg-secondary-200">200</div>
+    <div class="text-center dark:text-black bg-secondary-300">300</div>
+    <div class="text-center dark:text-black bg-secondary-400">400</div>
+    <div class="text-center text-white bg-secondary-500">500</div>
+    <div class="text-center text-white bg-secondary-600">600</div>
+    <div class="text-center text-white bg-secondary-700">700</div>
+    <div class="text-center text-white bg-secondary-800">800</div>
+    <div class="text-center text-white bg-secondary-900">900</div>
+    <div class="text-center text-white bg-secondary-950">950</div>
+  </div>
 
   <h2>Try it</h2>
 
@@ -39,6 +75,7 @@
         <option value="pink">Pink</option>
         <option value="red">Red</option>
         <option value="silver">Silver</option>
+        <option value="sky">Sky</option>
         <option value="teal">Teal</option>
         <option value="violet">Violet</option>
         <option value="yellow">Yellow</option>

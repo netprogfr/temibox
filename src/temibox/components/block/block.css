@@ -15,7 +15,7 @@
 /* ---------------------------------------------------------------------------- */
 /* Soft colors: .tmb-block--<color> on a block or a box (white by default):
    primary, secondary, black, blue, fuchsia, gold, green, lime, orange,
-   pink, red, silver, teal, violet, yellow. Light background and ring;
+   pink, red, silver, sky, teal, violet, yellow. Light background and ring;
    transparent dark background in dark mode. */
 
 :is(.tmb-block, .tmb-box).tmb-block--primary { @apply bg-primary-50 ring-primary-200 dark:bg-primary-950/40 dark:ring-primary-800/60; }
@@ -31,6 +31,7 @@
 :is(.tmb-block, .tmb-box).tmb-block--red { @apply bg-red-50 ring-red-200 dark:bg-red-950/40 dark:ring-red-800/60; }
 :is(.tmb-block, .tmb-box).tmb-block--silver { @apply bg-silver-100 ring-silver-200 dark:bg-silver-800/40 dark:ring-silver-700/60; }
 :is(.tmb-block, .tmb-box).tmb-block--teal { @apply bg-teal-50 ring-teal-200 dark:bg-teal-950/40 dark:ring-teal-800/60; }
+:is(.tmb-block, .tmb-box).tmb-block--sky { @apply bg-sky-50 ring-sky-200 dark:bg-sky-950/40 dark:ring-sky-800/60; }
 :is(.tmb-block, .tmb-box).tmb-block--violet { @apply bg-violet-50 ring-violet-200 dark:bg-violet-950/40 dark:ring-violet-800/60; }
 :is(.tmb-block, .tmb-box).tmb-block--yellow { @apply bg-yellow-50 ring-yellow-200 dark:bg-yellow-950/40 dark:ring-yellow-800/60; }
 

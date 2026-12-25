@@ -28,6 +28,7 @@ a[class*="tmb-tag"] { @apply no-underline hover:underline focus-visible:underlin
 .tmb-tag--black { @apply bg-black-800 text-white dark:bg-black-950 dark:ring-1 dark:ring-white/20; }
 .tmb-tag--silver { @apply bg-silver-100 text-silver-800 dark:bg-white/10 dark:text-white; }
 .tmb-tag--teal { @apply bg-teal-100 text-teal-800 dark:bg-teal-800/30 dark:text-teal-500; }
+.tmb-tag--sky { @apply bg-sky-100 text-sky-800 dark:bg-sky-800/30 dark:text-sky-500; }
 .tmb-tag--violet { @apply bg-violet-100 text-violet-800 dark:bg-violet-800/30 dark:text-violet-300; }
 .tmb-tag--yellow { @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-800/30 dark:text-yellow-300; } 
 

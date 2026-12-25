@@ -21,7 +21,7 @@
  *   underline is only told apart by its color (WCAG 1.4.1).
  * - .tmb-link--thick: a thick underline, a little lower than the text.
  * - Color of the underline: .tmb-link--line-<color> (primary, silver, blue,
- *   teal, green, orange, red, pink, fuchsia, violet), or the
+ *   sky, teal, green, orange, red, pink, fuchsia, violet), or the
  *   --tmb-link-line variable.
  *
  * <a href="..." class="tmb-link--thick tmb-link--line-teal">Link</a>
@@ -85,6 +85,7 @@
 .tmb-link--line-silver { --tmb-link-line: var(--color-silver-800); @variant dark { --tmb-link-line: var(--color-silver-300); } }
 .tmb-link--line-blue { --tmb-link-line: var(--color-blue-800); @variant dark { --tmb-link-line: var(--color-blue-300); } }
 .tmb-link--line-teal { --tmb-link-line: var(--color-teal-800); @variant dark { --tmb-link-line: var(--color-teal-300); } }
+.tmb-link--line-sky { --tmb-link-line: var(--color-sky-800); @variant dark { --tmb-link-line: var(--color-sky-300); } }
 .tmb-link--line-green { --tmb-link-line: var(--color-green-800); @variant dark { --tmb-link-line: var(--color-green-300); } }
 .tmb-link--line-orange { --tmb-link-line: var(--color-orange-800); @variant dark { --tmb-link-line: var(--color-orange-300); } }
 .tmb-link--line-red { --tmb-link-line: var(--color-red-800); @variant dark { --tmb-link-line: var(--color-red-300); } }

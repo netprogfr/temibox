@@ -35,6 +35,7 @@ a[class*="tmb-btn"] { @apply no-underline; }
 .tmb-btn--pink { @apply  bg-pink-800 hover:bg-pink-950 focus:bg-pink-700; }
 .tmb-btn--red { @apply  bg-red-800 hover:bg-red-900 focus:bg-red-700; }
 .tmb-btn--silver { @apply  bg-silver-800 hover:bg-silver-950 focus:bg-silver-700; }
+.tmb-btn--sky { @apply  bg-sky-800 hover:bg-sky-950 focus:bg-sky-700; }
 .tmb-btn--teal { @apply  bg-teal-800 hover:bg-teal-950 focus:bg-teal-700; }
 .tmb-btn--violet { @apply  bg-violet-800 hover:bg-violet-950 focus:bg-violet-700; }
 .tmb-btn--yellow { @apply  bg-yellow-800 hover:bg-yellow-950 focus:bg-yellow-700; }

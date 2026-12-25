@@ -18,6 +18,7 @@
 .tmb-text--black, .tmbi--black:before { @apply text-black-900 dark:text-black-300; }
 .tmb-text--silver, .tmbi--silver:before { @apply text-silver-700 dark:text-silver-400; }
 .tmb-text--teal, .tmbi--teal:before { @apply text-teal-700 dark:text-teal-400; }
+.tmb-text--sky, .tmbi--sky:before { @apply text-sky-700 dark:text-sky-400; }
 .tmb-text--violet, .tmbi--violet:before { @apply text-violet-900 dark:text-violet-400; }
 .tmb-text--yellow, .tmbi--yellow:before { @apply text-yellow-800 dark:text-yellow-400; }
 
@@ -41,6 +42,7 @@
 .tmb-bg--red-dark { @apply bg-red-800 text-white dark:bg-red-900; }
 .tmb-bg--silver-dark { @apply bg-silver-800 text-white dark:bg-silver-900; }
 .tmb-bg--teal-dark { @apply bg-teal-800 text-white dark:bg-teal-900; }
+.tmb-bg--sky-dark { @apply bg-sky-800 text-white dark:bg-sky-900; }
 .tmb-bg--violet-dark { @apply bg-violet-800 text-white dark:bg-violet-900; }
 .tmb-bg--yellow-dark { @apply bg-yellow-800 text-white dark:bg-yellow-900; }
 
@@ -66,6 +68,7 @@
 }
 .tmb-bg--silver { @apply bg-silver-200 dark:bg-silver-800; }
 .tmb-bg--teal { @apply bg-teal-100 dark:bg-teal-950; }
+.tmb-bg--sky { @apply bg-sky-100 dark:bg-sky-950; }
 .tmb-bg--violet { @apply bg-violet-100 dark:bg-violet-950; }
 .tmb-bg--yellow { @apply bg-yellow-50 dark:bg-yellow-800; }
 
