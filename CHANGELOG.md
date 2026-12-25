@@ -1,6 +1,23 @@
 # Changelog
 
-## 3.7.0 (2026-12-14)
+English · [Français](CHANGELOG.fr.md)
+
+## Unreleased
+
+### Changed
+- Versions renumbered to 0.x, the library being in early development: 3.6.0 is now 0.3.6.
+- Buttons: 7:1 contrast at least in every state (gold and yellow darker), and a two-tone focus indicator, visible on every background, instead of a change of color.
+- Banner with an image on half or a third: a slower, eased melt of the image into the color (no visible edge).
+
+### Added
+- Banner with an image on half or a third: a slideshow of several pictures (up to 5) melting into each other, with a pause / play button (`data-banner-interval`, default 11 seconds, `data-banner-pause`, `data-banner-play`); the first picture only for the visitors who prefer reduced motion.
+- Fonts: nine display fonts for the headings and the logo, by family: Oswald (condensed), Pacifico and Caveat Brush (handwriting), Special Elite (typewriter), Rye (western), Pirata One (blackletter), Stardos Stencil (stencil), Rubik Dirt (distressed), Creepster (horror). The display fonts are listed by family in `fonts.css` and the test page.
+- Banner with an image on half or a third (`.tmb-banner--half`, `.tmb-banner--third`): the length of the melt into the color is set by `--tmb-banner-melt` (width, default 85%) and `--tmb-banner-melt-y` (below `md`, height, default 70%).
+- Text size: `data-font-size` on `<html>`, in points as in a word processor (10 to 16; 12: the size of the browser). Everything sized in rem follows, like a zoom.
+- Fonts: `data-font-h1`, a font for the main heading only (h1, `.tmb-h1`; default: the font of the headings), e.g. a display font too heavy for the smaller headings.
+- Colors: sky, the Tailwind palette (`--color-sky-*`, `bg-sky-*`, `text-sky-*`), next to blue; as a primary color (`data-primary="sky"`), a page background (`data-background="sky"`) and a variant of the components (`.tmb-text--sky`, `.tmb-bg--sky`, `.tmb-bg--sky-dark`, `.tmb-btn--sky`, `.tmb-tag--sky`, `.tmb-tile--sky`, `.tmb-hl--sky`, `.tmb-callout--sky`, `.tmb-block--sky`, `.tmb-quote--sky`, `.tmb-link--line-sky`, `.tmb-heading--sky`).
+
+## 0.3.7 (2026-12-14, formerly 3.7.0)
 
 ### Added
 - Components: table, notice, segmented control, skip links; error pages (403, 404) and login in a modal.
