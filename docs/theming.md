@@ -1,5 +1,7 @@
 # Theming
 
+English · [Français](theming.fr.md)
+
 Everything is chosen with attributes on `<html>`.
 
 | Attribute | Values | Default |

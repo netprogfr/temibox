@@ -1,5 +1,7 @@
 # Install
 
+English · [Français](install.fr.md)
+
 Temibox is used from its built files (`dist/`): no build step is needed in your
 site.
 

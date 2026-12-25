@@ -2,7 +2,7 @@
 # Publishes dist/ as a new version of the temibox-dist repository, watched by
 # Packagist (package netprogfr/temibox).
 #
-#   packaging/publish-dist.sh 3.7.0
+#   packaging/publish-dist.sh 0.3.7
 #
 # Run by .github/workflows/release.yml after the build. DIST_REPO replaces the
 # target repository (to try the script on a local clone).
@@ -34,7 +34,7 @@ git -C "$OUT" checkout --quiet -B main
 
 # The contents of dist/ at the root of the package (old files are removed).
 rsync -a --delete --exclude .git dist/ "$OUT/"
-cp packaging/composer.json packaging/README.md LICENSE "$OUT/"
+cp packaging/composer.json packaging/README.md packaging/README.fr.md LICENSE "$OUT/"
 
 cd "$OUT"
 git config user.name "Temibox CI"

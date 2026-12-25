@@ -1,5 +1,7 @@
 # Contributing
 
+English · [Français](CONTRIBUTING.fr.md)
+
 Issues and pull requests are welcome, in English.
 
 ```shell

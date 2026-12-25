@@ -1,5 +1,7 @@
 # Temibox
 
+English · [Français](README.fr.md)
+
 Highly customizable and lightweight design library based on Tailwind CSS and Alpine.js.
 
 Documentation and examples: [temibox.com](https://temibox.com) (English),

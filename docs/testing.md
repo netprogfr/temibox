@@ -1,5 +1,7 @@
 # Test pages
 
+English · [Français](testing.fr.md)
+
 `tests/` holds one raw HTML page per component, with its variants and states.
 They are for the development of the library; the documentation is on
 [temibox.com](https://temibox.com).

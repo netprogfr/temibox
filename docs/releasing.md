@@ -1,5 +1,7 @@
 # Releasing
 
+English · [Français](releasing.fr.md)
+
 A version tag publishes the library on
 [Packagist](https://packagist.org/packages/netprogfr/temibox):
 
@@ -17,11 +19,13 @@ root of `web/libraries/temibox`.
 ```shell
 bun run build
 # Check the test pages (docs/testing.md), update CHANGELOG.md, commit dist/.
-git tag 3.7.0
-git push origin main 3.7.0
+git tag 0.3.7
+git push origin main 0.3.7
 ```
 
-Versions follow [semver](https://semver.org). A version already published is
+The library is in early development: versions are 0.MINOR.PATCH (MINOR:
+features or breaking changes, PATCH: fixes). The former versions were
+renumbered: 3.6.0 is now 0.3.6. A version already published is
 refused.
 
 ## Setup (once)
