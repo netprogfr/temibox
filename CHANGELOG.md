@@ -2,7 +2,7 @@
 
 English · [Français](CHANGELOG.fr.md)
 
-## Unreleased
+## 0.4.0 (2026-12-25)
 
 ### Changed
 - Versions renumbered to 0.x, the library being in early development: 3.6.0 is now 0.3.6.

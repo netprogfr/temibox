@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.md) · Français
 
-## Non publié
+## 0.4.0 (25 décembre 2026)
 
 ### Modifié
 - Versions renumérotées en 0.x, la bibliothèque étant en début de développement : 3.6.0 devient 0.3.6.
