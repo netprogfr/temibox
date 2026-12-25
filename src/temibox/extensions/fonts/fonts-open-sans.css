@@ -2,6 +2,7 @@
  * Self-hosted: no request to a font CDN. See fonts.css.
  *
  * <html data-font-text="open-sans">       text of the page (--font-sans)
+ * <html data-font-h1="open-sans">         main heading, h1 (--font-h1)
  * <html data-font-headings="open-sans">   headings (--font-heading)
  * <html data-font-logo="open-sans">       logo / site name (--font-logo)
  */
@@ -48,4 +49,5 @@
 
 :root[data-font-text="open-sans"] { --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif; }
 :root[data-font-headings="open-sans"] { --font-heading: 'Open Sans', var(--font-sans); }
+:root[data-font-h1="open-sans"] { --font-h1: 'Open Sans', var(--font-sans); }
 :root[data-font-logo="open-sans"] { --font-logo: 'Open Sans', var(--font-sans); }

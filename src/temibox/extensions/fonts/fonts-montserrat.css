@@ -2,6 +2,7 @@
  * Self-hosted: no request to a font CDN. See fonts.css.
  *
  * <html data-font-text="montserrat">       text of the page (--font-sans)
+ * <html data-font-h1="montserrat">         main heading, h1 (--font-h1)
  * <html data-font-headings="montserrat">   headings (--font-heading)
  * <html data-font-logo="montserrat">       logo / site name (--font-logo)
  */
@@ -48,4 +49,5 @@
 
 :root[data-font-text="montserrat"] { --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif; }
 :root[data-font-headings="montserrat"] { --font-heading: 'Montserrat', var(--font-sans); }
+:root[data-font-h1="montserrat"] { --font-h1: 'Montserrat', var(--font-sans); }
 :root[data-font-logo="montserrat"] { --font-logo: 'Montserrat', var(--font-sans); }

@@ -8,24 +8,45 @@
  * used (a font file is downloaded only when the page uses it), then choose
  * the fonts on <html>:
  *
- * <html data-font-text="roboto" data-font-headings="saira" data-font-logo="text">
+ * <html data-font-text="roboto" data-font-headings="saira" data-font-h1="rye" data-font-logo="text">
  *
  * - data-font-text: text of the page (--font-sans). Default: the system font.
  * - data-font-headings: headings, h1 to h6 (--font-heading). Default: the
  *   font of the text.
+ * - data-font-h1: the main heading only, h1 and .tmb-h1 (--font-h1), e.g.
+ *   a display font too heavy for the smaller headings. Default: the font of
+ *   the headings.
  * - data-font-logo: logo / site name of the header (.tmb-header--logo,
  *   --font-logo); "text": the font of the text. Default: the font of the
  *   headings.
  *
- * Fonts: roboto, open-sans, poppins, lato, noto-sans, ubuntu, montserrat,
- * and, for the headings and the logo, amarante, playwrite-fr-trad (Playwrite
- * France Traditionnelle, handwriting), saira. Variable fonts (all the
- * weights): Roboto, Open Sans, Noto Sans, Montserrat, Saira, Playwrite (100
- * to 400); Amarante: 400 only (the headings stay at this weight);
- * static: Poppins (400, 500, 600, 700), Lato (400, 700), Ubuntu (400, 500,
- * 700), with their italics (400, 700). Licences: files/LICENSE-<font>.txt
- * (dist: extensions/fonts/LICENSE-<font>.txt)
- * (SIL Open Font License 1.1; Ubuntu Font Licence 1.0).
+ * Fonts for the text (and the headings): roboto, open-sans, poppins, lato,
+ * noto-sans, ubuntu, montserrat (sans-serif).
+ *
+ * Display fonts, for the headings and the logo (data-font-headings,
+ * data-font-h1, data-font-logo; amarante, playwrite-fr-trad and saira also accept
+ * data-font-text, the others do not), by family:
+ *   Condensed, technical: oswald, saira
+ *   Handwriting:          playwrite-fr-trad, pacifico, caveat-brush
+ *   Typewriter:           special-elite
+ *   Western:              rye
+ *   Blackletter (gothic): pirata-one
+ *   Stencil:              stardos-stencil
+ *   Distressed (grunge):  rubik-dirt
+ *   Horror:               creepster
+ *   Decorative:           amarante
+ *
+ * The family of each font is also given at the top of its stylesheet.
+ * Variable fonts (all the weights): Roboto, Open Sans, Noto Sans,
+ * Montserrat, Saira, Oswald (200 to 700), Playwrite (100 to 400); static:
+ * Poppins (400, 500, 600, 700), Lato (400, 700), Ubuntu (400, 500, 700),
+ * with their italics (400, 700), Stardos Stencil (400, 700); 400 only (the
+ * headings stay at this weight): Amarante, Pacifico, Caveat Brush,
+ * Special Elite, Rye, Pirata One, Rubik Dirt, Creepster. Latin characters
+ * only (no latin-ext): Stardos Stencil, Creepster. Licences:
+ * files/LICENSE-<font>.txt (dist: extensions/fonts/LICENSE-<font>.txt)
+ * (SIL Open Font License 1.1; Ubuntu Font Licence 1.0; Special Elite:
+ * Apache License 2.0).
  */
 
 :root[data-font-logo="text"] { --font-logo: var(--font-sans); }

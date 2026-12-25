@@ -2,6 +2,7 @@
  * Self-hosted: no request to a font CDN. See fonts.css.
  *
  * <html data-font-text="noto-sans">       text of the page (--font-sans)
+ * <html data-font-h1="noto-sans">         main heading, h1 (--font-h1)
  * <html data-font-headings="noto-sans">   headings (--font-heading)
  * <html data-font-logo="noto-sans">       logo / site name (--font-logo)
  */
@@ -48,4 +49,5 @@
 
 :root[data-font-text="noto-sans"] { --font-sans: 'Noto Sans', ui-sans-serif, system-ui, sans-serif; }
 :root[data-font-headings="noto-sans"] { --font-heading: 'Noto Sans', var(--font-sans); }
+:root[data-font-h1="noto-sans"] { --font-h1: 'Noto Sans', var(--font-sans); }
 :root[data-font-logo="noto-sans"] { --font-logo: 'Noto Sans', var(--font-sans); }

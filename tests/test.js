@@ -23,7 +23,7 @@
   store.set('tmb-theme', theme);
   document.documentElement.dataset.theme = theme;
 
-  const fonts = ['amarante', 'lato', 'montserrat', 'noto-sans', 'open-sans', 'playwrite-fr-trad', 'poppins', 'roboto', 'saira', 'ubuntu'];
+  const fonts = ['amarante', 'caveat-brush', 'creepster', 'lato', 'montserrat', 'noto-sans', 'open-sans', 'oswald', 'pacifico', 'pirata-one', 'playwrite-fr-trad', 'poppins', 'roboto', 'rubik-dirt', 'rye', 'saira', 'special-elite', 'stardos-stencil', 'ubuntu'];
   const icons = ['brands', 'commerce', 'communication', 'design', 'editor', 'media', 'others', 'social', 'technical', 'time', 'travel', 'weather'];
   const extensions = [
     'fonts/fonts', ...fonts.map((name) => 'fonts/fonts-' + name),

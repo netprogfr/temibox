@@ -2,6 +2,7 @@
  * Self-hosted: no request to a font CDN. See fonts.css.
  *
  * <html data-font-text="roboto">       text of the page (--font-sans)
+ * <html data-font-h1="roboto">         main heading, h1 (--font-h1)
  * <html data-font-headings="roboto">   headings (--font-heading)
  * <html data-font-logo="roboto">       logo / site name (--font-logo)
  */
@@ -48,4 +49,5 @@
 
 :root[data-font-text="roboto"] { --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif; }
 :root[data-font-headings="roboto"] { --font-heading: 'Roboto', var(--font-sans); }
+:root[data-font-h1="roboto"] { --font-h1: 'Roboto', var(--font-sans); }
 :root[data-font-logo="roboto"] { --font-logo: 'Roboto', var(--font-sans); }

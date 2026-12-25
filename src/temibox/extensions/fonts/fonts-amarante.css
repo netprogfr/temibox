@@ -1,7 +1,9 @@
 /* Font: Amarante (OFL-1.1), latin and latin-ext, from @fontsource/amarante (Fontsource).
+ * Family: decorative (display font: headings and logo; also usable for the text).
  * Self-hosted: no request to a font CDN. See fonts.css.
  *
  * <html data-font-text="amarante">       text of the page (--font-sans)
+ * <html data-font-h1="amarante">         main heading, h1 (--font-h1)
  * <html data-font-headings="amarante">   headings (--font-heading)
  * <html data-font-logo="amarante">       logo / site name (--font-logo)
  */
@@ -28,4 +30,5 @@
 
 :root[data-font-text="amarante"] { --font-sans: 'Amarante', ui-sans-serif, system-ui, sans-serif; }
 :root[data-font-headings="amarante"] { --font-heading: 'Amarante', var(--font-sans); }
+:root[data-font-h1="amarante"] { --font-h1: 'Amarante', var(--font-sans); }
 :root[data-font-logo="amarante"] { --font-logo: 'Amarante', var(--font-sans); }

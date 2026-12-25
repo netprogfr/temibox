@@ -6,6 +6,19 @@ html {
   text-rendering: optimizeLegibility;
 }
 
+/* Text size, as in a word processor: <html data-font-size="14">, in points,
+   from 10 to 16; 12 (or no attribute) is the size of the browser (16px by
+   default). It sets the font size of the root: everything sized in rem
+   (text, spacing, components) follows, like a zoom, and the setting of the
+   browser stays the reference. The breakpoints do not change. Useful for a
+   font that looks small (e.g. Lato) or for a more readable site. */
+:root[data-font-size="10"] { font-size: calc(100% * 10 / 12); }
+:root[data-font-size="11"] { font-size: calc(100% * 11 / 12); }
+:root[data-font-size="13"] { font-size: calc(100% * 13 / 12); }
+:root[data-font-size="14"] { font-size: calc(100% * 14 / 12); }
+:root[data-font-size="15"] { font-size: calc(100% * 15 / 12); }
+:root[data-font-size="16"] { font-size: calc(100% * 16 / 12); }
+
 body {
   @apply m-0 p-0 items-center justify-center min-w-[320px] min-h-screen 
   font-sans text-[color:var(--color-text)] 
@@ -61,7 +74,9 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading); 
 }
 
-h1, .tmb-h1 { @apply text-3xl; }
+/* The main heading: its own font if any (data-font-h1, extension fonts:
+   --font-h1), otherwise the font of the headings. */
+h1, .tmb-h1 { @apply text-3xl; font-family: var(--font-h1, var(--font-heading)); }
 h2, .tmb-h2 { @apply text-2xl; }
 h3, .tmb-h3 { @apply text-xl; }
 h4, .tmb-h4 { @apply text-lg; }
