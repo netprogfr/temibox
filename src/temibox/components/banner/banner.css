@@ -230,12 +230,14 @@
 
 /* Pause / play: a round button on the image (top on small screens, where
    the image is a band above the text; bottom otherwise). The icon is drawn:
-   two bars (pause) or a triangle (play). */
+   two bars (pause) or a triangle (play). Focus: white, black, white rings,
+   visible on any picture. */
 .tmb-banner--toggle {
   @apply absolute top-3 right-3 md:top-auto md:bottom-3 z-10 grid place-items-center
     size-9 rounded-full cursor-pointer border-0
     bg-white/80 text-gray-900 shadow-md hover:bg-white
-    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700;
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black-900
+    focus-visible:ring-6 focus-visible:ring-white;
 
   &::before {
     content: '';
