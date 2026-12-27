@@ -8,6 +8,11 @@
 - Icônes : lecture et pause (`.tmbi-play`, `.tmbi-pause`, dans `icons-media.min.css`), pleines, de même largeur, pour accompagner le texte d'un bouton. La police d'icônes change : mettre à jour aussi `assets/remixicon.woff2` et `icons.min.css`.
 - Tableau : `.tmb-table--striped`, une ligne sur deux du corps du tableau sur un fond clair de la couleur principale ; les lignes masquées ne sont pas comptées.
 
+### Corrigé
+- Code : le rose des balises est lisible (6:1 au lieu de 3,9:1), et l'indicateur de focus d'un bloc de code est visible.
+- Couleurs : `.tmb-text--gold` et `.tmbi--gold` plus foncés, au-dessus de 4,5:1 sur blanc. Pied de page : les liens placés dans le texte de la partie basse sont soulignés.
+- Infobulle : près d'un bord de la fenêtre, le texte n'est plus coupé (`--tmb-tooltip-shift`) ; sous `md`, `--left` et `--right` l'affichent au-dessus de l'élément.
+
 ## 0.4.0 (25 décembre 2026)
 
 ### Modifié

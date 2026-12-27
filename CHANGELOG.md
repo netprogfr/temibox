@@ -8,6 +8,11 @@ English · [Français](CHANGELOG.fr.md)
 - Icons: play and pause (`.tmbi-play`, `.tmbi-pause`, in `icons-media.min.css`), filled, of the same width, to go with the text of a button. The icon font changes: update `assets/remixicon.woff2` and `icons.min.css` too.
 - Table: `.tmb-table--striped`, every other row of the body on a light background of the primary color; the hidden rows are not counted.
 
+### Fixed
+- Code: the pink of the tags is readable (6:1 instead of 3.9:1), and the focus indicator of a code block is visible.
+- Colors: `.tmb-text--gold` and `.tmbi--gold` darker, above 4.5:1 on white. Footer: the links within the text of the bottom part are underlined.
+- Tooltip: near an edge of the window, the text is no longer cut off (`--tmb-tooltip-shift`); below `md`, `--left` and `--right` show it above the element.
+
 ## 0.4.0 (2026-12-25)
 
 ### Changed
