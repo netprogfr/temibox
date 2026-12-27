@@ -11,6 +11,7 @@
 ### Corrigé
 - Code : le rose des balises est lisible (6:1 au lieu de 3,9:1), et l'indicateur de focus d'un bloc de code est visible.
 - Couleurs : `.tmb-text--gold` et `.tmbi--gold` plus foncés, au-dessus de 4,5:1 sur blanc. Pied de page : les liens placés dans le texte de la partie basse sont soulignés.
+- Consentement : les boutons autoriser et refuser des préférences (par service et pour tous), une fois choisis, à 7:1 au moins, comme les autres boutons.
 - Infobulle : près d'un bord de la fenêtre, le texte n'est plus coupé (`--tmb-tooltip-shift`) ; sous `md`, `--left` et `--right` l'affichent au-dessus de l'élément.
 
 ## 0.4.0 (25 décembre 2026)

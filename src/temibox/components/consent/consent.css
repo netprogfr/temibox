@@ -121,9 +121,9 @@ ul.tmb-consent--services {
   & button + button { @apply border-l border-silver-300 dark:border-silver-600; }
   & button:hover { @apply bg-silver-100 dark:bg-silver-800; }
   & button[data-consent-value="true"][aria-pressed="true"],
-  & button[data-consent-all="true"][aria-pressed="true"] { @apply bg-green-700 text-white; }
+  & button[data-consent-all="true"][aria-pressed="true"] { @apply bg-green-800 text-white; }
   & button[data-consent-value="false"][aria-pressed="true"],
-  & button[data-consent-all="false"][aria-pressed="true"] { @apply bg-red-700 text-white; }
+  & button[data-consent-all="false"][aria-pressed="true"] { @apply bg-red-800 text-white; }
 }
 
 }

@@ -11,6 +11,7 @@ English · [Français](CHANGELOG.fr.md)
 ### Fixed
 - Code: the pink of the tags is readable (6:1 instead of 3.9:1), and the focus indicator of a code block is visible.
 - Colors: `.tmb-text--gold` and `.tmbi--gold` darker, above 4.5:1 on white. Footer: the links within the text of the bottom part are underlined.
+- Consent: the allow and deny buttons of the preferences (each service, all the services), once chosen, at 7:1 at least, like the other buttons.
 - Tooltip: near an edge of the window, the text is no longer cut off (`--tmb-tooltip-shift`); below `md`, `--left` and `--right` show it above the element.
 
 ## 0.4.0 (2026-12-25)
