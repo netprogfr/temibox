@@ -28,4 +28,12 @@
 .tmbi-music-ai:before { content: "\f58d"; }
 .tmbi-video-on-ai:before { content: "\f5a5"; }
 
+/* Play and pause: filled, the same width (pause: our own drawing, custom/,
+   with thicker bars than Remix Icon, easier to recognize), so that the text
+   of a button does not move when a script swaps them. They go with a text,
+   never alone:
+   <button class="tmb-btn"><i class="tmbi-play" aria-hidden="true"></i> Play</button> */
+.tmbi-play:before { content: "\f00a"; }
+.tmbi-pause:before { content: "\f8f1"; }
+
 }

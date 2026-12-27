@@ -58,6 +58,14 @@
     <span class="tmbi-warning tmbi--red">.tmbi-warning + .tmbi--red</span>
   </div>
 
+  <!-- The icon and the text change together; the text must not move. -->
+  <div class="mt-4">
+    <button type="button" class="tmb-btn" data-component="button" x-data="{ playing: false }" @click="playing = !playing">
+      <i :class="playing ? 'tmbi-pause' : 'tmbi-play'" aria-hidden="true"></i>
+      <span x-text="playing ? 'Pause' : 'Play'">Play</span>
+    </button>
+  </div>
+
   <div class="tmb-filter--bar mt-8" data-component="input">
     <div class="tmb-field tmbi-search">
       <input type="search" data-filter-input placeholder="Filter the icons (arrow, mail, user...)" aria-label="Filter the icons">
@@ -199,6 +207,8 @@
         <button type="button" class="tmb-icons--item" data-filter-item data-icon="video-on-ai"><i class="tmbi-video-on-ai" aria-hidden="true"></i><span>.tmbi-video-on-ai</span></button>
         <button type="button" class="tmb-icons--item" data-filter-item data-icon="music"><i class="tmbi-music" aria-hidden="true"></i><span>.tmbi-music</span></button>
         <button type="button" class="tmb-icons--item" data-filter-item data-icon="music-ai"><i class="tmbi-music-ai" aria-hidden="true"></i><span>.tmbi-music-ai</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="play"><i class="tmbi-play" aria-hidden="true"></i><span>.tmbi-play</span></button>
+        <button type="button" class="tmb-icons--item" data-filter-item data-icon="pause"><i class="tmbi-pause" aria-hidden="true"></i><span>.tmbi-pause</span></button>
       </div>
     </div>
 
