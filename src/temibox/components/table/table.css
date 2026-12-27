@@ -20,6 +20,10 @@
  * </table>
  *
  * .tmb-table--number on a cell: figures of the same width, in bold.
+ *
+ * .tmb-table--striped on the table: every other row of the body on a light
+ * background of the primary color. The hidden rows (hidden attribute) are
+ * not counted: the rows still alternate once filtered.
  */
 
 .tmb-table {
@@ -33,5 +37,9 @@
 }
 
 .tmb-table--number { @apply tabular-nums font-semibold; }
+
+.tmb-table--striped > tbody > tr:nth-child(even of :not([hidden])) {
+  @apply bg-primary-50 dark:bg-primary-950/40;
+}
 
 }

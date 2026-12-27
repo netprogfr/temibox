@@ -33,6 +33,32 @@
     <tr><th scope="row">Tuesday</th><td>10:00</td><td>19:00</td></tr>
   </tbody>
 </table>
+
+<h2>Striped</h2>
+<table class="tmb-table tmb-table--striped" data-component="table">
+  <thead>
+    <tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Score</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td><a href="#">Ana</a></td><td class="tmb-table--number">12 400</td></tr>
+    <tr><td>2</td><td><a href="#">Noah</a></td><td class="tmb-table--number">9 150</td></tr>
+    <tr><td>3</td><td><a href="#">Lina</a></td><td class="tmb-table--number">8 020</td></tr>
+    <tr><td>4</td><td><a href="#">Tom</a></td><td class="tmb-table--number">870</td></tr>
+  </tbody>
+</table>
+
+<h2>Striped, with a hidden row (rank 2): the rows still alternate</h2>
+<table class="tmb-table tmb-table--striped" data-component="table">
+  <thead>
+    <tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Score</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Ana</td><td class="tmb-table--number">12 400</td></tr>
+    <tr hidden><td>2</td><td>Noah</td><td class="tmb-table--number">9 150</td></tr>
+    <tr><td>3</td><td>Lina</td><td class="tmb-table--number">8 020</td></tr>
+    <tr><td>4</td><td>Tom</td><td class="tmb-table--number">870</td></tr>
+  </tbody>
+</table>
 </main>
 </body>
 </html>
