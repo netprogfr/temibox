@@ -2,7 +2,7 @@
 
 English · [Français](CHANGELOG.fr.md)
 
-## Unreleased
+## 0.4.1 (2026-12-27)
 
 ### Added
 - Icons: play and pause (`.tmbi-play`, `.tmbi-pause`, in `icons-media.min.css`), filled, of the same width, to go with the text of a button. The icon font changes: update `assets/remixicon.woff2` and `icons.min.css` too.

@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.md) · Français
 
-## Non publié
+## 0.4.1 (27 décembre 2026)
 
 ### Ajouté
 - Icônes : lecture et pause (`.tmbi-play`, `.tmbi-pause`, dans `icons-media.min.css`), pleines, de même largeur, pour accompagner le texte d'un bouton. La police d'icônes change : mettre à jour aussi `assets/remixicon.woff2` et `icons.min.css`.
