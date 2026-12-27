@@ -2,6 +2,12 @@
 
 English · [Français](CHANGELOG.fr.md)
 
+## Unreleased
+
+### Added
+- Icons: play and pause (`.tmbi-play`, `.tmbi-pause`, in `icons-media.min.css`), filled, of the same width, to go with the text of a button. The icon font changes: update `assets/remixicon.woff2` and `icons.min.css` too.
+- Table: `.tmb-table--striped`, every other row of the body on a light background of the primary color; the hidden rows are not counted.
+
 ## 0.4.0 (2026-12-25)
 
 ### Changed

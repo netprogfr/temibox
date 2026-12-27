@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · Français
 
+## Non publié
+
+### Ajouté
+- Icônes : lecture et pause (`.tmbi-play`, `.tmbi-pause`, dans `icons-media.min.css`), pleines, de même largeur, pour accompagner le texte d'un bouton. La police d'icônes change : mettre à jour aussi `assets/remixicon.woff2` et `icons.min.css`.
+- Tableau : `.tmb-table--striped`, une ligne sur deux du corps du tableau sur un fond clair de la couleur principale ; les lignes masquées ne sont pas comptées.
+
 ## 0.4.0 (25 décembre 2026)
 
 ### Modifié
