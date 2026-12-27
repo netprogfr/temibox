@@ -11,6 +11,8 @@ Tout se choisit avec des attributs sur `<html>`.
 | `data-background` | une couleur : nuance claire derrière la page, en mode clair | blanc |
 | `data-motion` | `off` : aucune animation | actives, sauf pour les visiteurs qui préfèrent réduire les animations |
 | `data-font-text`, `data-font-headings`, `data-font-logo` | une police de l'extension fonts | police du système |
+| `data-font-h1` | une police de l'extension fonts, pour le titre principal seulement | police des titres |
+| `data-font-size` | `10` à `16` : taille du texte en points, comme dans un traitement de texte | `12`, la taille du navigateur |
 
 `data-primary` et `data-motion` fonctionnent aussi sur n'importe quel conteneur,
 pour une partie de la page seulement.
