@@ -22,7 +22,10 @@
  *
  * Information button (icon): button.tmb-tooltip--icon.tmbi-info with its
  * name in a span.sr-only. Position: top (default), .tmb-tooltip--bottom,
- * --left, --right.
+ * --left, --right (from md; below, there is no room on the sides: top).
+ *
+ * Near an edge of the window, the script moves the tooltip (top, bottom)
+ * sideways so that its whole text can be read: --tmb-tooltip-shift.
  *
  * WCAG 1.4.13: the tooltip stays shown while the pointer is over it
  * (hoverable), until the pointer or the focus leaves (persistent), and Esc
@@ -34,7 +37,9 @@
 }
 
 .tmb-tooltip--content {
-  @apply absolute z-50 w-max max-w-xs px-3 py-2 rounded-md
+  --tmb-tooltip-shift: 0px;
+  max-width: min(20rem, 100vw - 1rem);
+  @apply absolute z-50 w-max px-3 py-2 rounded-md
     bg-silver-900 text-white dark:bg-silver-100 dark:text-silver-900
     text-sm font-normal leading-snug text-left normal-case not-italic
     shadow-lg
@@ -43,14 +48,14 @@
   /* Bottom center of the tooltip above the element (default: top). */
   bottom: calc(100% + 0.5rem);
   left: 50%;
-  translate: -50% 0;
+  translate: calc(-50% + var(--tmb-tooltip-shift)) 0;
 
   /* Arrow. */
   &::after {
     content: "";
     @apply absolute size-2 bg-inherit rotate-45;
     top: 100%;
-    left: 50%;
+    left: calc(50% - var(--tmb-tooltip-shift));
     translate: -50% -50%;
   }
 
@@ -85,29 +90,31 @@
   &::before { inset: auto 0 100%; }
 }
 
-.tmb-tooltip--left > .tmb-tooltip--content,
-.tmb-tooltip--right > .tmb-tooltip--content {
-  bottom: auto;
-  top: 50%;
-  translate: 0 -50%;
+@media (width >= 48rem) {
+  .tmb-tooltip--left > .tmb-tooltip--content,
+  .tmb-tooltip--right > .tmb-tooltip--content {
+    bottom: auto;
+    top: 50%;
+    translate: 0 -50%;
 
-  &::after { top: 50%; translate: -50% -50%; }
-  &::before { inset: 0 auto; width: 0.5rem; height: auto; }
-}
+    &::after { top: 50%; translate: -50% -50%; }
+    &::before { inset: 0 auto; width: 0.5rem; height: auto; }
+  }
 
-.tmb-tooltip--left > .tmb-tooltip--content {
-  left: auto;
-  right: calc(100% + 0.5rem);
+  .tmb-tooltip--left > .tmb-tooltip--content {
+    left: auto;
+    right: calc(100% + 0.5rem);
 
-  &::after { left: 100%; }
-  &::before { left: 100%; }
-}
+    &::after { left: 100%; }
+    &::before { left: 100%; }
+  }
 
-.tmb-tooltip--right > .tmb-tooltip--content {
-  left: calc(100% + 0.5rem);
+  .tmb-tooltip--right > .tmb-tooltip--content {
+    left: calc(100% + 0.5rem);
 
-  &::after { left: 0; }
-  &::before { right: 100%; }
+    &::after { left: 0; }
+    &::before { right: 100%; }
+  }
 }
 
 /* Information button: a round icon, in the primary color. "button."

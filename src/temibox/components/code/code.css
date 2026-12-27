@@ -25,3 +25,17 @@
 }
 
 }
+
+/* Outside the layers, like prism.min.css, which it corrects: the pink of the
+   theme (#f92672) is at 3.9:1 on the background of the code, below the 4.5:1
+   of the RGAA (3.2); this one is above 6:1. */
+code[class*="language-"] .token:is(.tag, .property, .constant, .symbol, .deleted) {
+  color: #ff7eb0;
+}
+
+/* The scrollable code takes the focus (tabindex set by Prism): an indicator
+   visible on its dark background, inside the block. */
+.tmb-code pre:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}

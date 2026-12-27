@@ -152,6 +152,10 @@
   }
 
   & p { @apply m-0; }
+
+  /* A link within a text: underlined, or only its color would tell it apart
+     (WCAG 1.4.1). */
+  & p:not(.tmb-footer--a11y) a { @apply underline; }
 }
 
 /* Accessibility compliance: a dot of the color of the status. */

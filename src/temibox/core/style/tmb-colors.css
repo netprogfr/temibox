@@ -9,7 +9,7 @@
 
 .tmb-text--blue, .tmbi--blue:before { @apply text-blue-700 dark:text-blue-400; }
 .tmb-text--fuchsia, .tmbi--fuchsia:before { @apply text-fuchsia-700 dark:text-fuchsia-400; }
-.tmb-text--gold, .tmbi--gold:before { @apply text-gold-700 dark:text-gold-400; }
+.tmb-text--gold, .tmbi--gold:before { @apply text-gold-800 dark:text-gold-400; }
 .tmb-text--green, .tmbi--green:before { @apply text-green-700 dark:text-green-400; }
 .tmb-text--lime, .tmbi--lime:before { @apply text-lime-700 dark:text-lime-400; }
 .tmb-text--orange, .tmbi--orange:before { @apply text-orange-700 dark:text-orange-400; }
