@@ -2,6 +2,12 @@
 
 English · [Français](CHANGELOG.fr.md)
 
+## Unreleased
+
+### Fixed
+- Consent: while the banner is shown, the page keeps room for it at the bottom (`--tmb-consent-height`): the element focused with the keyboard is no longer behind the banner.
+- Skip links: the target is no longer partly behind a fixed header; the address of the page is kept when the page has a `<base>` element.
+
 ## 0.4.1 (2026-12-27)
 
 ### Added

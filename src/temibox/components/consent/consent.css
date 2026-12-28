@@ -27,6 +27,15 @@
   &[hidden] { @apply hidden; }
 }
 
+/* Room for the banner while it is shown: an element focused with the keyboard
+   scrolls above it, down to the last link of the page (WCAG 2.4.11). The
+   height is set by consent.ts. */
+:root:has(.tmb-consent:not([hidden])) {
+  scroll-padding-bottom: var(--tmb-consent-height, 0);
+
+  & body { padding-bottom: var(--tmb-consent-height, 0); }
+}
+
 .tmb-consent--inner {
   @apply mx-auto max-w-7xl px-4 py-4 flex flex-col gap-4
     md:flex-row md:items-center md:gap-8;

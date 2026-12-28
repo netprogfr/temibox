@@ -50,6 +50,8 @@
 //   "tmb-consent") as {service: true|false}; the banner is hidden once the
 //   choice is made. Every save sends a "tmb:consent" event on the document
 //   (detail: the choices): load the services from there.
+// - While the banner is shown, the page keeps room for it at the bottom: the
+//   element focused with the keyboard is never behind it.
 // - Any [data-modal-open="<window id>"] reopens the window (footer link...).
 import './consent.css';
 
@@ -112,11 +114,19 @@ function collect(prefs: HTMLElement | null, all?: boolean): Choices {
   return choices;
 }
 
+// Height of the banner shown, for the room kept at the bottom of the page
+// (consent.css). A hidden or removed banner has no height.
+const room = new ResizeObserver(() => {
+  const height = Math.max(0, ...banners().map((banner) => banner.offsetHeight));
+  document.documentElement.style.setProperty('--tmb-consent-height', `${height}px`);
+});
+
 function init(): void {
   banners().forEach((banner) => {
     const choices = read(keyOf(banner));
     banner.hidden = choices !== null;
     show(prefsOf(banner), choices ?? {});
+    room.observe(banner);
   });
 }
 

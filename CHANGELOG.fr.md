@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · Français
 
+## Non publié
+
+### Corrigé
+- Consentement : tant que la bannière est affichée, la page lui garde de la place en bas (`--tmb-consent-height`) : l'élément qui a le focus au clavier n'est plus caché derrière elle.
+- Liens d'évitement : la cible n'est plus en partie derrière un en-tête fixe ; l'adresse de la page est conservée quand la page contient un élément `<base>`.
+
 ## 0.4.1 (27 décembre 2026)
 
 ### Ajouté

@@ -15,10 +15,12 @@ function go(event: Event): void {
     target.setAttribute('tabindex', '-1');
     target.setAttribute('data-skiplinks-target', '');
   }
-  target.scrollIntoView();
+  // Focus first: the skip links are hidden again, which moves the page.
   target.focus({ preventScroll: true });
+  target.scrollIntoView();
   if (window.location.hash !== link.hash) {
-    history.pushState(null, '', link.hash);
+    // Full address: a hash alone would be relative to <base>, if any.
+    history.pushState(null, '', location.pathname + location.search + link.hash);
   }
 }
 
